@@ -1,0 +1,1605 @@
+[
+ {
+  "id": "14749e189934a0f8e8c761e782e230d1421a5a68",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Reference-value bootstrapping for mutual attestation via reproducible builds; demonstrated with AWS Nitro Enclaves deployment model."
+ },
+ {
+  "id": "79785d0e6d112953985b64b3681b7bea2695f754",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "CCA",
+   "Accel-outro"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": true,
+  "operational_core": false,
+  "note": "Confidential GPU/FPGA support for Arm CCA realms; internal TEE mechanism; CCA hardware not commercially available."
+ },
+ {
+  "id": "0828e63bef49d818c237923476d939b202aab4cc",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "SEV-SNP",
+   "TDX",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Confidential Kubernetes architecture on CVMs with attestation-rooted trust; managed K8s compatible; AI workloads."
+ },
+ {
+  "id": "bb204611b01132bbf2383098a57ada38caea5e2f",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Container-scoped runtime attestation in SEV-SNP CVMs via cgroup-aware IMA; boot and attestation latency measured."
+ },
+ {
+  "id": "8be4b369ceb371c7dd64743da2a82ac239874096",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP2"
+  ],
+  "tee": [
+   "SGX",
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TEE+DP+FL stack for AI training/inference; focus on formal leakage bounds and ML privacy."
+ },
+ {
+  "id": "b70d60fa396163a1f63b02664979b24564d9cec4",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "CCA",
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": true,
+  "operational_core": false,
+  "note": "Runs unmodified SGX apps on Arm CCA via firmware redesign; portability mechanism; QEMU/dev-board, no CCA hardware."
+ },
+ {
+  "id": "8506722a91685cd2a434ba68cc25c0ff9764531c",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP1"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "caracterizacao",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Benchmarks lightweight LLM inference on TDX: memory sizing, tokens/s, quantization effects."
+ },
+ {
+  "id": "98d396917124331eb2b16e4ac4871175ab1414f2",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Persistent storage system for CVMs with confidentiality, integrity, freshness near raw NVMe throughput."
+ },
+ {
+  "id": "0ed5bd3e06b8d592579c5aae94091ac42afefefb",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Replay-protected data-at-rest for CVMs, deployable on existing cloud offerings without provider support."
+ },
+ {
+  "id": "45f49d7c6ccbb87bb96b204a0c826768407273fd",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TEE-GPU verifiable attention partitioning for LLM inference on TDX; algorithmic offloading scheme."
+ },
+ {
+  "id": "f6781449444e73669bc08ebcc344bdd7493ca701",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Secure dynamic configuration of SCONE process-based TEEs for multi-process cloud deployments."
+ },
+ {
+  "id": "6291003f6931efe557eef60a5398a05c1e0e36bd",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "relato",
+  "evaluation": "nenhuma",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Reference architecture for attested Kubernetes observability with CoCo and KBS key release; no measurements."
+ },
+ {
+  "id": "513bedc914b7ee24857872d2f3222df2dd8d13e5",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "nenhuma",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Attested key release policy object and protocol blueprint for industrial workloads; no implementation results."
+ },
+ {
+  "id": "28d3d24e79dcac56e3032c61fe6889a230e905ac",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP3"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "caracterizacao",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Cost and placement characterization of TDX CVMs for federated training informing deployment decisions."
+ },
+ {
+  "id": "bc87ba8e77d479d91d8c6e36249493415263f802",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "SGX-based software HSM providing PKCS#11 key management to cloud-native services."
+ },
+ {
+  "id": "bd43c59870610e93e0d19329fc04c5f40c62610d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Edge LLM serving stack with attestation-gated model/key release and TEE inference; overhead evaluated."
+ },
+ {
+  "id": "5d473313adac10b7815d7b912e18a5c9cc8fa99f",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "qp": [],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TDX used as trusted plane to confine computer-use agent operations; no provisioning/operation contribution."
+ },
+ {
+  "id": "78610ef58fc4013aefb566c7ef02bb5432cde06e",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "SGX",
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Attestation-bound agent identities and cross-TEE attestation across clouds; blockchain/FL heavy; TEE overheads measured."
+ },
+ {
+  "id": "e30e31995bc87109d9a8bee957562049bec8c8e1",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "TDX",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Decentralized platform provisioning encrypted TDX CVMs with Intel Trust Authority and GPU CC for AI."
+ },
+ {
+  "id": "8ecfeb355e3258c1cf16f6cd99b1daecd594e822",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "SGX-GPU split inference via private adapter; model/system co-design, not operations."
+ },
+ {
+  "id": "e5b4e85635e257bdf16f8d3c234a63c8eab20fe4",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Layered attestation design principles; TPM system extended to SEV-SNP anchor; measured overhead."
+ },
+ {
+  "id": "367e215c3d3c9ec3f336400e0056abea02d0976b",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "CCA"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": true,
+  "operational_core": true,
+  "note": "First live migration design for Arm CCA CVMs; evaluated via performance model, no CCA hardware."
+ },
+ {
+  "id": "c0e59acd05cf612741f5f0d61e704b5a1c5996ac",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Graph-based Wasm workload identity giving stable attestation reference values across deployments; TDX prototype."
+ },
+ {
+  "id": "6b570e41749d3f2cb396b054ef743f6f0ef459e0",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico",
+   "SGX",
+   "TDX",
+   "TrustZone"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "OCI-compatible runtime lifecycle for enclave-backed containers; Keystone implementation, SGX/TDX case studies."
+ },
+ {
+  "id": "f97466c98942f01d04920d1a7425fdd5846cfea3",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "DP/FL/TEE MLOps framework on GPU CVMs; mainly ML privacy; title misleadingly suggests survey."
+ },
+ {
+  "id": "b1e5976616a3fc0b3eaa8f6d144e1de441d3d413",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "TrustZone"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Confidential VMs on ARM servers by retrofitting TrustZone S-EL2; TEE architecture mechanism."
+ },
+ {
+  "id": "1b3bf5fc909f01fe0c00aa173eb1e39bc52e4dc1",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "SEV-SNP",
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "SGX-compatible enclaves nested in SEV-SNP CVMs via VMPLs; internal TEE mechanism with overheads."
+ },
+ {
+  "id": "e2b0e31aeccfd898263aac6bad3d5c79486a7554",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Proof-of-execution in TDX virtual firmware enabling runtime ML property attestation."
+ },
+ {
+  "id": "31ab15ddefd5c6ea1c80178a7809d7392cf892a0",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Nitro Enclaves tokenization to reduce PCI DSS scope; application use, no infrastructure contribution."
+ },
+ {
+  "id": "e11c06a7e2a0087cba9732875a755d6ee149d2da",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "TDX",
+   "SEV-SNP",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "End-to-end CPU/GPU TEE AI workflow with attestation, K8s admin risks, TDX+H200 overheads."
+ },
+ {
+  "id": "9023794f434f9a62c7e145db8abcf00f8b2a749f",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "relato",
+  "evaluation": "nenhuma",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Kubernetes CoCo architecture with attestation-gated secret release and selective FHE; no own measurements."
+ },
+ {
+  "id": "cbbdb0203e1bfb42cb2e30925a3abfba7821f0c6",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Generico",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Information-flow control and attested ledger for accountable disclosure from CVM-based AI agents."
+ },
+ {
+  "id": "472317420a3d1ae2583a9383210679b864cdc293",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Federated TEE workflows with mutually attested key exchange and eBPF data plane; cluster setup costs."
+ },
+ {
+  "id": "aa0a0138125610714cc5c0dc9f9653ee1228b570",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP3"
+  ],
+  "tee": [
+   "TDX",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Secure incremental checkpoint/restore for GPU CC LLM serving on H100+TDX with vLLM."
+ },
+ {
+  "id": "9701aded9c6dcee9c3b579ddfe45c68e865c0ec9",
+  "decision": "EXCLUIR",
+  "criterion": "CE4",
+  "qp": [],
+  "tee": [
+   "Accel-outro"
+  ],
+  "contribution": "relato",
+  "evaluation": "nenhuma",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Position paper proposing concepts and research challenges; no system or evaluation."
+ },
+ {
+  "id": "ae2a47d60e9839fd6ac82be7d0663fa747c9598d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Rollback detection for persistent state of TEE clusters in SEV-SNP CVMs; logging overhead measured."
+ },
+ {
+  "id": "893e8be2cb70c6b05febe0dc109289d4fea6543b",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "emulacao",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TPM-based (swtpm) attestation for agent evidence; not TEE-based confidential computing."
+ },
+ {
+  "id": "e06394c2c9a889271415644e26c3945464f6afec",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "GPU information-flow tracking for LLM serving isolation; TEE only in GIFT-CC extension."
+ },
+ {
+  "id": "1fd079668613cd2f49b2809e6b40d1203f1145a5",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP1"
+  ],
+  "tee": [
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Characterizes and fixes KV-cache transfer stalls under GPU CC in SGLang on Hopper/Blackwell."
+ },
+ {
+  "id": "90437bfd6691d5bac89cc66b749a3817f5596b78",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Interactive CC on SEV-SNP CoCo reconciling attestation with dynamic workflows such as LLM fine-tuning."
+ },
+ {
+  "id": "18d73392cd457c9b548d310cb43d97bb1134ede6",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP1"
+  ],
+  "tee": [
+   "SGX"
+  ],
+  "contribution": "caracterizacao",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "SCONE/SGX object-detection inference latency on fog nodes; EPC paging dominates overhead."
+ },
+ {
+  "id": "e5b7f19d50d161afab1612477f21d9cc6270a32c",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "formal",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Formal analysis of attested TLS identity in CC; vulnerabilities found and verified fix."
+ },
+ {
+  "id": "ceaf27e52b144d96c2de67d166f3722f7331784f",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Pod-level attestation for multiple pods sharing a TDX CVM in Kubernetes via RTMR/report_data."
+ },
+ {
+  "id": "606fe5b1ba96690e3f864370d5d4efa41e497970",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Accel-outro"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": true,
+  "operational_core": false,
+  "note": "New NPU microarchitecture with in-ALU encryption for ownership-preserving inference; requires new hardware."
+ },
+ {
+  "id": "76647824fb19925aa5424bc4eb58a1a72cf445a7",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP2"
+  ],
+  "tee": [
+   "Accel-outro"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": true,
+  "operational_core": false,
+  "note": "HW/SW co-designed trusted accelerator bus with silicon root of trust; gem5 and formal verification."
+ },
+ {
+  "id": "ed6be85c68cddf1002da91a7497c0359c70a083e",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Load balancing for attested confidential services via attested frontend and delegated credentials."
+ },
+ {
+  "id": "303069c8cf72dac9b673fecf1f6d764fcfc8155f",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SGX",
+   "TrustZone"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "formal",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Formally verified cross-TEE mutual attestation protocol for distributed cloud trusted applications."
+ },
+ {
+  "id": "ae8068885f5c1748b83afa51c387831a72fd6807",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": true,
+  "operational_core": false,
+  "note": "GPU CC UVM overhead analysis; proposed HBM IV bank implies GPU hardware changes."
+ },
+ {
+  "id": "db3399530ec06f919a4d511cba3583487f025841",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP2"
+  ],
+  "tee": [
+   "TDX",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Retrieval algorithm motivated by TEE constraints; TDX+H100 attested deployment design is secondary."
+ },
+ {
+  "id": "72700607ad681c30a4b764eb92c0eb7a8ef0b28a",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "LWE-based masking for outsourcing inference to untrusted accelerators; TEE not the object."
+ },
+ {
+  "id": "0fc8a7cca5a60af5bb36e4e75631eca77900b1f7",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP2"
+  ],
+  "tee": [
+   "Accel-outro"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Group-key trust domains for accelerator interconnect in LLM supernodes over SPDM; emulated."
+ },
+ {
+  "id": "a1be6b9632abbda30fcbda0c242dbbf6fd872f1b",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "qp": [],
+  "tee": [
+   "Generico",
+   "TrustZone"
+  ],
+  "contribution": "relato",
+  "evaluation": "nenhuma",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Continuous attestation service for heterogeneous CPS/network devices; not cloud TEE focused; concept only."
+ },
+ {
+  "id": "f6fe070ffb8575ac639fa7ed6f4a703acf8703de",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "qp": [
+   "QP1",
+   "QP3"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "relato",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Kubernetes on Isambard-AI for confidential AI hosting; unclear whether hardware TEEs are used."
+ },
+ {
+  "id": "959d13660a2d00f90260a1e0961e4365713bb581",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": true,
+  "operational_core": false,
+  "note": "RISC-V hardware-software co-design for native confidential containers; QEMU prototype requiring ISA changes."
+ },
+ {
+  "id": "2c2dc4a78ec3b2804567ff32910afb3f45436a89",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "TDX",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Oblivious tokenizer against access-pattern leakage in TDX+H100 LLM serving; side-channel defense with TTFT cost."
+ },
+ {
+  "id": "f86c93b6c5275eba720d2e065626a7860106c836",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Reduces SEV-SNP CVM launch latency with VFIO passthrough via targeted IOMMU mapping."
+ },
+ {
+  "id": "fcfc079691699f729fa4672b2a74349e1f3e10b7",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "TDX",
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Property attestation for LLM training/inference on TDX+H100; Tamarin-verified protocol."
+ },
+ {
+  "id": "5966b3ba0894223709d4085bab1716201e44207a",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SGX"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Attestation protocol for host client application invoking SGX enclave; Tamarin plus prototype."
+ },
+ {
+  "id": "66ec8332257be729ed2f4847f43b12f437445932",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Multi-cloud agentic AI orchestration; TEE only a generic privacy technique without specifics."
+ },
+ {
+  "id": "77246eef73b5bd68f11b99951859719fbe2eb53d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Runtime integrity enforcement and verifiable evidence for user-space executables in SEV-SNP CVMs."
+ },
+ {
+  "id": "5d6f9c2ef026c3328e36f8e687a20bf43900e747",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TEE-GPU outsourced DNN training with masking and verification on Occlum; algorithmic scheme."
+ },
+ {
+  "id": "e0868ae9a7e8a9ada5ac22b690d46661e06d261d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "caracterizacao",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Empirical study of serverless memory and warm/cold start overheads in CVMs with deployment guidance."
+ },
+ {
+  "id": "dcf87e6fa9cbd9a403e20c0c8b9130538627a0a0",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Two-layer trusted Kubernetes for multi-tenant TEE container orchestration."
+ },
+ {
+  "id": "b40e4adaaa89860f37111ea498aa809b87e9e985",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "CVM-aware DBMS optimizer cost calibration for SEV-SNP overheads; application-level tuning."
+ },
+ {
+  "id": "57f4165c2dcc5658992bc09e27327c3bada53de1",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Confidential serverless platform in CVMs reducing infrastructure changes and memory requirements."
+ },
+ {
+  "id": "37e6ae559e9b0cb88838a979c3bcd4588895bf61",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "NVIDIA-CC"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Co-encryption and collective algorithm for multi-GPU CC training; overheads modeled since CC unavailable."
+ },
+ {
+  "id": "86ea401b9c7a79c4aeebb68597b40d6a50735bd9",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Minimal-TCB SEV-SNP framework for confidential microservice deployment with continuous attestation."
+ },
+ {
+  "id": "06f34788442ef4ae474a0d6c14101c2d9b00d6bf",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "HE-based outsourcing of transformer linear layers from TEE to GPU; cryptographic/ML scheme."
+ },
+ {
+  "id": "6cb796ed5c687c48f2882d5349b96219314ce3b6",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "relato",
+  "evaluation": "emulacao",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Generic multi-tenant GenAI security architecture on Azure; confidential computing peripheral; simulated evaluation."
+ },
+ {
+  "id": "c6826a58be4387664e29e51354a9f14e1cd630e9",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2",
+   "QP1"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Attestation-gated LUKS disk key provisioning between SEV-SNP CVMs via modified SNPGuard."
+ },
+ {
+  "id": "1cc1145adc9dda2ce97b4e1f849e5a493d33cbf0",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Efficient IDS monitoring of CVMs through in-guest eBPF read-ahead agents."
+ },
+ {
+  "id": "0c090504ed2c6c62cbcfe99ee78190a3124eb1f8",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1",
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Hygon CSV outsourced computing: modified boot, OverlayFS isolation, identity-binding attestation protocol."
+ },
+ {
+  "id": "72f916a0370b0e094b3a627a72295a4ffc5f5645",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "relato",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Smart-grid orchestration framework; TEEs mentioned peripherally; OT cloud-to-edge focus."
+ },
+ {
+  "id": "f013eb7745df3da11f5715f69199dc25fc0b56a2",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Transparent TLS session attestation for unmodified services in Hygon CSV CVMs."
+ },
+ {
+  "id": "f4029d555118689609fd36f12eca1c99ed09774b",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "CCA"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": true,
+  "operational_core": true,
+  "note": "Lightweight CCA container-realm runtime reducing startup latency; evaluated on ARMv8 without CCA hardware."
+ },
+ {
+  "id": "caa7aebe4ae684ff0e98f1e428a723afbc603bda",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TDX-GPU split LLM inference with DP masking; sensitivity analysis is main contribution."
+ },
+ {
+  "id": "e8cd3b0f7f9ea669c368d0deda08f994fcb83ac6",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "relato",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Enterprise RAG architecture on LinuxONE with Secure Execution; CC secondary; early analysis only."
+ },
+ {
+  "id": "beb86db70b483873e8f9961ff1cf99a25de59f38",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Federated RAG with generation in attested confidential environment; TEE mostly a building block."
+ },
+ {
+  "id": "995e457827e04286f2af16b41276545490376c78",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TEE-GPU obfuscated DNN inference partitioning framework; algorithmic scheme."
+ },
+ {
+  "id": "65ad3c60e6a9d8ad90f294d837cce2eaa41e7058",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Doubly oblivious sparse NN training in TDX against access-pattern leakage; algorithmic."
+ },
+ {
+  "id": "d6a4ba533eb721492e7f5747f3f35c2a7d76b03c",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Stateful container live migration with CRIU, evaluated in traditional and confidential VMs."
+ },
+ {
+  "id": "eaa243f682208916b58fc0079e35b87b076f7280",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP1"
+  ],
+  "tee": [
+   "TDX",
+   "NVIDIA-CC"
+  ],
+  "contribution": "caracterizacao",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Characterizes Blackwell GPU-CC LLM serving gap at CVM-GPU bridge; mitigations and multi-GPU tenancy."
+ },
+ {
+  "id": "9ff805e988c8182fa409c159cbc7863f5d0fcf89",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Threshold multi-cloud key management with TEE-based transient key reconstruction; no results reported."
+ },
+ {
+  "id": "b1208e4e541eef2a0a1c859cbf3c23e9159fa303",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3",
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "relato",
+  "evaluation": "nenhuma",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Confidential MCP extensions with attested egress policies for agentic LLMs in CVMs; no evaluation."
+ },
+ {
+  "id": "d056c81d65e47fb3fb7491e487bfebcad945229c",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "SEV-SNP",
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Heterogeneous CVM live migration between AMD SEV and Hygon CSV via trusted migration agent."
+ },
+ {
+  "id": "30e758ce6ae40a3ddaee89b46d4baa75e9d23711",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "vTPM-based verifiable trust proof for SEV CVMs with trusted boot; formal analysis and prototype."
+ },
+ {
+  "id": "fd173d8188c264e48f9208aec95bbf755e1ad5b2",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "formal",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Attestation-bound secure channel protocol with security proofs and overhead measurement."
+ },
+ {
+  "id": "552f0ab3c3f2efadce0cae8961d13a42c4601c44",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SEV-SNP",
+   "TDX",
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Self-verifying attestation evidence via Wasm verifiers in Trustee; platform-agnostic verification."
+ },
+ {
+  "id": "87c2d20baab3e20f7c3e8921bbcaeb2fcdd1bf55",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Functional LLM integrity attestation targeting edge devices; TEE type unspecified."
+ },
+ {
+  "id": "bb3f810348fc87c43ea720a0afaae19d93d627c2",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2",
+   "QP3"
+  ],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Runtime IMA+RTMR attestation for TDX CVM LLM agents; boot and TTFT overheads measured."
+ },
+ {
+  "id": "4349b8de3c4b77d6c4266aab4923f74219758100",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "qp": [],
+  "tee": [
+   "TDX"
+  ],
+  "contribution": "relato",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "TDX used for research replication certification; economic analysis; no infrastructure contribution."
+ },
+ {
+  "id": "0453bbf1acedc2c995e220ab3142ebfc0e555ebf",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "SEV-SNP"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "SEV-SNP plus Wasm sandbox with attested commitment manifest for multi-party workloads."
+ },
+ {
+  "id": "ae58fe6137a3a01949fd614466695dfbe1d653d1",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "qp": [
+   "QP2"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "protocolo-formal",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "No abstract; title indicates CVM remote attestation scheme; needs full text."
+ },
+ {
+  "id": "6f4b076da5d8bc330672a40ab6681f0c553537d9",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "Paravirtualized vsock network delegation removing guest TCP/IP stack from CVM TCB."
+ },
+ {
+  "id": "12457fb87a91af7cdff923a71c6a9e9916756a3d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP2",
+   "QP1"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "emulacao",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Verifiable CPU availability via attestation-integrated resource negotiation; Keystone on FPGA."
+ },
+ {
+  "id": "4d32164aaf94cddc9899ea2578762d05be3147fd",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP1"
+  ],
+  "tee": [
+   "SGX"
+  ],
+  "contribution": "sistema",
+  "evaluation": "hardware-real",
+  "new_hw": false,
+  "operational_core": true,
+  "note": "SGX serverless cold-start optimization via workset-based enclave snapshot restore."
+ },
+ {
+  "id": "6957a674756c770d77e52b821abf1d804c9ae3ca",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "qp": [
+   "QP3"
+  ],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "LLM pipeline partitioning between client CVM and cloud GPUs with masking protocol."
+ },
+ {
+  "id": "b6523d59ccd97a14a9b62ed59df6dc5e7a24b33c",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "qp": [],
+  "tee": [
+   "Generico"
+  ],
+  "contribution": "sistema",
+  "evaluation": "nao-informado",
+  "new_hw": false,
+  "operational_core": false,
+  "note": "Container security framework; confidential computing mentioned vaguely, not the object."
+ }
+]

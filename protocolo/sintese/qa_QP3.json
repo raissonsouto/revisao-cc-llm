@@ -1,0 +1,542 @@
+[
+  {
+    "key": "sato2025towards",
+    "title": "Towards GPU Passthrough in Intel TDX: Design Challenges and Early Baselines",
+    "status": "inaccessible",
+    "source_url": null,
+    "Q1": null,
+    "Q2": null,
+    "Q3": null,
+    "Q4": null,
+    "Q5": null,
+    "Q6": null,
+    "evidence": {
+      "access_attempts": "Semantic Scholar (DOI and title match): openAccessPdf status CLOSED, no arXiv id in externalIds; supplementary arXiv API title search: 0 results; publisher PDF paywalled (IEEE), not attempted."
+    },
+    "tee": null,
+    "hardware": null,
+    "platform": null,
+    "workloads": null,
+    "main_results": null,
+    "operational_aspects": null,
+    "stated_limitations": null,
+    "peer_reviewed": null,
+    "vendor_affiliation": null
+  },
+  {
+    "key": "addison2024fedrag",
+    "title": "C-FedRAG: A Confidential Federated Retrieval-Augmented Generation System",
+    "status": "assessed",
+    "source_url": "https://arxiv.org/pdf/2412.13163",
+    "Q1": 1,
+    "Q2": 0.5,
+    "Q3": 0,
+    "Q4": 0.5,
+    "Q5": 1,
+    "Q6": 0,
+    "evidence": {
+      "Q1": "Sec. 1.3 Contributions (p.2): three explicit contributions (federated RAG system, CC-protected orchestrator architecture, evaluation).",
+      "Q2": "No threat-model section. Trust boundary only stated informally: orchestrator runs in a CC environment because 'CC is essential to prevent sensitive data from being misused by the orchestrator' (Sec. 4.1, p.8); Sec. 4.3 (p.8) says the system 'should also be subject to comprehensive cyber and privacy threat modeling', i.e. not done.",
+      "Q3": "Sec. 2.3.3 (p.5) only says 'confidential virtual machines'; no TEE technology, CPU/GPU, cloud or software versions. Only models named (Llama3-8B-Instruct 4-bit via Ollama, bge-reranker-base, Contriever).",
+      "Q4": "Sec. 3 (pp.6-7): corpora, top-8 retrieval, 8-chunk context, PubMedQA (500 Qs) and BioASQ-Y/N (618 Qs), accuracy ± std via MIRAGE. Evaluates answer accuracy only; no repetitions described and no measurement of CC overhead/latency.",
+      "Q5": "Sec. 4.1 'Assumptions and Limitations' (pp.7-8) plus Sec. 4.2-4.3 open issues (IAM, key management, threat modeling).",
+      "Q6": "No code/data URL for C-FedRAG (NVFlare is cited but no artifact released).",
+      "vendor_affiliation": "Authors from Deloitte and NVIDIA (corresponding author @nvidia.com).",
+      "peer_reviewed": "arXiv preprint (arXiv:2412.13163v2); no venue in header."
+    },
+    "tee": [
+      "Confidential VM (technology unspecified)"
+    ],
+    "hardware": "Not reported",
+    "platform": "Not reported",
+    "workloads": "Llama3-8B-Instruct 4-bit quantized (Ollama) for generation; BAAI/bge-reranker-base re-ranker; Contriever embeddings (FAISS/Chroma); MedRAG corpora (PubMed, Wikipedia, StatPearls, Textbooks) split across 2 simulated sites; top-8 chunks per dataset, 32 re-ranked to 8; MIRAGE PubMedQA (500) and BioASQ-Y/N (618). No batch size/sequence length reported.",
+    "main_results": [
+      "Table 1 (p.7): C-FedRAG (Re-rank Model) 65.40 ± 2.13 PubMedQA, 79.61 ± 1.62 BioASQ-Y/N, Avg. 72.51, vs MedRag (MedCorp, centralized) 67.20 ± 2.10 / 74.60 ± 1.75 / 70.90.",
+      "Table 1 (p.7): CoT baseline without RAG 54.03 ± 2.23 / 65.52 ± 1.91 / 59.78; C-FedRAG (Embedding Rank) 61.60 ± 2.18 / 76.05 ± 1.72 / 68.83.",
+      "No performance/overhead numbers for the confidential-computing environment are reported; the source of any CC overhead is not analyzed."
+    ],
+    "operational_aspects": [
+      "Whole orchestrator (FLARE server, HF TEI re-ranker, Ollama text generation, Streamlit UI) placed inside one CC environment; data providers only reply and never receive inbound connections (Fig. 3 p.6; Sec. 4.1 p.8).",
+      "Transport security via NVFlare mutual TLS with X.509 certificate chains (Sec. 2.3.1, p.5). Attestation flow, key release and GPU use are not described.",
+      "Open issue (Sec. 4.3, p.8): if providers encrypt retrieved context, managing and exchanging multiple keys across providers still needs to be designed."
+    ],
+    "stated_limitations": [
+      "Proof of concept limited to text-only RAG with a single LLM at the aggregator site (Sec. 4.1, p.8).",
+      "Federated identity and access management across providers not solved (Sec. 4.2, p.8).",
+      "No formal threat modeling done; data-poisoning and over-curious orchestrator left for future work (Sec. 4.3, p.8)."
+    ],
+    "peer_reviewed": false,
+    "vendor_affiliation": true
+  },
+  {
+    "key": "park2026empirical",
+    "title": "An Empirical Study of LLM Serving in Confidential GPUs",
+    "status": "inaccessible",
+    "source_url": null,
+    "Q1": null,
+    "Q2": null,
+    "Q3": null,
+    "Q4": null,
+    "Q5": null,
+    "Q6": null,
+    "evidence": {
+      "access_attempts": "Semantic Scholar (DOI and title match): openAccessPdf status CLOSED, no arXiv id in externalIds; supplementary arXiv API title search: 0 results; publisher PDF paywalled (IEEE), not attempted."
+    },
+    "tee": null,
+    "hardware": null,
+    "platform": null,
+    "workloads": null,
+    "main_results": null,
+    "operational_aspects": null,
+    "stated_limitations": null,
+    "peer_reviewed": null,
+    "vendor_affiliation": null
+  },
+  {
+    "key": "aggarwal2026tool",
+    "title": "Tool Calling Behind the Curtain: Secure Function Execution for Agentic LLMs Inside Confidential VMs",
+    "status": "assessed",
+    "source_url": "https://cspub-ijcisim.org/index.php/ijcisim/article/download/4123/3304",
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 1,
+    "Q6": 0,
+    "evidence": {
+      "Q1": "Abstract and Sec. 1 (pp.791-792) state C-MCP and its three components (three-zone topology, Anonymization Transform Layer, Attested Egress Policies) and the paper roadmap.",
+      "Q2": "Trust boundaries are explicit: infrastructure operator untrusted (Sec. 2.2, p.793); Table 1 zone trust model (p.794); adversarial tool outputs, cumulative re-identification and covert-channel threats (Secs. 3.3, 4.2-4.3, pp.794-796); side channels assumed away (Sec. 7.6, p.801). No separate threat-model section.",
+      "Q3": "No implementation or test environment (design proposal).",
+      "Q4": "No empirical evaluation. Table 3 (pp.797-798) overheads are projected from Zhu et al. [6], not measured.",
+      "Q5": "Sec. 7.6 'Limitations' (p.801).",
+      "Q6": "'no public reference implementation exists at the time of writing' (Sec. 7.6, p.801).",
+      "vendor_affiliation": "Sole author at Meta (USA). Meta operates its own CC deployment (WhatsApp Private Processing) and publishes Llama, but does not sell TEEs, GPUs or cloud, so coded false (borderline).",
+      "peer_reviewed": "Journal article (IJCISIM, ISSN 2150-7988, vol. 18(13s), pp. 791-802)."
+    },
+    "tee": [
+      "AMD SEV-SNP",
+      "Intel TDX (mentioned)",
+      "NVIDIA H100 Confidential Computing (mentioned)"
+    ],
+    "hardware": "None (no experiments). Text cites AMD SEV-SNP CVMs with up to ~512 GB encrypted memory and NVIDIA H100 CC.",
+    "platform": "Not applicable (design proposal); motivated by Meta WhatsApp Private Processing (SEV-SNP + NVIDIA CC GPUs).",
+    "workloads": "None evaluated; agentic ReAct workflows (1 to 15 reasoning steps) and Llama 4 discussed conceptually; case studies in healthcare, legal and finance.",
+    "main_results": [
+      "Table 3 (pp.797-798), projected rather than measured: cumulative TEE overhead ~5% single-shot summarization; ~16% simple Q&A with one tool call; ~25–36% moderate agentic workflow (5–7 ReAct steps); ~40–75% complex agentic workflow (8–15 ReAct steps), assuming ~5% per step.",
+      "Cited from [6] (p.797): 'GPU-internal computation adds approximately 2–5% overhead, while CPU-GPU data transfer via PCIe constitutes the primary penalty, remaining below approximately 5% per inference step'.",
+      "Memory (p.798): 'current hardware supports up to approximately 512 GB encrypted memory per CVM', leaving 'limited batch processing headroom' for the largest Llama 4 variants."
+    ],
+    "operational_aspects": [
+      "Attested Egress Policies are baked into the CVM image at build time, signed by the CVM attestation key and published to a transparency ledger. Any change requires a new binary and a fresh attestation cycle (Sec. 4.3, p.795). Tiered AEP governance (static, registry-governed in an attested CVM, user-delegated) is proposed (Sec. 7.2, p.800).",
+      "Model supply chain (Sec. 5.3, p.798): a Merkle tree over model weight tensors, with the root hash checked at CVM load against the value in the attestation report. Tokenizer files and LoRA adapters are also committed in the attested SBOM.",
+      "Zone 2 enclave-to-enclave tools use mutual RA-TLS between CVMs. Zone 3 egress goes through OHTTP with no client authentication, preserving non-targetability (Secs. 3.3, 4.1, pp.794-795)."
+    ],
+    "stated_limitations": [
+      "Design proposal only: no implementation, and ATL/AEP overheads are projected rather than measured (Sec. 7.6, p.801).",
+      "Assumes a correctly implemented TEE with no microarchitectural side channels beyond page-level access patterns (Sec. 7.6, p.801).",
+      "Anonymization transforms are only conceptual; formal privacy verification of the entropy bounds is future work (Sec. 7.6, p.801)."
+    ],
+    "peer_reviewed": true,
+    "vendor_affiliation": false
+  },
+  {
+    "key": "brito2023soteria",
+    "title": "SOTERIA: Preserving Privacy in Distributed Machine Learning",
+    "status": "inaccessible",
+    "source_url": null,
+    "Q1": null,
+    "Q2": null,
+    "Q3": null,
+    "Q4": null,
+    "Q5": null,
+    "Q6": null,
+    "evidence": {
+      "access_attempts": "Semantic Scholar: openAccessPdf BRONZE at https://dl.acm.org/doi/pdf/10.1145/3555776.3578591, which returned HTTP 403 (ACM DL). Retry not performed. No arXiv id; arXiv not found."
+    },
+    "tee": null,
+    "hardware": null,
+    "platform": null,
+    "workloads": null,
+    "main_results": null,
+    "operational_aspects": null,
+    "stated_limitations": null,
+    "peer_reviewed": null,
+    "vendor_affiliation": null
+  },
+  {
+    "key": "ruocco2024aligning",
+    "title": "Aligning Confidential Computing with Cloud-native ML Platforms",
+    "status": "assessed",
+    "source_url": "https://www.ndss-symposium.org/wp-content/uploads/aiscc2024-14-paper.pdf",
+    "Q1": 1,
+    "Q2": 0.5,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Q6": 0,
+    "evidence": {
+      "Q1": "1-page extended abstract. Objective in abstract (p.1): look at how ML pipeline tools align with Confidential Containers and what is needed to bridge gaps. Contribution is the enumerated list of 5 challenges (p.1).",
+      "Q2": "Brief statement only (p.1): 'Confidential computing's threat model treats the cloud provider as untrusted', and the Kubernetes control plane 'is assumed to be untrusted and part of the cloud provider's software stack'. No adversary model.",
+      "Q3": "No environment (position abstract).",
+      "Q4": "No evaluation.",
+      "Q5": "No limitations discussed.",
+      "Q6": "No artifacts.",
+      "vendor_affiliation": "All authors IBM Research.",
+      "peer_reviewed": "Footer: Workshop on AI Systems with Confidential Computing (AISCC) 2024, co-located with NDSS, doi 10.14722/aiscc.2024.23014. 1-page extended abstract."
+    },
+    "tee": [
+      "Intel TDX",
+      "AMD SEV-SNP (via Confidential Containers / Kata)",
+      "confidential GPUs mentioned as still novel"
+    ],
+    "hardware": "Not reported",
+    "platform": "Kubernetes with Confidential Containers (CoCo, Kata VMs, peer pods). Azure ML Pipelines, AWS SageMaker Pipelines, Google Vertex AI Pipelines, Kubeflow and Metaflow cited as ML pipeline platforms (not evaluated).",
+    "workloads": "None (generic ML pipeline DAGs: data cleaning, training, tuning, evaluation, deployment; not LLM-specific).",
+    "main_results": [
+      "No empirical results. Five challenges identified (p.1): (1) CoCo needs hardware, firmware and kernel support; (2) each pod runs in a Kata VM, which is hard when the K8s control plane is itself virtualized; (3) ML pipelines cannot express a confidential environment; (4) some pipeline features may need restriction; (5) pipelines cannot handle protected nodes/edges in their DAGs."
+    ],
+    "operational_aspects": [
+      "CoCo 'peer pods' feature is needed to handle nested virtualization when launching pipelines on virtualized Kubernetes (p.1).",
+      "In a 'CoCo-enlightened ML pipeline', each DAG node is a container image that interacts with a relying party for attestation and decryption, and I/O edges become encrypted mounts. Computations must be encrypted client-side before upload (p.1).",
+      "Features such as SageMaker step caching or Vertex AI 'predefined components' may need to be dropped or modified (p.1)."
+    ],
+    "stated_limitations": [
+      "None stated (1-page extended abstract). Notes that CoCo had not reached v1.0 and that GPU TEE support was 'still novel' (p.1)."
+    ],
+    "peer_reviewed": true,
+    "vendor_affiliation": true
+  },
+  {
+    "key": "mohan2024securing",
+    "title": "Securing AI Inference in the Cloud: Is CPU-GPU Confidential Computing Ready?",
+    "status": "inaccessible",
+    "source_url": null,
+    "Q1": null,
+    "Q2": null,
+    "Q3": null,
+    "Q4": null,
+    "Q5": null,
+    "Q6": null,
+    "evidence": {
+      "access_attempts": "Semantic Scholar (DOI and title match): openAccessPdf status CLOSED, no arXiv id in externalIds; supplementary arXiv API title search: 0 results; publisher PDF paywalled (IEEE), not attempted."
+    },
+    "tee": null,
+    "hardware": null,
+    "platform": null,
+    "workloads": null,
+    "main_results": null,
+    "operational_aspects": null,
+    "stated_limitations": null,
+    "peer_reviewed": null,
+    "vendor_affiliation": null
+  },
+  {
+    "key": "chrapek2024fortify",
+    "title": "Fortify Your Foundations: Practical Privacy and Security for Foundation Model Deployments In The Cloud",
+    "status": "assessed",
+    "source_url": "https://arxiv.org/pdf/2410.05930",
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 1,
+    "Q4": 1,
+    "Q5": 0.5,
+    "Q6": 0.5,
+    "evidence": {
+      "Q1": "Abstract (p.1) and Sec. 1 (p.2) state the threat-model analysis, the TEE deployment flow, the SGX/TDX implementation and the overhead results, with a section roadmap.",
+      "Q2": "Sec. 2 'FM threat model' (pp.2-3, Fig. 2): actors (CSP, model provider, users), three threat surfaces (eavesdropping, tampering, CSP violations). 'the only trusted entity is the hardware itself'; OS, network, admins and CSP untrusted. Sec. 4.1 (p.5) maps protections to threats.",
+      "Q3": "Sec. 6.1 (p.9): dual-socket Intel Xeon 'Platinum GOLD 6530', 32 cores, 16x32GiB DDR5-4800; Ubuntu 23.10, Python 3.10.14, PyTorch 2.2.0, transformers 4.35.2, IPEX 2.2.0, oneCCL 2.2.0, Gramine v1.7; sub-NUMA clustering disabled, one thread per core. Missing: TDX module/firmware, host kernel and QEMU versions.",
+      "Q4": "Sec. 6.1-6.2 (p.9): baselines bare metal and plain VM vs Gramine-SGX and TDX; batch 6 / beam 4 for throughput, batch 1 / beam 1 for latency; 1024 input / 128 output tokens; multiple runs with at least 1000 tokens per model/system; |Z|>3 outliers filtered (0.64% on average); bf16 and int8.",
+      "Q5": "No limitations section. Scope limits are stated (inference only, no multi-host setup, p.3), plus discussion of GPU TEEs not evaluated and VM-TEE TCB/virtualization tax (Sec. 7, p.10), and the bare-metal-baseline caveat (p.10).",
+      "Q6": "Says 'We release our Manifests' and an optimized TDX VM definition file (pp.7-8) and 'share our configuration files' (abstract), but gives no URL.",
+      "vendor_affiliation": "ETH Zurich and Intel Labs (Berlin, Portland); hardware provided by Intel.",
+      "peer_reviewed": "arXiv preprint (arXiv:2410.05930v1); no venue in header."
+    },
+    "tee": [
+      "Intel SGX (Gramine LibOS)",
+      "Intel TDX"
+    ],
+    "hardware": "Dual-socket Intel Xeon 'Platinum GOLD 6530' (as written), 32 cores, 16x32GiB 4800MHz DDR5; CPU-only inference using AMX/AVX (no GPU).",
+    "platform": "Bare metal (hardware provided by Intel); not a public cloud.",
+    "workloads": "Llama2 7B and 13B (chat), bf16 and int8; PyTorch + IPEX, DeepSpeed in TDX; throughput at batch size 6, beam 4; latency at batch size 1, beam 1; 1024 input and 128 output tokens.",
+    "main_results": [
+      "'The overhead of Gramine-SGX is between 4.58-6.55% while the TDX overhead is between 5.83-11.14%.' (p.9)",
+      "'running inside a VM has a non-negligible performance overhead of 1.85-5.11% to which TDX adds additional overhead of 3.12-7.54%' (p.9)",
+      "Overhead source: 'As these TEEs do not access any network or drive during the computation, most of the overhead comes from the protected memory accesses.' (p.10). int8 latency overheads are attributed to constant memory-access latency from memory protection and guest-to-host address translation (pp.9-10).",
+      "Headline: 'less than 10% overhead versus bare metal for the full Llama2 7B and 13B inference pipelines' (abstract, p.1); 'TEEs incur only 4-7% throughput reduction' (p.2)."
+    ],
+    "operational_aspects": [
+      "Deployment flow (Fig. 3, Sec. 4, p.5): the model provider requests a TEE instance, obtains an attestation report with a public key, checks it with a verifier (CSP service or third party such as Intel Tiber) against expected measurements, then provisions encryption keys so the TEE can load the encrypted model. End users connect via RA-TLS.",
+      "Load balancers/gateways that terminate TLS can prevent users from attesting the TEE, and CSP attestation services should themselves run in a TEE attested by a third party (Sec. 4.2, p.6).",
+      "Tuning matters more than TEE features: the TDX VM definition file 'can have a larger impact on the final performance than enabling or disabling the security features of TDX'. Sub-NUMA clustering was disabled because TEE drivers/OS do not support it; huge pages and no hyperthreads for TDX (Secs. 5.2-5.3, p.8). H100 CC was then available only on Azure (Sec. 7.1, p.10)."
+    ],
+    "stated_limitations": [
+      "Inference only; distributed multi-host setups not considered (Sec. 2, p.3).",
+      "GPU TEEs not evaluated; H100 CC overheads 'not yet been widely verified' (Sec. 7.1, p.10).",
+      "Bare-metal baseline makes overheads larger than a cloud user (already virtualized) would see; VM-based TEEs carry a larger TCB (pp.10)."
+    ],
+    "peer_reviewed": false,
+    "vendor_affiliation": true
+  },
+  {
+    "key": "dhar2022empowering",
+    "title": "Empowering Data Centers for Next Generation Trusted Computing",
+    "status": "assessed",
+    "source_url": "https://arxiv.org/pdf/2211.00306",
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 0.5,
+    "Q4": 1,
+    "Q5": 0.5,
+    "Q6": 0,
+    "evidence": {
+      "Q1": "Sec. 1 (p.2) lists contributions: design-space exploration, TEEs on DSAs (AI accelerator, SSD), simulation-based evaluation.",
+      "Q2": "'Threat Model' paragraph (p.3): attacker controls host OS, hypervisors, management plane, nodes, network devices, chipset/BIOS, plus a physical bus-probing attacker. Iago, side channels, trojans and DoS out of scope. TCB stated (p.4); Sec. 6 security analysis (pp.8-9).",
+      "Q3": "Table 1 (p.10): 2x Intel Xeon Gold 6240R/1TB, Huawei Atlas 300T (Ascend 910), Intel i9 11900K/128GB, NVIDIA GeForce RTX 3080, AWS F1, Xilinx UltraScale+ VCU11[8]; Ubuntu 20.04(.5). Simulators named (DRAMSim3 DDR4-3200-x8, SimpleSSD, gem5; 800 MHz, 28 nm). No driver/runtime/firmware versions.",
+      "Q4": "Secs. 7-8 (pp.9-13): cycle-accurate simulation plus RTL synthesis; real CNN workloads (Table 3), FIO on 5 SSD models, PyTorch training traces on GPU, DNNWeaver/SVD on FPGA; metrics are cycles, latency, overhead % and area/power. Deterministic simulation; GPU/FPGA overheads are estimates from traces.",
+      "Q5": "No dedicated section. Out-of-scope threats (p.3), design assumptions (static memory, at least one CPU-TEE, single-tenant non-TEE nodes, p.5), single-threaded SC prototype and slow simulation (p.10).",
+      "Q6": "No code/data URL.",
+      "vendor_affiliation": "Huawei Zurich Research Center and ETH Zurich.",
+      "peer_reviewed": "arXiv preprint (arXiv:2211.00306v1); no venue in header."
+    },
+    "tee": [
+      "CPU TEEs (generic: Intel SGX, AMD SEV, Arm CCA, Keystone)",
+      "Graviton (GPU TEE proposal)",
+      "ShEF (FPGA TEE)",
+      "Proposed TEE extensions for Ascend AI accelerator and SSD"
+    ],
+    "hardware": "2x Intel Xeon Gold 6240R (1 TB DRAM); Huawei Atlas 300T (Ascend 910 SoC, 32 core); Intel i9 11900K (128 GB); NVIDIA GeForce RTX 3080; Intel Xeon 2nd Gen Scalable host; AWS F1 (FPGA); Xilinx UltraScale+ VCU11[8]; RTL synthesized in 28 nm HKMG (Table 1, p.10).",
+    "platform": "Bare metal plus cycle-accurate simulation; AWS F1 instances for the FPGA/ShEF experiments.",
+    "workloads": "CNN inference on Ascend (ResNet-34/50 at batch 1/8/16, RetinaNet-RN50-fpn, SSD300-VGG-16, UNet, YOLO V3) on CIFAR-10 and ImageNet; GPU training traces (ResNet-32/50, VGG16, SqueezeNet1_1, AlexNet, batch 8–32, TinyImagenet); FIO 4KB on 5 SSDs; DNNWeaver and SVD on FPGA. No LLM workloads.",
+    "main_results": [
+      "'On average, our accelerator incurs an overhead of 12% during setup, 1.0141% during inference runtime, and 4.4 ms of teardown time.' (p.2)",
+      "'we see a worst-case overhead of 14.89% for the synthetic memory-bound workloads (P acc), but only 3.98% for a real-world AI workload (Resnet-50, batch size = 1)'. Memory-bound computation 'engages the protection units (ACU and MPE) more' (pp.10-11).",
+      "GPU: 'we use the traces to estimate 1.89% total overhead of adding AES256-GCM'. MMIO happens only at setup/load/teardown (p.12).",
+      "Security controller: AES256-GCM via AES-NI '2.59 GB/s/core'; a single core handles 19 concurrent CPU-FDUs; a multi-core SC 'theoretically can handle up to 912 nodes' (p.13)."
+    ],
+    "operational_aspects": [
+      "The tenant submits a manifest to the unchanged CSP management plane. Attestation reports from the FDUs and the security controller are verified by the user, who then provisions a job-specific key K (Secs. 3.3-4.1, pp.5-6).",
+      "The SC resets non-TEE nodes to factory configuration, tracks allocations in an Enclave Routing Table (one job per node) and resets nodes on release (p.6).",
+      "Multi-tenancy: no noticeable degradation for real workloads with 4 tenants. ~30% slowdown under a synthetic memory-bound stress test with 4 tenants (p.11)."
+    ],
+    "stated_limitations": [
+      "Iago attacks, side channels, hardware trojans and DoS out of scope (p.3).",
+      "Assumes static memory allocation, at least one CPU-TEE node per job, and no multi-tenancy on non-TEE nodes (p.5).",
+      "SC prototype is single-threaded and bottlenecked by AES-GCM bandwidth. AI-accelerator simulation is very slow (1 s real ≈ 20K s simulated) (p.10)."
+    ],
+    "peer_reviewed": false,
+    "vendor_affiliation": true
+  },
+  {
+    "key": "lee2025iovalve",
+    "title": "IOValve: Leakage-Free I/O Sandbox for Large-Scale Untrusted Data Processing",
+    "status": "inaccessible",
+    "source_url": null,
+    "Q1": null,
+    "Q2": null,
+    "Q3": null,
+    "Q4": null,
+    "Q5": null,
+    "Q6": null,
+    "evidence": {
+      "access_attempts": "Semantic Scholar: openAccessPdf HYBRID (CC-BY-NC-SA) at https://dl.acm.org/doi/pdf/10.1145/3719027.3765121, which returned HTTP 403. This was the second 403 from ACM DL, so the source was abandoned per protocol. No arXiv id; arXiv API title search returned 0 results."
+    },
+    "tee": null,
+    "hardware": null,
+    "platform": null,
+    "workloads": null,
+    "main_results": null,
+    "operational_aspects": null,
+    "stated_limitations": null,
+    "peer_reviewed": null,
+    "vendor_affiliation": null
+  },
+  {
+    "key": "wang2024fastrack",
+    "title": "Fastrack: Fast IO for Secure ML using GPU TEEs",
+    "status": "assessed",
+    "source_url": "https://arxiv.org/pdf/2410.15240",
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 0.5,
+    "Q4": 0.5,
+    "Q5": 0.5,
+    "Q6": 0,
+    "evidence": {
+      "Q1": "Abstract (p.1) and 'Our contributions' (p.3): three optimizations (direct user-GPU TEE channel, multi-chaining authentication, decryption pipeline).",
+      "Q2": "Sec. 2 'Threat model' (p.3): adversary controls all system software and has physical access (PCIe/DRAM bus snooping, DMA buffers). CPU/GPU packages, CVM and on-package HBM trusted; side channels out of scope. Sec. 5.4 security analysis (pp.8-9).",
+      "Q3": "Sec. 6 (p.9): single NVIDIA H100, Intel Xeon Gold 6548Y+, 512GB DRAM, Intel TDX CVM, OpenSSL plus custom CUDA kernels. No driver, CUDA, kernel or firmware versions.",
+      "Q4": "Sec. 6 (pp.9-11): GraphSAGE (ogbn-products, batch 1024), ResNet50 (ImageNet, batch 64), TTNN (MovieLens 1M, batch 1024); per-batch runtime breakdown; comparison with physical CC on/off. Baseline is the authors' re-implementation of the NVIDIA protocol. No repetitions or variance reported.",
+      "Q5": "No dedicated section. Sec. 6.7 (p.11): only one H100, so no LLM/distributed evaluation. pp.5, 11: NVIDIA CC implementation details unavailable, so the baseline is re-implemented and no breakdown is possible on real CC.",
+      "Q6": "No code URL.",
+      "vendor_affiliation": "All authors University of Southern California.",
+      "peer_reviewed": "arXiv preprint (arXiv:2410.15240v1); no venue in header."
+    },
+    "tee": [
+      "NVIDIA H100 Confidential Computing",
+      "Intel TDX (CVM hosting GPU driver)"
+    ],
+    "hardware": "1x NVIDIA H100 GPU; Intel Xeon Gold 6548Y+ with 512 GB DRAM (p.9).",
+    "platform": "Single on-premises server (bare-metal host with TDX CVM); no public cloud.",
+    "workloads": "GraphSAGE 3-layer (ogbn-products, batch 1024), ResNet50 v1.5 (ImageNet, batch 64), Two-Tower NN (MovieLens 1M, batch 1024); training and inference. No LLM workloads (Sec. 6.7).",
+    "main_results": [
+      "Overhead magnitude (abstract, p.1): AES-GCM 'can increase the communication cost between CPU and GPU TEEs by 12.69 − 33.53×', making 'GPU TEE inference becoming 54.12% − 903.9% slower and GPU TEE training 10% − 455% slower'.",
+      "Overhead source (p.9), ResNet50: 'Of the 3.96 milliseconds per batch, around 312.5 microseconds are spent on actual PCI-e transfer, approximately 70.3 microseconds on GPU decryption, around 1.13 milliseconds on GPU authentication, and about 2.44 milliseconds on CPU encryption. This results in a 12.7× penalty'. Causes: CPU re-encryption, sequential GMAC authentication, operation serialization.",
+      "'up to an 84.6% runtime reduction (an improvement of 6.49×) over the baseline for end-to-end inference and up to a 72.5% runtime reduction (an improvement of 3.63×) for end-to-end training with GraphSAGE' (p.11).",
+      "Versus CC off (p.11): ResNet50 matches non-CC; TTNN '6.9% slowdown' inference and '2.7% slowdown' training; GraphSAGE '38.7% slowdown' inference and '24.2% slowdown' training."
+    ],
+    "operational_aspects": [
+      "The user shares a symmetric key directly with the GPU TEE (Diffie-Hellman, same as the CPU-GPU exchange). The CPU TEE only places ciphertext plus MAC in the bounce buffer, which removes CPU re-encryption from the critical path (Sec. 5.1, p.6).",
+      "Preprocessing moved from the CPU TEE to the GPU (e.g., NVIDIA DALI) to avoid decrypting in the CPU TEE and to reduce PCIe bytes (~112 KiB vs ~588 KiB per ImageNet image) (pp.6-7).",
+      "Multi-GPU/LLM: 'Since we only had access to one H100 GPU, LLM training evaluations are impractical'. Distributed overheads were not measured (Sec. 6.7, p.11)."
+    ],
+    "stated_limitations": [
+      "Single H100; no LLM or distributed multi-GPU evaluation (Sec. 6.7, p.11).",
+      "NVIDIA CC internals unpublished, so the baseline is a re-implementation and no per-component breakdown is possible on real CC hardware (pp.5, 11).",
+      "Side channels out of scope; multi-chaining reveals its own presence through extra bytes (pp.3, 9)."
+    ],
+    "peer_reviewed": false,
+    "vendor_affiliation": false
+  },
+  {
+    "key": "yin2026serialized",
+    "title": "The Serialized Bridge: Understanding and Recovering LLM Serving Performance under Blackwell GPU Confidential Computing",
+    "status": "assessed",
+    "source_url": "https://arxiv.org/pdf/2606.23969",
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 1,
+    "Q4": 1,
+    "Q5": 1,
+    "Q6": 0.5,
+    "evidence": {
+      "Q1": "Abstract (p.1) and Sec. 1.1 'Contributions' (p.2): bridge performance model, root cause and recovery in vLLM, CC-aware loading/KV policies, B300 fabric-tenant qualification.",
+      "Q2": "Sec. 2.2 'Trust Model' (p.3): TDX for the CPU boundary, GPU-CC for the GPU domain. The host launches CVMs, assigns devices and operates Fabric Manager/NVLSM. Lists what the tenant can and cannot verify. Gap analyzed in Sec. 7.3 (pp.13-14).",
+      "Q3": "Sec. 3.1 (p.4): Supermicro X14 2U (2x Xeon 6730P, 512 GB, 2x RTX PRO 6000 Blackwell SE) and X14 8U (2x Xeon 6787P, 3,072 GB, HGX B300 8-GPU); Ubuntu 25.10, kernel 6.14.0-1008-intel, dstack 0.5.9, guest driver 595.58.03; H200 with vLLM 0.22.1. Gaps: B300 vLLM image is ':latest' and TDX module/firmware versions are not given.",
+      "Q4": "Secs. 3.3-6 (pp.4-12): controlled CC-on/off comparisons on the same harness, profiler accounting, single-variable patch refutations, concurrency sweeps (c=64–512), replication on a second platform and on H200. B300 headline numbers are single runs; Pro 6000 had repeat/sweep coverage (Sec. 3.4, p.5).",
+      "Q5": "Sec. 10 'Limitations' (p.15): statistical scope, mechanism attribution, qualified recovery, coverage, generational scope.",
+      "Q6": "Says 'we publish raw artifacts for every row in the repository evidence index' and cites a repository README (pp.4-5, 15), but no repository URL in the paper.",
+      "vendor_affiliation": "Both authors at Phala Network (confidential-cloud provider, dstack). Hardware access from Supermicro. Coded true as a confidential-cloud vendor (borderline).",
+      "peer_reviewed": "arXiv preprint (arXiv:2606.23969v2, May 2026); no venue in header."
+    },
+    "tee": [
+      "Intel TDX",
+      "NVIDIA GPU Confidential Computing (Blackwell RTX PRO 6000, B300; Hopper H200 boundary check)",
+      "Multi-GPU CC over NVSwitch with NVLink encryption (NVLE)"
+    ],
+    "hardware": "Supermicro X14 2U: 2x Intel Xeon 6730P, 512 GB DDR5-4800, 2x NVIDIA RTX PRO 6000 Blackwell Server Edition 96 GB GDDR7. Supermicro X14 8U: 2x Intel Xeon 6787P, 3,072 GB DDR5-5200, NVIDIA HGX B300 8-GPU (288 GB HBM3e per GPU). 1x H200 for boundary experiments (p.4).",
+    "platform": "Bare metal (vendor-provided access via Supermicro JumpStart), CVMs launched with dstack; no public cloud.",
+    "workloads": "vLLM serving: GPT-OSS-120B (MLPerf-shaped online, qps=1.19; 59 GiB/15-shard model load), Qwen3.6-27B-FP8 dense decode (128 prompts, c=128, 1k/1k tokens), Gemma-4-31B-it (c=128), MoE Qwen3.6-35B-A3B-FP8 and Gemma-4-26B-A4B-it, Qwen2.5-3B KV-churn, DeepSeek V4 Flash 8k/1k c=64, GLM-4.7-Flash-MTP-NVFP4; concurrency sweeps 64–512; microbenchmarks (BF16 matmul 8192x8192, H2D/D2H copies).",
+    "main_results": [
+      "Compute at parity, movement taxed: 'BF16 matmul (8192x8192) on B300 runs at 1573.70 TFLOPS with CC off and 1569.81 TFLOPS with CC on - 0.998x' (p.5). 'Sustained single-context host/device bandwidth drops to 0.20-0.21x under CC on B300 (55.48 to 11.26 GB/s H2D)' (p.6).",
+      "Serving (Table, p.7): dense decode Qwen3.6-27B-FP8 3302→2873 tok/s (-13.0%); MoE Qwen3.6-35B-A3B-FP8 -24.7%; Gemma-4-26B-A4B-it -27.6%; KV restore Qwen2.5-3B warm TTFT 405.4→935.2 ms (+131%); GPT-OSS-120B MLPerf qps=1.19 -1.1%.",
+      "Overhead source (pp.6-9): the CVM-GPU bridge. Secure copy channels serialize per CUDA context, non_blocking copies block, and each crossing pays a 'roughly 330 microseconds per call' setup cost. In vLLM, 'aten::_to_copy ... accounts for +1545 ms of the +1561 ms total slowdown' (44x per-call slowdown). CPU AES-GCM is on the path but cipher throughput is not the limiter (Sec. 4.3).",
+      "Recovery: '--no-async-scheduling' 'closes 57% of the CC gap' (p.9); worker-thread drain up to 92% at c=512 (qualified); GPT-OSS-120B load 287.09 s → 8.36 s with a CC-aware context pool (p.11)."
+    ],
+    "operational_aspects": [
+      "B300 multi-GPU confidential tenants (Sec. 7.1, p.13): Fabric Manager exposes 15 partitions (1/2/4/8 GPU), activation 10-20 s per tenant; 'cudaMemcpyPeer sustains 510.4 GB/s over NVLink inside the CVM'; concurrent isolated n=2 tenants, and n=4 tenants passing GPU attestation.",
+      "Composite attestation gap (Sec. 7.3, pp.13-14): the tenant can verify TDX evidence, GPU-CC mode/ready state and GPU attestation reports, but not the Fabric Manager binary/config or NVSwitch routing tables ('The fabric works as a confidential resource before it is an attestable one'). Proposed fix: FM in an attestable service VM, signed routing state, TDISP.",
+      "Scheduling/elasticity (Secs. 6.1, 7.2, pp.12-13): the partition vocabulary becomes the scheduling API; fabric-state health checks are needed as a scheduling precondition; model load time (287 s vs 8.4 s) decides whether confidential GPU capacity can be elastic. Secure-context lifecycle costs 5.2 s to create and 3.9 s to destroy per 8 workers."
+    ],
+    "stated_limitations": [
+      "B300 headline numbers are single-run point measurements from a time-bounded access window (pp.4-5, 15).",
+      "The 330 µs per-crossing cost is inferred from guest-side timing, not driver/copy-engine tracing (p.15).",
+      "n=4/n=8 workloads, NCCL collectives and CC-on vs CC-off NVLink overhead were not measured; cross-platform serving rows use different vLLM images (p.15)."
+    ],
+    "peer_reviewed": false,
+    "vendor_affiliation": true
+  },
+  {
+    "key": "gudipati2026confidential",
+    "title": "Confidential and Attack-Resilient Edge LLM Serving for Multilingual Chatbots",
+    "status": "inaccessible",
+    "source_url": null,
+    "Q1": null,
+    "Q2": null,
+    "Q3": null,
+    "Q4": null,
+    "Q5": null,
+    "Q6": null,
+    "evidence": {
+      "access_attempts": "Semantic Scholar (DOI and title match): openAccessPdf status CLOSED, no arXiv id in externalIds; supplementary arXiv API title search: 0 results; publisher PDF paywalled (IEEE), not attempted."
+    },
+    "tee": null,
+    "hardware": null,
+    "platform": null,
+    "workloads": null,
+    "main_results": null,
+    "operational_aspects": null,
+    "stated_limitations": null,
+    "peer_reviewed": null,
+    "vendor_affiliation": null
+  },
+  {
+    "key": "foschine2026reproducible",
+    "title": "A Reproducible Evaluation of Confidential Computing for AI Inference in Public Clouds",
+    "status": "assessed",
+    "source_url": "https://sol.sbc.org.br/index.php/sbseg_estendido/article/download/44538/44301",
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 0.5,
+    "Q4": 0.5,
+    "Q5": 1,
+    "Q6": 1,
+    "evidence": {
+      "Q1": "Sec. 1 (p.2): four explicit contributions (SEV-SNP/TDX evaluation, auditable benchmarking infrastructure, metrics analysis, discussion of confounders).",
+      "Q2": "Sec. 2.3 'Threat Model and Scope' (pp.2-3): cloud provider controls host, virtualization stack and firmware; protected assets and target threats listed; guest vulnerabilities, output disclosure, DoS and side channels excluded; remote attestation not implemented.",
+      "Q3": "Table 1 (p.3): GCP n2d-standard-4 (AMD EPYC Milan) and c3-standard-4 (Intel Sapphire Rapids), 4 vCPU / 16 GB. No OS, kernel, library or firmware versions or region in the paper (they are said to be recorded in run artifacts, Sec. 3.3).",
+      "Q4": "Secs. 3.2-3.4 (pp.3-4): bge-m3, max length 256–2048, batch 4/8/16, docs/s, P50/P95 and tail amplification. Tables report 'best observed configurations', and 'Repetition-level measurements are not available' (Sec. 5.2, p.6).",
+      "Q5": "Sec. 5 'Discussion and Threats to Validity', 5.2 'Validity Limitations' (p.6).",
+      "Q6": "'Artifact Availability' (p.7): https://github.com/lsfoschine/PoC_Computacao_Confidencial",
+      "vendor_affiliation": "CPQD (Brazilian R&D institute); no TEE/GPU/cloud vendor.",
+      "peer_reviewed": "Header: SBSeg 2026, Anais Estendidos, Trilha de Interação com a Indústria e de Inovação (extended proceedings, industry/innovation track)."
+    },
+    "tee": [
+      "AMD SEV-SNP",
+      "Intel TDX"
+    ],
+    "hardware": "Google Cloud n2d-standard-4 (AMD EPYC Milan) and c3-standard-4 (Intel Sapphire Rapids), 4 vCPUs and 16 GB RAM each; CPU-only (no GPU).",
+    "platform": "Public cloud: Google Cloud (Confidential VMs vs same-family baseline VMs).",
+    "workloads": "CPU-only document-embedding inference with BAAI/bge-m3 on a fixed corpus; max length 256, 512, 1024, 2048; batch size 4, 8, 16. Embedding model, not generative LLM serving.",
+    "main_results": [
+      "AMD SEV-SNP vs baseline (Table 2, p.5): 'The observed throughput gain ranges from 11.5% to 13.1%, while P50 latency decreases by up to 15.6%.' (p.4)",
+      "Intel TDX vs baseline (Table 3, p.5): 'The observed throughput gain ranges from 4.8% to 5.9%.' P95 increases only at max length 256 (+2.4%).",
+      "Interpretation (abstract p.1; Sec. 5.1 p.6): 'enabling CC did not introduce systematic performance degradation'. Gains are attributed to public-cloud confounders (I/O paths, host placement, scheduling, storage), not to CC. Tail-amplification variation ranges from -2.2% to +7.2% (Table 4, p.5)."
+    ],
+    "operational_aspects": [
+      "Each run records kernel version, CPU/memory/storage info and local evidence of confidential mode (SEV-SNP guest device paths, TDX CPU flags), plus SHA-256 hashes of inputs/outputs (Sec. 3.3, p.4).",
+      "No remote attestation or key release in the PoC. The paper states production should integrate attestation reports with a verifier and KMS so secrets are released only after policy checks (Sec. 5.2, p.6).",
+      "Future work: policy-based remote attestation and secret release with Confidential Containers and Trustee, and confidential containers for Kubernetes workloads (Sec. 6, p.6)."
+    ],
+    "stated_limitations": [
+      "No repetition-level measurements; results are descriptive point estimates without confidence intervals (Sec. 5.2, p.6).",
+      "CPU-only embedding workload; not generalizable to GPU workloads, training or memory-intensive applications (Sec. 5.2, p.6).",
+      "No complete remote attestation flow; public cloud is non-deterministic (host placement, neighbours) (Sec. 5.2, p.6)."
+    ],
+    "peer_reviewed": true,
+    "vendor_affiliation": false
+  },
+  {
+    "key": "murtas2025confbench",
+    "title": "ConfBench: A Tool for Easy Evaluation of Confidential Virtual Machines",
+    "status": "inaccessible",
+    "source_url": null,
+    "Q1": null,
+    "Q2": null,
+    "Q3": null,
+    "Q4": null,
+    "Q5": null,
+    "Q6": null,
+    "evidence": {
+      "access_attempts": "Semantic Scholar: openAccessPdf GREEN preprint at https://iris.uniroma1.it/bitstream/11573/1739400/1/DeMurtas_preprint_ConfBench_2025.pdf.pdf, which returned HTTP 403 (Cloudflare 'Just a moment...' bot challenge), so it was not retried. No arXiv id; the arXiv title search 'ConfBench' returned only an unrelated paper (2608.01792, VLM confidence benchmark). Publisher (IEEE DSN) paywalled, not attempted."
+    },
+    "tee": null,
+    "hardware": null,
+    "platform": null,
+    "workloads": null,
+    "main_results": null,
+    "operational_aspects": null,
+    "stated_limitations": null,
+    "peer_reviewed": null,
+    "vendor_affiliation": null
+  }
+]

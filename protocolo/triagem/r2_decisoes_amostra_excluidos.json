@@ -1,0 +1,362 @@
+[
+ {
+  "id": "b30ae60b8379aa73fde2ba4a3d23d80e90b8f434",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Virtualized TrustZone for Arm VMs (OP-TEE, pKVM); TEE-internal mechanism, no cloud provisioning/operation contribution."
+ },
+ {
+  "id": "e47cd445e965343daa68d67d23331a21f2bdbc30",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "New device-level hardware mechanism with symbolic protocol analysis; no server TEE deployment or lifecycle dimension."
+ },
+ {
+  "id": "1e1bbebee91cdc146e44d26923ef0766da9a4b4b",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "CVMs/DCAP are trust anchor for DP power-telemetry aggregation; contribution is telemetry privacy, not CC infrastructure."
+ },
+ {
+  "id": "d684ecbeb598b3b11eee1f1acb0729de1857334c",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "OP-TEE TrustZone on Jetson edge device for ViT inference; embedded, not cloud/datacenter."
+ },
+ {
+  "id": "5bac03eff9a1412c501809994f0e87c4192ae849",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Survey on distributed ML/FL security; TEEs one of many listed defenses; off-topic secondary study."
+ },
+ {
+  "id": "bf95cb32d222a794a0b2beb29402550e3cb42640",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Relational database placed in TDX; contribution is DB privacy/verifiability features, not deployment or operation."
+ },
+ {
+  "id": "f0e98e0a0f973ff0e8d75af268602fb243e30e4c",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Docker/Kubernetes performance tuning; confidential computing only mentioned as future work."
+ },
+ {
+  "id": "638405c2f8d641bbe0d28a1c05def8458c20bf44",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "SGX used to build BFT consensus from Raft; consensus protocol contribution, no infrastructure/operation."
+ },
+ {
+  "id": "a65a07b6db65c47831acfef2b7636d68ac440318",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Blockchain oracle with PUF-based decentralized root of trust; TEE as application building block."
+ },
+ {
+  "id": "e17c86054791271825c8ba2af9821ad3224e74be",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Encrypted LLM inference on Ascend NPUs explicitly without TEEs; confidential computing hardware not the object."
+ },
+ {
+  "id": "f1c5ce8932116eecc765ce45d45cbb65c41394c0",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Attack/defense on weight obfuscation for on-device TEE-shielded LLM partitioning; algorithmic, no server infrastructure."
+ },
+ {
+  "id": "6b4bac06541f5867358138d40b88e913dca70837",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Arm CCA used to isolate closed-source kernel drivers; OS hardening, no cloud provisioning/operation."
+ },
+ {
+  "id": "7352815f17d1e6cb89350af3bcb4daad155f357d",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "On-device LLM protection with TrustZone on Rockchip/OpenHarmony; mobile, not cloud/datacenter."
+ },
+ {
+  "id": "d22bff12001d04b4589f284ab5c223a3397eb75e",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Prompt-privacy technique comparison; TEE-hosted inference not evaluated, only local/redaction/rephrasing/DP measured."
+ },
+ {
+  "id": "4ef4d8b12647dfdad942d078b9bf79b7ff3d7a9d",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Blockchain payment/resource discovery at pervasive edge with SGX; TEE as application building block."
+ },
+ {
+  "id": "0ad9bffcf713708da1c24f38b33182a382e53c19",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Firmware attestation for Arm Mali mobile GPUs, emulated; mobile GPU TEE, not datacenter."
+ },
+ {
+  "id": "8979d8fbbc5d25678108a6978e08cee47ddb58cd",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Vision paper on federated multimodal oncology AI; confidential computing merely mentioned, no primary TEE study."
+ },
+ {
+  "id": "baadabb09cbdbd35c7c407b6c028da4e5ab73a60",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "FHE accelerator program description; homomorphic encryption, not TEE-based confidential computing."
+ },
+ {
+  "id": "e2302c632f283977e779624340f1422558711882",
+  "decision": "EXCLUIR",
+  "criterion": "CI4",
+  "note": "Serbian-language paper (fails CI4); otherwise on-scope: SEV-SNP vs GCP CVM attestation time and Ray performance."
+ },
+ {
+  "id": "6288abe997c4c9fc95192fabc1e281a255f694ba",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Blockchain-based decentralized inference sharding; TEE only briefly mentioned, not designed or evaluated."
+ },
+ {
+  "id": "1ac5a57aafc8c752e35824faeba69cff431798e2",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Abstract mechanized proof of generic RA unforgeability; no specific server TEE or deployment lifecycle."
+ },
+ {
+  "id": "8bcd28546497fc69fef96e32a04e73c458209b30",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Generic multi-tenant cloud design patterns; TEEs merely mentioned among security technologies."
+ },
+ {
+  "id": "95fafde90accc16ef3b5e9c590662f3482547cb1",
+  "decision": "EXCLUIR",
+  "criterion": "CE4",
+  "note": "Industry survey report (CNCF/Broadcom), not a peer-reviewed scientific article."
+ },
+ {
+  "id": "be44a0e3c11ffe4944873eb415ced25ed36f7534",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "HPC side-channel defense for SEV VMs; microarchitectural defense without deployment/operation dimension."
+ },
+ {
+  "id": "64c79b09ae7f90ce124705861a7d91f682f04de1",
+  "decision": "EXCLUIR",
+  "criterion": "CE6",
+  "note": "No abstract; truncated title suggests spatial-temporal mobile crowdsourcing, insufficient to establish TEE relevance."
+ },
+ {
+  "id": "b9c4be65a0295efbef194504447e6274dd3d9273",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "SDN-based IPsec management using Keystone/Enarx to protect keys; TEE as network-security building block."
+ },
+ {
+  "id": "be1565b58a0944f1394a44b9fa04ceadd18f7e37",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Blockchain verification protocol using H100 CC attestation; simulation-only, no infrastructure/operation contribution."
+ },
+ {
+  "id": "320034817d0334b4e300756b05aad75fb9918a57",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Homomorphic encryption for LLM inference; TEEs only mentioned as future hybrid option."
+ },
+ {
+  "id": "d17c6cd99912495e969775cc0485bbaf50b7e2ea",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "No abstract; title indicates watermark-based LLM protection, not TEE-based confidential computing."
+ },
+ {
+  "id": "76cad753ad14cf569e55ce11f4654aa42efec2e2",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "No abstract; title indicates TEE as building block for BFT replica recovery, not CC infrastructure."
+ },
+ {
+  "id": "cfee93a2f28a1577651bad5afd7ef06c8c540bdb",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "TEE-based attestation of ROS 2 robotic nodes; application security, not cloud CC provisioning/operation."
+ },
+ {
+  "id": "def3c28e5bbffc36df0f7862a119145a611eafb0",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Hyperledger Fabric components in SGX/Gramine; blockchain privacy application, overheads incidental."
+ },
+ {
+  "id": "9cc45e221ac165cd67f87559888f6644bb3a59ce",
+  "decision": "EXCLUIR",
+  "criterion": "CE6",
+  "note": "No abstract or venue; title alone insufficient to judge contribution or confirm peer-reviewed article."
+ },
+ {
+  "id": "cd8deafe99364289d047af4b1527b0d3794f03a2",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "New extensible TEE framework on Arm FVP/RK3399; TEE-internal design, no provisioning/operation dimension."
+ },
+ {
+  "id": "c60a40c75d1d34ddbb24f5fcdeb96f623b514757",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Runtime integrity measurement for TrustZone OP-TEE on Raspberry Pi; embedded/IoT."
+ },
+ {
+  "id": "628ce24f060d6353c248aabf4dc2b34a17a55ba8",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Review of multi-cloud ML pipelines for fraud detection; confidential computing only in research agenda."
+ },
+ {
+  "id": "74b5e5a9a2b6a611c9ed94aac76698810bed3f1f",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Key distribution for UAV swarms; embedded aero-physical systems, not cloud/datacenter TEEs."
+ },
+ {
+  "id": "42db6b435698d56e368a2bc0fee65dc9d41d58c3",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "CHERI-based enclave architecture; new hardware TEE design without deployment/operation dimension."
+ },
+ {
+  "id": "dbb7814fa97ecc33de2e1718b2f92a03437f3536",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Blockchain+TEE for network slice orchestration; TEE as application building block despite Azure CC prototype."
+ },
+ {
+  "id": "36cc7feb36afd85a4ab131c646f831da32b38a0e",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "SGX-based confidential cloud compilation service; application of enclaves, not CC infrastructure provisioning/operation."
+ },
+ {
+  "id": "207938cad0170a32d9473fdb1ab6d77f9ef9daca",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Symbolic analysis tool for TDX module code; TEE-internal security analysis, no deployment/operation dimension."
+ },
+ {
+  "id": "c95b7dcfbcc06335c08e82b5750ebcd0315f69dc",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "DNN slicing with TEE and accelerators for on-user-device model protection; algorithmic, not datacenter."
+ },
+ {
+  "id": "58e95d02b28566c5f658a759b11ab32c778d10bf",
+  "decision": "EXCLUIR",
+  "criterion": "CE4",
+  "note": "Vendor technology preview of SmartNIC SoC; confidential compute is a minor facet, no evaluation."
+ },
+ {
+  "id": "2f00431580296a0b906146e5557d0678eb690be6",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "PMC-overflow side-channel attack on SEV-SNP; no deployment/operation dimension."
+ },
+ {
+  "id": "f4e0bc7f6f1bea75a20bf3933ec6df1da4adf238",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "LLM delivery to mobile devices' TEE/REE in 6G MEC; mobile TEE, cryptographic protocol."
+ },
+ {
+  "id": "c429ca954eafe79eeeb024035aaf142f07e3f098",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Hybrid RNG for dApps using IoT TEEs as randomness sources; blockchain application."
+ },
+ {
+  "id": "f98a09ca3f0683ea842c90bc0de317b037371fff",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "GPU computation inside TrustZone on mobile devices via record/replay; mobile, not datacenter."
+ },
+ {
+  "id": "6b66a21d7ea39ef996ea66d852d3303854fa3916",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Generic edge DL/IoT article; TEEs merely mentioned."
+ },
+ {
+  "id": "9df6b323e7742221816558a1117f626653b51830",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Edge-cloud adaptive AI pipeline orchestration; confidential-compute boundaries only mentioned, not studied."
+ },
+ {
+  "id": "001f65d2f6eadd532ad4c8dbfd15ceb067ff4a71",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Federated learning partitioning across memory-constrained TEEs; ML algorithm contribution, Azure CVM test incidental."
+ },
+ {
+  "id": "914d61aa0e1ede59102de35fcc4ea2cb4650e8dd",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Blockchain-based unified attestation for IoT data sharing; TEE attestation within blockchain/IoT application."
+ },
+ {
+  "id": "f0b279796f259aee8e1be023abd713f9fcc2c930",
+  "decision": "EXCLUIR",
+  "criterion": "CE4",
+  "note": "EU project deliverable, not a peer-reviewed scientific article."
+ },
+ {
+  "id": "e8b20b94a5df7c7ce1fc5d0740c5036f57c1202d",
+  "decision": "EXCLUIR",
+  "criterion": "CE6",
+  "note": "No abstract; title suggests cryptographic verification scheme, insufficient to establish provisioning/operation relevance."
+ },
+ {
+  "id": "4b182ee6636fdda70dd86a000c3ec7b82e361851",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Building access control with mobile/embedded TEE for key storage; containers unrelated to confidential computing."
+ },
+ {
+  "id": "3eaba02497df2eb50998b16d2c911c57c7c428ce",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "TrustZone on-device DNN/LLM inference runtime on Raspberry Pi; embedded, not cloud."
+ },
+ {
+  "id": "afa74d01a8a3d084d3cf21a9b4f0b93c364632d8",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Review of lattice cryptography/FHE for LLMs; TEEs only mentioned in conclusion."
+ },
+ {
+  "id": "fbad739c3b659767c1a28b19d74bca32e6d25fb0",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Survey/framework on zero-trust foundation models for IoT; TEEs one listed component; off-topic."
+ },
+ {
+  "id": "9d1262e01712f98b6fc0b7b00b79210731c5cd56",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Verifiable DL inference on HiKey 960 edge devices with TEE; embedded."
+ },
+ {
+  "id": "cbcbfa7b63bb35ce99a168fdf0fb2759d177937e",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Sensor-cloud co-inference with simulated TEE; ML/scheduling contribution, TEE as building block."
+ },
+ {
+  "id": "d6d090d4cfb69598eb3c2be7b8974d2be6054fc4",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "Cryptanalytic attack on weight obfuscation for TEE-shielded inference; no deployment/operation dimension."
+ }
+]

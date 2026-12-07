@@ -1,0 +1,1289 @@
+{
+ "10.1109/SEED55351.2022.00018": {
+  "type": "proceedings-article",
+  "container": "2022 IEEE International Symposium on Secure and Private Execution Environment Design (SEED)",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": "121-132",
+  "authors": [
+   "Ayaz Akram",
+   "Venkatesh Akella",
+   "Sean Peisert",
+   "Jason Lowe-Power"
+  ]
+ },
+ "10.1145/3793532": {
+  "type": "journal-article",
+  "container": "ACM Computing Surveys",
+  "year": 2026,
+  "volume": "58",
+  "issue": "9",
+  "page": "1-35",
+  "authors": [
+   "Qifan Wang",
+   "David Oswald"
+  ]
+ },
+ "10.1109/SEED55351.2022.00017": {
+  "type": "proceedings-article",
+  "container": "2022 IEEE International Symposium on Secure and Private Execution Environment Design (SEED)",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": "109-120",
+  "authors": [
+   "Roberto Guanciale",
+   "Nicolae Paladi",
+   "Arash Vahidi"
+  ]
+ },
+ "10.1002/spe.3398": {
+  "type": "journal-article",
+  "container": "Software: Practice and Experience",
+  "year": 2025,
+  "volume": "55",
+  "issue": "5",
+  "page": "896-924",
+  "authors": [
+   "Sm Zobaed",
+   "Mohsen Amini Salehi"
+  ]
+ },
+ "10.1145/3670007": {
+  "type": "journal-article",
+  "container": "ACM Computing Surveys",
+  "year": 2024,
+  "volume": "56",
+  "issue": "11",
+  "page": "1-40",
+  "authors": [
+   "Fan Mo",
+   "Zahra Tarkhani",
+   "Hamed Haddadi"
+  ]
+ },
+ "10.1109/COMSNETS63942.2025.10885734": {
+  "type": "proceedings-article",
+  "container": "2025 17th International Conference on COMmunication Systems and NETworks (COMSNETS)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "207-216",
+  "authors": [
+   "Arunava Chaudhuri",
+   "Shubhi Shukla",
+   "Sarani Bhattacharya",
+   "Debdeep Mukhopadhyay"
+  ]
+ },
+ "10.1145/3634737.3644993": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 19th ACM Asia Conference on Computer and Communications Security",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "1600-1616",
+  "authors": [
+   "Mengyuan Li",
+   "Yuheng Yang",
+   "Guoxing Chen",
+   "Mengjia Yan",
+   "Yinqian Zhang"
+  ]
+ },
+ "10.1109/ACCESS.2023.3274190": {
+  "type": "journal-article",
+  "container": "IEEE Access",
+  "year": 2023,
+  "volume": "11",
+  "issue": null,
+  "page": "45736-45748",
+  "authors": [
+   "Mohammad Fakhruddin Babar",
+   "Monowar Hasan"
+  ]
+ },
+ "10.3390/info17111114": {
+  "type": "journal-article",
+  "container": "Information",
+  "year": 2026,
+  "volume": "17",
+  "issue": "11",
+  "page": "1114",
+  "authors": [
+   "Félix Díaz",
+   "Nhell Cerna",
+   "Bryan Motta",
+   "Anibal Alviz-Meza"
+  ]
+ },
+ "10.14722/ndss.2026.241424": {
+  "type": "proceedings-article",
+  "container": "Proceedings 2026 Network and Distributed System Security Symposium",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   "Chenxu Wang",
+   "Junjie Huang",
+   "Yujun Liang",
+   "Xuanyao Peng",
+   "Yuqun Zhang",
+   "Fengwei Zhang",
+   "Jiannong Cao",
+   "Hang Lu",
+   "Rui Hou",
+   "Shoumeng Yan",
+   "Tao Wei",
+   "Zhengyu He"
+  ]
+ },
+ "10.1145/3779307": {
+  "type": "journal-article",
+  "container": "ACM Transactions on Architecture and Code Optimization",
+  "year": 2026,
+  "volume": "23",
+  "issue": "1",
+  "page": "1-26",
+  "authors": [
+   "Hao Lan",
+   "Ziang Zhou",
+   "Qi Zhu",
+   "Wei Yan",
+   "Qinfen Hao",
+   "Xiaochun Ye",
+   "Yong Liu",
+   "Ninghui Sun"
+  ]
+ },
+ "10.1145/3600160.3600169": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 18th International Conference on Availability, Reliability and Security",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "1-15",
+  "authors": [
+   "Arttu Paju",
+   "Muhammad Owais Javed",
+   "Juha Nurmi",
+   "Juha Savimäki",
+   "Brian McGillion",
+   "Billy Bob Brumley"
+  ]
+ },
+ "10.1049/cmu2.12759": {
+  "type": "journal-article",
+  "container": "IET Communications",
+  "year": 2024,
+  "volume": "18",
+  "issue": "9",
+  "page": "535-556",
+  "authors": [
+   "Dengguo Feng",
+   "Yu Qin",
+   "Wei Feng",
+   "Wei Li",
+   "Ketong Shang",
+   "Hongzhan Ma"
+  ]
+ },
+ "10.1109/ISPASS64960.2025.00020": {
+  "type": "proceedings-article",
+  "container": "2025 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "1-16",
+  "authors": [
+   "Yang Yang",
+   "Mohammad Sonji",
+   "Adwait Jog"
+  ]
+ },
+ "10.1109/ISCA66397.2026.00046": {
+  "type": "proceedings-article",
+  "container": "2026 ACM/IEEE 53rd Annual International Symposium on Computer Architecture (ISCA)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "465-481",
+  "authors": [
+   "Yang Yang",
+   "Adwait Jog"
+  ]
+ },
+ "10.54941/ahfe1008425": {
+  "type": "proceedings-article",
+  "container": "AHFE International",
+  "year": 2026,
+  "volume": "238",
+  "issue": null,
+  "page": null,
+  "authors": [
+   "Musa Adamou",
+   "Ivan Nkwawir",
+   "Amir Schur"
+  ]
+ },
+ "10.70917/ijcisim-2026-4123": {
+  "type": "journal-article",
+  "container": "International Journal of Computer Information Systems and Industrial Management Applications",
+  "year": 2026,
+  "volume": "18",
+  "issue": "13s",
+  "page": "791-802",
+  "authors": [
+   "Ankur Aggarwal"
+  ]
+ },
+ "10.1109/EuroSPW61312.2024.00028": {
+  "type": "proceedings-article",
+  "container": "2024 IEEE European Symposium on Security and Privacy Workshops (EuroS&amp;amp;PW)",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "436-442",
+  "authors": [
+   "Istemi Ekin Akkus",
+   "Ivica Rimac"
+  ]
+ },
+ "10.7753/ijcatr1410.1013": {
+  "type": "journal-article",
+  "container": "International Journal of Computer Applications Technology and Research",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "authors": []
+ },
+ "10.1145/3711650.3711651": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2024 13th International Conference on Networks, Communication and Computing",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "1-8",
+  "authors": [
+   "Syafiq Al Atiiq",
+   "Aris Cahyadi Risdianto"
+  ]
+ },
+ "10.66424/2071-8217-2026-1-3": {
+  "type": "journal-article",
+  "container": "Problems of information security. Computer systems",
+  "year": 2026,
+  "volume": "68",
+  "issue": "1",
+  "page": "31-57",
+  "authors": [
+   "A. A. Bardovsky",
+   "S. G. Fomicheva"
+  ]
+ },
+ "10.1145/3642978.3652834": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2nd Workshop on Workflows in Distributed Environments",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "8-13",
+  "authors": [
+   "Lorenzo Brescia",
+   "Marco Aldinucci"
+  ]
+ },
+ "10.1109/TETC.2023.3281738": {
+  "type": "journal-article",
+  "container": "IEEE Transactions on Emerging Topics in Computing",
+  "year": 2024,
+  "volume": "12",
+  "issue": "1",
+  "page": "386-398",
+  "authors": [
+   "Mathias Brossard",
+   "Guilhem Bryant",
+   "Basma El Gaabouri",
+   "Xinxin Fan",
+   "Alexandre Ferreira",
+   "Edmund Grimley Evans",
+   "Christopher Haster",
+   "Evan Johnson",
+   "Derek Miller",
+   "Fan Mo",
+   "Dominic P. Mulligan",
+   "Nick Spinale",
+   "Eric van Hensbergen",
+   "Hugo J. M. Vincent",
+   "Shale Xiong"
+  ]
+ },
+ "10.1145/3770743.3804271": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 63rd ACM/IEEE Design Automation Conference",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "1-7",
+  "authors": [
+   "Jianquan Cai",
+   "Xiaoxi Ren",
+   "Shuang Liu",
+   "Shoumeng Yan",
+   "Kehuan Zhang",
+   "Yinqian Zhang"
+  ]
+ },
+ "10.1109/IISWC66894.2025.00017": {
+  "type": "proceedings-article",
+  "container": "2025 IEEE International Symposium on Workload Characterization (IISWC)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "84-98",
+  "authors": [
+   "Marcin Chrapek",
+   "Marcin Copik",
+   "Etienne Mettaz",
+   "Torsten Hoefler"
+  ]
+ },
+ "10.55640/ijmcsit-v03i10-03": {
+  "type": "journal-article",
+  "container": "International Journal of Modern Computer Science and IT Innovations",
+  "year": 2026,
+  "volume": "03",
+  "issue": "10",
+  "page": "18-41",
+  "authors": [
+   "Soham Dasgupta"
+  ]
+ },
+ "10.1109/JCC62314.2024.00009": {
+  "type": "proceedings-article",
+  "container": "2024 IEEE International Conference on Joint Cloud Computing (JCC)",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "9-16",
+  "authors": [
+   "Chang Deng",
+   "Zheyun Shen",
+   "Dingji Li",
+   "Zeyu Mi",
+   "Yubin Xia"
+  ]
+ },
+ "10.1109/Trustcom66490.2025.00138": {
+  "type": "proceedings-article",
+  "container": "2025 IEEE 24th International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "1198-1209",
+  "authors": [
+   "Michael Eckel",
+   "Georgios Gkoktsis",
+   "Markus Horn"
+  ]
+ },
+ "10.1109/ACSAC67867.2025.00046": {
+  "type": "proceedings-article",
+  "container": "2025 IEEE Annual Computer Security Applications Conference (ACSAC)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "440-453",
+  "authors": [
+   "Jana Eisoldt",
+   "Anna Galanou",
+   "Andrey Ruzhanskiy",
+   "Nils Küchenmeister",
+   "Yewgenij Baburkin",
+   "Tianxiang Dai",
+   "Ivan Gudymenko",
+   "Stefan Köpsell",
+   "Rüdiger Kapitza"
+  ]
+ },
+ "10.1109/CloudCom55334.2022.00035": {
+  "type": "proceedings-article",
+  "container": "2022 IEEE International Conference on Cloud Computing Technology and Science (CloudCom)",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": "186-193",
+  "authors": [
+   "Eduardo Falcao",
+   "Matteus Silva",
+   "Ariel Luz",
+   "Andrey Brito"
+  ]
+ },
+ "10.3390/app151810160": {
+  "type": "journal-article",
+  "container": "Applied Sciences",
+  "year": 2025,
+  "volume": "15",
+  "issue": "18",
+  "page": "10160",
+  "authors": [
+   "Eduardo Falcão",
+   "Fernando Silva",
+   "Carlos Pamplona",
+   "Anderson Melo",
+   "A S M Asadujjaman",
+   "Andrey Brito"
+  ]
+ },
+ "10.5753/sbseg_estendido.2026.29276": {
+  "type": "proceedings-article",
+  "container": "Anais Estendidos do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "872-879",
+  "authors": [
+   "Leonardo S. Foschine",
+   "Bruno M. P. Takazono",
+   "Victor Pachano",
+   "Alexandre Braga"
+  ]
+ },
+ "10.1145/3528535.3565239": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 23rd ACM/IFIP International Middleware Conference",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": "121-134",
+  "authors": [
+   "Anna Galanou",
+   "Franz Gregor",
+   "Rüdiger Kapitza",
+   "Christof Fetzer"
+  ]
+ },
+ "10.1145/3590140.3629124": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 24th International Middleware Conference on ZZZ",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "316-328",
+  "authors": [
+   "Anna Galanou",
+   "Khushboo Bindlish",
+   "Luca Preibsch",
+   "Yvonne-Anne Pignolet",
+   "Christof Fetzer",
+   "Rüdiger Kapitza"
+  ]
+ },
+ "10.1145/3721462.3770778": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 26th International Middleware Conference",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "369-382",
+  "authors": [
+   "Anna Galanou",
+   "Florian Lubitz",
+   "Hajeong Jeon",
+   "Christof Fetzer",
+   "Rüdiger Kapitza"
+  ]
+ },
+ "10.1145/3590140.3629107": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 24th International Middleware Conference on ZZZ",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "85-97",
+  "authors": [
+   "Franz Gregor",
+   "Robert Krahn",
+   "Do Le Quoc",
+   "Christof Fetzer"
+  ]
+ },
+ "10.1109/ICAIC67076.2026.11395808": {
+  "type": "proceedings-article",
+  "container": "2026 IEEE 5th International Conference on AI in Cybersecurity (ICAIC)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "1-9",
+  "authors": [
+   "Satya Karteek Gudipati",
+   "Naveen Anand Mishra",
+   "Akbar Mohammed",
+   "Sambasiva Rao Akkisetti",
+   "Gopikanth Ankam",
+   "Sateeshkumar Ponugoti"
+  ]
+ },
+ "10.1145/3828523.3857052": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2026 ACM SIGOPS Annual Technical Conference",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "922-937",
+  "authors": [
+   "Qi Guo",
+   "Alice Dethise",
+   "Ruichuan Chen",
+   "Istemi Ekin Akkus",
+   "Ivica Rimac",
+   "Lieven Trappeniers"
+  ]
+ },
+ "10.1109/CLOUD62652.2024.00026": {
+  "type": "proceedings-article",
+  "container": "2024 IEEE 17th International Conference on Cloud Computing (CLOUD)",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "141-152",
+  "authors": [
+   "Ardhi Putra Pratama Hartono",
+   "Andrey Brito",
+   "Christof Fetzer"
+  ]
+ },
+ "10.1145/3733827.3765524": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2025 Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "8-16",
+  "authors": [
+   "Behnaz Hassanshahi",
+   "Rohan Kollambalath",
+   "Trong Nhan Mai",
+   "Jagannathan Raman",
+   "Ian Chin Wang"
+  ]
+ },
+ "10.1145/3620665.3640424": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "1045-1060",
+  "authors": [
+   "Benjamin Holmes",
+   "Jason Waterman",
+   "Dan Williams"
+  ]
+ },
+ "10.1145/3830454.3846804": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "167-181",
+  "authors": [
+   "Zhen Huang",
+   "Junhong Cheng",
+   "Yijia Ma",
+   "Guoxing Chen",
+   "Zhezhi He",
+   "Yan Meng",
+   "Mengmeng Zhou",
+   "Haojin Zhu"
+  ]
+ },
+ "10.1145/3719027.3765128": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "4514-4528",
+  "authors": [
+   "Daniel Hugenroth",
+   "Mario Lins",
+   "René Mayrhofer",
+   "Alastair R. Beresford"
+  ]
+ },
+ "10.1145/3857307.3857308": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 15th International Workshop on Hardware and Architectural Support for Security and Privacy",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "52-60",
+  "authors": [
+   "Takuma Imamura"
+  ]
+ },
+ "10.36347/sjet.2025.v13i11.003": {
+  "type": "journal-article",
+  "container": "Scholars Journal of Engineering and Technology",
+  "year": 2025,
+  "volume": "13",
+  "issue": "11",
+  "page": "870-877",
+  "authors": [
+   "Jahanzeb Jamil"
+  ]
+ },
+ "10.56553/popets-2026-0021": {
+  "type": "journal-article",
+  "container": "Proceedings on Privacy Enhancing Technologies",
+  "year": 2026,
+  "volume": "2026",
+  "issue": "1",
+  "page": "411-425",
+  "authors": [
+   "Omar Jarkas",
+   "Ryan K L Ko",
+   "Naipeng Dong",
+   "Redowan Mahmud"
+  ]
+ },
+ "10.1109/CloudCom71355.2026.00082": {
+  "type": "proceedings-article",
+  "container": "2026 IEEE 17th International Conference on Cloud Computing Technology and Science (CloudCom)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "581-588",
+  "authors": [
+   "Hajeong Jeon",
+   "Johannes Lohmöller",
+   "Luca Hatz",
+   "Klaus Wehrle"
+  ]
+ },
+ "10.1145/3686261": {
+  "type": "journal-article",
+  "container": "Communications of the ACM",
+  "year": 2024,
+  "volume": "67",
+  "issue": "10",
+  "page": "40-49",
+  "authors": [
+   "Matthew A. Johnson",
+   "Stavros Volos",
+   "Ken Gordon",
+   "Sean T. Allen",
+   "Christoph M. Wintersteiger",
+   "Sylvan Clebsch",
+   "John Starks",
+   "Manuel Costa"
+  ]
+ },
+ "10.1145/3620678.3624789": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2023 ACM Symposium on Cloud Computing",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "528-543",
+  "authors": [
+   "Seong-Joong Kim",
+   "Myoungsung You",
+   "Byung Joon Kim",
+   "Seungwon Shin"
+  ]
+ },
+ "10.1145/3658644.3690323": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "4598-4612",
+  "authors": [
+   "Dmitrii Kuvaiskii",
+   "Dimitrios Stavrakakis",
+   "Kailun Qin",
+   "Cedric Xing",
+   "Pramod Bhatotia",
+   "Mona Vij"
+  ]
+ },
+ "10.1145/3828523.3857076": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2026 ACM SIGOPS Annual Technical Conference",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "876-891",
+  "authors": [
+   "Jonghyun Lee",
+   "Taewoon Kang",
+   "Pratheek B",
+   "Yongqin Wang",
+   "Rachit Rajat",
+   "Mengyuan Li",
+   "Gunjae Koo",
+   "Daniel Wong",
+   "Murali Annavaram"
+  ]
+ },
+ "10.1145/3767295.3769324": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 21st European Conference on Computer Systems",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "311-327",
+  "authors": [
+   "Xiang Li",
+   "Weijie Liu",
+   "Fabing Li",
+   "Hongliang Tian",
+   "Zheli Liu",
+   "Shoumeng Yan",
+   "Mingyu Gao"
+  ]
+ },
+ "10.1145/3808159": {
+  "type": "journal-article",
+  "container": "Proceedings of the ACM on Software Engineering",
+  "year": 2026,
+  "volume": "3",
+  "issue": "FSE",
+  "page": "3439-3462",
+  "authors": [
+   "Weijie Liu",
+   "Hongbo Chen",
+   "Shuo Huai",
+   "Zhen Xu",
+   "Wenhao Wang",
+   "XiaoFeng Wang",
+   "Danfeng Zhang",
+   "Zhi Li",
+   "Haixu Tang",
+   "Zheli Liu"
+  ]
+ },
+ "10.1109/TrustCom63139.2024.00231": {
+  "type": "proceedings-article",
+  "container": "2024 IEEE 23rd International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "1681-1686",
+  "authors": [
+   "Zhenghao Lu",
+   "Ding Ma",
+   "Lei Fan",
+   "Xiuzhen Chen",
+   "Yongshuai Duan",
+   "Jia Zhang"
+  ]
+ },
+ "10.1109/TNSE.2025.3584986": {
+  "type": "journal-article",
+  "container": "IEEE Transactions on Network Science and Engineering",
+  "year": 2026,
+  "volume": "13",
+  "issue": null,
+  "page": "552-567",
+  "authors": [
+   "Jingkai Mao",
+   "Xiaolin Chang",
+   "Lin Li",
+   "Haoran Zhu",
+   "Junchao Fan"
+  ]
+ },
+ "10.1109/ICDCSW63273.2025.00046": {
+  "type": "proceedings-article",
+  "container": "2025 IEEE 45th International Conference on Distributed Computing Systems Workshops (ICDCSW)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "237-242",
+  "authors": [
+   "Antonio Martínez Ibarra",
+   "Julian James Stephen",
+   "Aurora Gonzáalez Vidal",
+   "K. R. Jayaram",
+   "Antonio Fernando Skarmeta Góomez"
+  ]
+ },
+ "10.1145/3700418": {
+  "type": "journal-article",
+  "container": "Proceedings of the ACM on Measurement and Analysis of Computing Systems",
+  "year": 2024,
+  "volume": "8",
+  "issue": "3",
+  "page": "1-42",
+  "authors": [
+   "Masanori Misono",
+   "Dimitrios Stavrakakis",
+   "Nuno Santos",
+   "Pramod Bhatotia"
+  ]
+ },
+ "10.1109/IcETRAN71739.2026.11727765": {
+  "type": "proceedings-article",
+  "container": "2026 13th International Conference on Electrical, Electronic and Computing Engineering (IcETRAN)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "1-4",
+  "authors": [
+   "Slavica Mitrović",
+   "Danko Miladinović",
+   "Pavle Vuletić"
+  ]
+ },
+ "10.1109/ICECET65726.2026.11632522": {
+  "type": "proceedings-article",
+  "container": "2026 6th International Conference on Electrical, Computer and Energy Technologies (ICECET)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "1-6",
+  "authors": [
+   "Shilpi Mittal",
+   "Ankit Gupta"
+  ]
+ },
+ "10.1109/DSN64029.2025.00038": {
+  "type": "proceedings-article",
+  "container": "2025 55th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "279-288",
+  "authors": [
+   "Andrea De Murtas",
+   "Daniele Cono D’Elia",
+   "Giuseppe Antonio Di Luna",
+   "Pascal Felber",
+   "Leonardo Querzoni",
+   "Valerio Schiavoni"
+  ]
+ },
+ "10.1109/IC2E65552.2025.00025": {
+  "type": "proceedings-article",
+  "container": "2025 IEEE International Conference on Cloud Engineering (IC2E)",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "94-104",
+  "authors": [
+   "Itsuki Nakai",
+   "Takaaki Fukai",
+   "Takahiro Hirofuchi",
+   "Yukinori Sato"
+  ]
+ },
+ "10.1145/3627106.3627112": {
+  "type": "proceedings-article",
+  "container": "Annual Computer Security Applications Conference",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "732-743",
+  "authors": [
+   "Vikram Narayanan",
+   "Claudio Carvalho",
+   "Angelo Ruocco",
+   "Gheorghe Almasi",
+   "James Bottomley",
+   "Mengmei Ye",
+   "Tobin Feldman-Fitzthum",
+   "Daniele Buono",
+   "Hubertus Franke",
+   "Anton Burtsev"
+  ]
+ },
+ "10.5220/0015056500004103": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 23rd International Conference on Security and Cryptography",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "529-540",
+  "authors": [
+   "Ngoc Nhat Huyen Tran",
+   "Christof Fetzer"
+  ]
+ },
+ "10.1145/3773274.3774273": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 18th IEEE/ACM International Conference on Utility and Cloud Computing",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "1-10",
+  "authors": [
+   "Tomoharu Nono",
+   "Kenichi Kourai"
+  ]
+ },
+ "10.1109/ISPASS69572.2026.00038": {
+  "type": "proceedings-article",
+  "container": "2026 IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "311-322",
+  "authors": [
+   "Eunseong Park",
+   "Timo Thans",
+   "Vishnu Kumar Kalidasan",
+   "Qinghao Hu",
+   "Wenjie Xiong"
+  ]
+ },
+ "10.1109/HPCA68181.2026.11408582": {
+  "type": "proceedings-article",
+  "container": "2026 IEEE International Symposium on High Performance Computer Architecture (HPCA)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "1-14",
+  "authors": [
+   "Joongun Park",
+   "Yongqin Wang",
+   "Huan Xu",
+   "Hanjiang Wu",
+   "Mengyuan Li",
+   "Tushar Krishna"
+  ]
+ },
+ "10.1145/3564625.3564648": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 38th Annual Computer Security Applications Conference",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": "989-998",
+  "authors": [
+   "Joana Pecholt",
+   "Sascha Wessel"
+  ]
+ },
+ "10.1145/3779208.3785385": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the ACM Asia Conference on Computer and Communications Security",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "561-576",
+  "authors": [
+   "Joana Pecholt",
+   "Maximilian Peisl",
+   "Michael Weiß"
+  ]
+ },
+ "10.1145/3615366.3615419": {
+  "type": "proceedings-article",
+  "container": "12th Latin-American Symposium on Dependable and Secure Computing",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "1-10",
+  "authors": [
+   "Davi Pontes",
+   "Fernando Silva",
+   "Eduardo Falcão",
+   "Andrey Brito"
+  ]
+ },
+ "10.5753/jisa.2024.3905": {
+  "type": "journal-article",
+  "container": "Journal of Internet Services and Applications",
+  "year": 2024,
+  "volume": "15",
+  "issue": "1",
+  "page": "179-193",
+  "authors": [
+   "Davi Pontes",
+   "Fernando Silva",
+   "Anderson Melo",
+   "Eduardo Falcão",
+   "Andrey Brito"
+  ]
+ },
+ "10.1145/3697090.3698036": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 13th Latin-American Symposium on Dependable and Secure Computing",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "241-251",
+  "authors": [
+   "Davi Pontes",
+   "Fernando Silva",
+   "Anderson Melo",
+   "Asm Asadujjaman",
+   "Eduardo Falcão",
+   "Andrey Brito",
+   "Carlos Filho"
+  ]
+ },
+ "10.1145/3662010.3663440": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 20th International Workshop on Data Management on New Hardware",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "1-8",
+  "authors": [
+   "Lina Qiu",
+   "Rebecca Taft",
+   "Alexander Shraer",
+   "George Kollios"
+  ]
+ },
+ "10.1109/ACCESS.2024.3497184": {
+  "type": "journal-article",
+  "container": "IEEE Access",
+  "year": 2024,
+  "volume": "12",
+  "issue": null,
+  "page": "173670-173685",
+  "authors": [
+   "Muhammad Usama Sardar",
+   "Arto Niemi",
+   "Hannes Tschofenig",
+   "Thomas Fossati"
+  ]
+ },
+ "10.1145/3779208.3785387": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the ACM Asia Conference on Computer and Communications Security",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "547-560",
+  "authors": [
+   "Muhammad Usama Sardar",
+   "Mariam Moustafa",
+   "Tuomas Aura"
+  ]
+ },
+ "10.1109/EuroSPW61312.2024.00023": {
+  "type": "proceedings-article",
+  "container": "2024 IEEE European Symposium on Security and Privacy Workshops (EuroS&amp;amp;PW)",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "169-176",
+  "authors": [
+   "Gianluca Scopelliti",
+   "Christoph Baumann",
+   "Jan Tobias Mühlberg"
+  ]
+ },
+ "10.1145/3642977.3652097": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2nd Workshop on SErverless Systems, Applications and MEthodologies",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "32-40",
+  "authors": [
+   "Carlos Segarra",
+   "Tobin Feldman-Fitzthum",
+   "Daniele Buono",
+   "Peter Pietzuch"
+  ]
+ },
+ "10.1109/TDSC.2026.3759635": {
+  "type": "journal-article",
+  "container": "IEEE Transactions on Dependable and Secure Computing",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "1-17",
+  "authors": [
+   "Ketong Shang",
+   "Jiangnan Lin",
+   "Yu Qin",
+   "Muyan Shen",
+   "Hongzhan Ma",
+   "Wei Feng",
+   "Dengguo Feng",
+   "Guoliang Yang"
+  ]
+ },
+ "10.1145/3767295.3803586": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 21st European Conference on Computer Systems",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "641-656",
+  "authors": [
+   "Jianchang Su",
+   "Wenhui Zhang",
+   "Yifan Zhang",
+   "Kexin Chu",
+   "Hao Guo",
+   "Youyou Lu",
+   "Wei Zhang"
+  ]
+ },
+ "10.1145/3669940.3707224": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "843-857",
+  "authors": [
+   "Yifan Tan",
+   "Cheng Tan",
+   "Zeyu Mi",
+   "Haibo Chen"
+  ]
+ },
+ "10.1109/CLOUD72782.2026.00047": {
+  "type": "proceedings-article",
+  "container": "2026 IEEE 19th International Conference on Cloud Computing (CLOUD)",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "493-499",
+  "authors": [
+   "Kanta Uesugi",
+   "Kenichi Kourai"
+  ]
+ },
+ "10.52710/cfs.859": {
+  "type": "journal-article",
+  "container": "Computer Fraud and Security",
+  "year": 2025,
+  "volume": null,
+  "issue": null,
+  "page": "2055-2061",
+  "authors": [
+   "Sivaramakrishnan Vaidyanathan"
+  ]
+ },
+ "10.1145/3658644.3670352": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "1390-1404",
+  "authors": [
+   "Enriquillo Valdez",
+   "Salman Ahmed",
+   "Zhongshu Gu",
+   "Christophe de Dinechin",
+   "Pau-Chen Cheng",
+   "Hani Jamjoom"
+  ]
+ },
+ "10.1145/3805690.3805730": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 9th Workshop on System Software for Trusted Execution",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "26-32",
+  "authors": [
+   "Hao-Jung Wei",
+   "Shih-Wei Li"
+  ]
+ },
+ "10.1145/3830454.3846792": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "3789-3803",
+  "authors": [
+   "Annika Wilde",
+   "Marco Gutfleisch",
+   "Felix Reichmann",
+   "Anirban Chakraborty",
+   "Yuval Yarom",
+   "M. Angela Sasse",
+   "Ghassan Karame"
+  ]
+ },
+ "10.1109/EuroSPW61312.2024.00026": {
+  "type": "proceedings-article",
+  "container": "2024 IEEE European Symposium on Security and Privacy Workshops (EuroS&amp;amp;PW)",
+  "year": 2024,
+  "volume": null,
+  "issue": null,
+  "page": "193-198",
+  "authors": [
+   "Luca Wilke",
+   "Gianluca Scopelliti"
+  ]
+ },
+ "10.1109/MASCOTS59514.2023.10387607": {
+  "type": "proceedings-article",
+  "container": "2023 31st International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems (MASCOTS)",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "1-8",
+  "authors": [
+   "Mingjie Yan",
+   "Kartik Gopalan"
+  ]
+ },
+ "10.1145/3779212.3790249": {
+  "type": "proceedings-article",
+  "container": "Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": "2249-2263",
+  "authors": [
+   "Xiaolong Yan",
+   "Qihang Zhou",
+   "Zisen Wan",
+   "Feifan Qian",
+   "Wentao Yao",
+   "Weijuan Zhang",
+   "Xiaoqi Jia"
+  ]
+ },
+ "10.1109/TC.2026.3666790": {
+  "type": "journal-article",
+  "container": "IEEE Transactions on Computers",
+  "year": 2026,
+  "volume": "75",
+  "issue": "5",
+  "page": "2050-2063",
+  "authors": [
+   "Fang-Jie Yang",
+   "Tse-Wei Lin",
+   "Shih-Wei Li"
+  ]
+ },
+ "10.1109/CLOUD60044.2023.00039": {
+  "type": "proceedings-article",
+  "container": "2023 IEEE 16th International Conference on Cloud Computing (CLOUD)",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "275-281",
+  "authors": [
+   "Mengmei Ye",
+   "Angelo Ruocco",
+   "Daniele Buono",
+   "James Bottomley",
+   "Hubertus Franke"
+  ]
+ }
+}

@@ -1,0 +1,281 @@
+[
+ {
+  "key": "narayanan2023remote",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2303.16463",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 0.5,
+  "Q6": 0.5,
+  "evidence": {
+   "Q1": "Contributions listed in Sec. 1: ephemeral vTPM inside SVSM (VMPL0) for SEV-SNP CVMs and a complete remote attestation workflow.",
+   "Q2": "Dedicated 'Threat model' section (Sec. 3): attacker with physical access and control of the host software stack; nothing on the host is trusted.",
+   "Q3": "2x AMD EPYC 7543, 256 GiB; host Ubuntu 20.04, kernel v5.19, QEMU v6.1.50; guest Ubuntu 22.04, kernel v5.17, OVMF edk2-stable202208, all SEV-SNP patched; second machine EPYC 7763 (Sec. 6). SEV firmware version not given.",
+   "Q4": "Four TPM commands (PCRREAD, PCREXTEND, TPM2_QUOTE, CREATEPRIMARY) via tpm2-tools; 3000 iterations, three runs, average latency; baseline QEMU-hosted vTPM (swtpm) and a physical TPM (Sec. 6.1).",
+   "Q5": "No limitations section. Restrictions of the ephemeral vTPM (cannot wrap secrets with EK/SRK regenerated at each boot) and generalization to other TEEs are discussed (Secs. 1, 6, 7).",
+   "Q6": "States 'our implementation is open source' (Sec. 7) but gives no URL to the authors' code; only upstream repositories (AMD SEV, Linux SVSM, Keylime) are referenced."
+  },
+  "vendor_affiliation": true,
+  "vendor_note": "Most authors at IBM Research (cloud provider).",
+  "peer_reviewed": true,
+  "peer_note": "Assessed arXiv v2; published at ACSAC 2023 (DOI 10.1145/3627106.3627112).",
+  "main_results": [
+   "Ephemeral vTPM emulated inside SVSM at VMPL0, isolated from host and guest kernel, linked to the SEV-SNP attestation report; integrated with Keylime for boot and runtime (IMA) attestation.",
+   "SVSM-vTPM has 5x lower latency than QEMU-vTPM for PCRREAD and TPM2_QUOTE, 1.8x and 3.5x for PCREXTEND and CREATEPRIMARY; a physical TPM is orders of magnitude slower (Sec. 6.1)."
+  ]
+ },
+ {
+  "key": "segarra2024serverless",
+  "status": "assessed",
+  "source_url": "https://zenodo.org/records/11544855",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 0.5,
+  "Q5": 0.5,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Explicit evaluation questions (Sec. 4): contributors to overhead, cold starts, warm starts, scale-out.",
+   "Q2": "Threat model paragraph (Sec. 2): host OS, VMM, serverless runtime, orchestrator and cloud software stack are untrusted, as in Confidential Containers.",
+   "Q3": "Single-node Kubernetes v1.28.2 on IBM Cloud bare metal, AMD EPYC 7763 (Milan) with SEV; CoCo v0.7.0 (pins containerd, Kata and guest kernel), Knative v1.11.0, OVMF edk2-stable202302 (Sec. 4).",
+   "Q4": "Baselines runc, Kata, and CoCo with attestation features enabled incrementally; metrics cold start, warm start, scale-up latency; single 'Hello World' service. Number of repetitions not reported.",
+   "Q5": "Execution overheads explicitly out of scope; challenges for future work identified, but no limitations of the study itself (single node, trivial function).",
+   "Q6": "'evaluation scripts are open-source and available at: removed for anonymity' (Sec. 3.3); no URL in the available version."
+  },
+  "vendor_affiliation": true,
+  "vendor_note": "Two of four authors at IBM Research.",
+  "peer_reviewed": true,
+  "peer_note": "SESAME workshop at EuroSys 2024; assessed Zenodo copy.",
+  "main_results": [
+   "Compared with Kata, CC-Knative adds 10 s to cold starts and 14 s to warm starts (Sec. 4.1); abstract: up to 17 s per function and 20x slower with 16 concurrent functions.",
+   "Conclusion: cVMs are not ready to run container-based serverless functions."
+  ]
+ },
+ {
+  "key": "wilke2024snpguard",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2406.01186",
+  "Q1": 1,
+  "Q2": 0.5,
+  "Q3": 0.5,
+  "Q4": 0,
+  "Q5": 1,
+  "Q6": 1,
+  "evidence": {
+   "Q1": "Goal stated in the abstract and Sec. 1: open-source tooling for two boot workflows of SEV-SNP VMs with full boot-chain attestation.",
+   "Q2": "No threat model section; the cloud provider is the adversary only implicitly (abstract, Sec. 1-2).",
+   "Q3": "Software stack named (AMD forks of Linux and QEMU, OVMF AmdSev target, VirTEE sev library) without versions or hardware (Sec. 4).",
+   "Q4": "No empirical evaluation; workflows are compared qualitatively (integrity-only with dm-verity vs. encrypted root filesystem).",
+   "Q5": "Dedicated 'Limitations and Future Work' section (Sec. 5): switch-root reuses the first-stage kernel, no vTPM support yet.",
+   "Q6": "github.com/SNPGuard/snp-guard (Sec. 4)."
+  },
+  "vendor_affiliation": false,
+  "vendor_note": "University of Lübeck, KU Leuven, Ericsson Security Research (not a hardware or cloud vendor).",
+  "peer_reviewed": true,
+  "peer_note": "Assessed arXiv v1; published at EuroS&PW 2024.",
+  "main_results": [
+   "The launch measurement covers only the initial firmware; SNPGuard extends it to kernel, initramfs and command line via OVMF and provides tools for an integrity-only workflow and an encrypted-root workflow with key release after attestation.",
+   "Open-source components exist, but tooling and documentation to integrate them are scarce (abstract)."
+  ]
+ },
+ {
+  "key": "wilde2026they",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2609.11411",
+  "Q1": 1,
+  "Q2": 0.5,
+  "Q3": 0.5,
+  "Q4": 1,
+  "Q5": 1,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Systematic study of TEE build reproducibility with a technical study and an interview study (Sec. 1).",
+   "Q2": "Adversary described only as compromised or corrupt cloud providers in the motivation (Sec. 1); the attestation rationale is explained (Sec. 2.1), no formal threat model.",
+   "Q3": "Build procedure follows each project's own tooling; build hosts and tool versions are not fully reported.",
+   "Q4": "Project selection from Azure/GCP marketplaces and Awesome SGX Open Source with criteria C1-C3 (Sec. 3.1, Table 1); build attempts and measurement comparison; 12 semi-structured interviews (Sec. 4).",
+   "Q5": "'Study Limitations' section: low response rate (12 of 50 contacted), recall and social-desirability bias.",
+   "Q6": "No artifact URL found in the arXiv version."
+  },
+  "vendor_affiliation": false,
+  "vendor_note": "Ruhr University Bochum, LMU Munich, MPI-SP.",
+  "peer_reviewed": true,
+  "peer_note": "Assessed arXiv v1; published at ACM CCS 2026.",
+  "main_results": [
+   "91% of 115 TEE deployments are not reproducible and 80% give no source or build reference (abstract).",
+   "10 of 12 interviewed developers said reproducibility is neither prioritized nor considered (Sec. 1)."
+  ]
+ },
+ {
+  "key": "zhu2024confidential",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2409.03992",
+  "Q1": 1,
+  "Q2": 0,
+  "Q3": 1,
+  "Q4": 0.5,
+  "Q5": 0,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Quantify the overhead of TEE mode on Hopper GPUs for LLM inference and where it arises (Sec. 1).",
+   "Q2": "No threat model; only TEE background (Sec. 2).",
+   "Q3": "H100 NVL 94 GB with AMD EPYC 9V84 (SEV-SNP) and H200 NVL 141 GB with Xeon Platinum 8558 (TDX); CUDA 12.5, driver 555.42.06, kernel driver 550.90.07; vLLM v0.5.4 rev 4db5176 (Table 1, Sec. 3.3).",
+   "Q4": "Metrics TTFT, ITL, TPS, QPS; Llama-3.1-8B, Phi-3-14B, Llama-3.1-70B (4-bit); input sizes and batch sizes varied. Repetitions not reported.",
+   "Q5": "No limitations discussed.",
+   "Q6": "No code or data URL."
+  },
+  "vendor_affiliation": true,
+  "vendor_note": "Phala Network and io.net (confidential/GPU cloud providers); hardware from a cloud provider.",
+  "peer_reviewed": false,
+  "peer_note": "arXiv technical report (v4).",
+  "main_results": [
+   "Minimal compute overhead inside the GPU; the penalty comes from CPU-GPU transfers over PCIe (abstract).",
+   "Overhead below 7% for most typical LLM queries and near zero for larger models and longer sequences; average below 9% (Sec. 4); H200 shows more overhead than H100."
+  ]
+ },
+ {
+  "key": "falcao2025confidential",
+  "status": "assessed",
+  "source_url": "PDF fornecido pelo autor (applsci-15-10160-v2.pdf)",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 0.5,
+  "Q4": 1,
+  "Q5": 0.5,
+  "Q6": 0.5,
+  "evidence": {
+   "Q1": "Design, analyze and evaluate five confidential Kubernetes deployment models in three clouds and two CPU vendors (abstract, Sec. 1).",
+   "Q2": "Dedicated 'Threat Model' section (Sec. 3): privileged adversaries in the scope of SEV-SNP and TDX; CoCo and SPIRE components and the K8s control plane considered.",
+   "Q3": "VM flavors per model (vCPUs/RAM, Table 2) and sysbench configuration; no CPU models, kernel, CoCo or SPIRE versions.",
+   "Q4": "sysbench CPU/RAM/file I/O, 30 runs, 95% confidence intervals (Fig. 9); pod initialization mean and standard deviation over 30 executions (Table 3); cost model with prices collected from AWS, Azure and GCP (Sec. 5.3).",
+   "Q5": "No limitations section; scope restrictions noted (nested VMs only on SEV-SNP, TD partitioning unavailable in clouds).",
+   "Q6": "Data Availability Statement: synthetic benchmark data reproducible from the parameters; cost data in Appendix A (Table A1). No code URL."
+  },
+  "vendor_affiliation": false,
+  "vendor_note": "UFRN and UFCG.",
+  "peer_reviewed": true,
+  "peer_note": "Applied Sciences (MDPI) 2025.",
+  "main_results": [
+   "Performance similar across CPU vendors and providers but varies across models; CoCo Peer Pods about half the CPU throughput (Sec. 5.2).",
+   "Node-driven deployments start workloads in under 1 s; workload-driven (one CVM per pod) take about 40 to 92 s (Table 3).",
+   "Only AWS (and GCP guidelines) allow pre-computing SEV-SNP launch measurements; nested VM model best trade-off of security, performance and cost (Secs. 5.1, 7)."
+  ]
+ },
+ {
+  "key": "misono2024confidential",
+  "status": "assessed",
+  "source_url": "PDF fornecido pelo autor (3700418.pdf)",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 0.5,
+  "Q6": 1,
+  "evidence": {
+   "Q1": "Four numbered contributions (Sec. 1).",
+   "Q2": "'Threat Model and Assumptions' (Sec. 2): untrusted VMM, firmware and host; DoS out of scope.",
+   "Q3": "EPYC 9654P and Xeon Platinum 8570; host/guest Linux 6.8 with commits, QEMU 8.2, OVMF/TDVF commits, SEV firmware 1.55.30, TDX module 1.5 build 698 (setup table, Sec. 4).",
+   "Q4": "Microbenchmarks and applications; most experiments repeated 10 times with median or average reported, network RTT 30 times with warm-up discarded (Sec. 4).",
+   "Q5": "Discussion with open issues and future work (Sec. 4.x 'Discussion'); no dedicated limitations section.",
+   "Q6": "github.com/TUM-DSE/CVM_eval (Sec. 1)."
+  },
+  "vendor_affiliation": false,
+  "vendor_note": "TUM and INESC-ID; Intel provided the TDX machine and approved the results for publication (Disclaimer, Sec. 1).",
+  "peer_reviewed": true,
+  "peer_note": "POMACS / SIGMETRICS, Dec. 2024.",
+  "main_results": [
+   "Boot time up to +231% (SEV-SNP) and +394% (TDX) for 8 vCPUs/64 GB; host-side memory management dominates (Takeaway 1).",
+   "VMEXIT latency +240% (SNP) and +472% (TDX); memory overhead 7.29% (SNP) and 4.06% (TDX); up to 431% on sleep/wake-heavy apps (Takeaways 2-4).",
+   "I/O via bounce buffers: 60% drop on iperf TCP at 100% CPU (Takeaway 5). Attestation primitives take only milliseconds; boot and networking dominate (Takeaway 6).",
+   "TCB of millions of LoC; 81% of CVM CVEs are host-to-guest, 54% in firmware (Takeaways 7-8)."
+  ]
+ },
+ {
+  "key": "sardar2024towards",
+  "status": "assessed",
+  "source_url": "PDF fornecido pelo autor (IEEE Access)",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 0.5,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "First formal analysis of attested TLS for confidential computing, target Intel RA-TLS (Secs. I, VI).",
+   "Q2": "Threat model section (Sec. V.B): Dolev-Yao network attacker; scenarios with leaked attestation or TLS keys.",
+   "Q3": "ProVerif 2.04 on Ubuntu 20.04, Intel Core i7-11800H, 64 GB RAM (Sec. V.C).",
+   "Q4": "Properties formalized (per-session evidence freshness, server authentication); verification results and times (Table 7); validation framework for the TLS 1.3 key schedule model (Sec. IV).",
+   "Q5": "Conclusion lists recommendations and challenges for future work; no explicit limitations of the model.",
+   "Q6": "No URL for the authors' ProVerif models found."
+  },
+  "vendor_affiliation": true,
+  "vendor_note": "Co-authors at Huawei, Siemens and Linaro; the analyzed protocol is from another vendor (Intel).",
+  "peer_reviewed": true,
+  "peer_note": "IEEE Access 2024.",
+  "main_results": [
+   "RA-TLS does not provide per-session evidence freshness: evidence from an earlier session can be replayed by an attester with mutable components (Sec. VI).",
+   "Weak channel binding between attestation and TLS: a leaked TLS identity key allows server impersonation undetected (Sec. V.C); mitigations proposed (Sec. V.D)."
+  ]
+ },
+ {
+  "key": "yan2023performance",
+  "status": "assessed",
+  "source_url": "PDF fornecido pelo autor (MASCOTS59514.2023.10387607.pdf)",
+  "Q1": 1,
+  "Q2": 0.5,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 0.5,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Compare CVM performance on three SEV generations (SEV, SEV-ES, SEV-SNP) against a general VM (Secs. I, III).",
+   "Q2": "No threat model section; protection against the hypervisor is stated in the abstract and SEV background (Sec. II).",
+   "Q3": "Dell PowerEdge R6525, 2x EPYC 7763, 256 GB; BIOS 2.11.3, Ubuntu 22.04.2, Linux 5.19-rc6 SEV branch, SEV firmware 1.53 build 5, QEMU 6.1.50-snp-v3, OVMF edk2-stable202302 (Table I).",
+   "Q4": "CPU, memory, disk, network, HPC (NPB) and boot benchmarks with Small/Medium/Large VMs; overhead is the average of five runs (Sec. III).",
+   "Q5": "Discusses limitations of SEV itself (Sec. III.H), not of the study.",
+   "Q6": "No code or data URL."
+  },
+  "vendor_affiliation": false,
+  "vendor_note": "Binghamton University.",
+  "peer_reviewed": true,
+  "peer_note": "IEEE MASCOTS 2023.",
+  "main_results": [
+   "SEV-SNP adds about 15 s to boot for small and medium CVMs and 30 s for large CVMs compared with a general VM (Table III).",
+   "TCP throughput drops about 36% under all SEV modes due to SWIOTLB bounce buffers; UDP only 3-4% (Sec. III.F).",
+   "SEV-SNP has the largest impact on NPB due to RMP checks; I/O-intensive UA hit hardest (Sec. III.G)."
+  ]
+ },
+ {
+  "key": "martinezibarra2025performance",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2505.16501",
+  "Q1": 1,
+  "Q2": 0,
+  "Q3": 0.5,
+  "Q4": 0.5,
+  "Q5": 0,
+  "Q6": 1,
+  "evidence": {
+   "Q1": "Compare latency, throughput, SLA attainment and GPU utilization of LLM inference with model swapping in CC and No-CC modes (abstract, Sec. I).",
+   "Q2": "No threat model; only TEE and H100 CC background (Sec. II.B).",
+   "Q3": "H100 80GB HBM3, driver 550.54.14, CUDA 12.4, PyTorch 2.4.0, Python 3.10.12, Ubuntu 22.04 (Sec. IV); the CPU TEE (TDX or SEV-SNP), host and VM size are not stated.",
+   "Q4": "Traffic patterns, scheduling strategies and SLA values varied; each configuration a single 20-minute run; model load profiling repeated (Sec. III).",
+   "Q5": "Only future work (Sec. V); no limitations discussed.",
+   "Q6": "github.com/Antonio-MI/sincere (Sec. III.D)."
+  },
+  "vendor_affiliation": true,
+  "vendor_note": "Two of five authors at IBM Research.",
+  "peer_reviewed": true,
+  "peer_note": "Assessed arXiv v1; published at ICDCS Workshops 2025.",
+  "main_results": [
+   "Without CC, relaxed batch inference with model swapping has 20-30% lower latency, 15-20% higher SLA attainment, 45-70% higher throughput and about 50% higher GPU utilization (abstract).",
+   "The gap comes mainly from longer model loading in CC mode (encryption/decryption on load); unload times are negligible in both (Secs. III.D, V)."
+  ]
+ },
+ {
+  "key": "park2026empirical",
+  "status": "excluded_CE6",
+  "reason": "Texto completo não acessível ao autor nem por cópia aberta; removido do núcleo (CE6) e mantido entre os elegíveis."
+ }
+]

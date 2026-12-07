@@ -1,0 +1,378 @@
+{
+  "qp": "QP2",
+  "themes": [
+    {
+      "name": "Atestação de CVMs: vTPM, boot medido, raízes de confiança compostas e verificabilidade em nuvem pública",
+      "synthesis": "O problema recorrente é que os mecanismos de hardware das CVMs não garantem por si só a integridade da configuração e do boot nem oferecem interface unificada para armazenar medições, gerar chaves e vincular a criptografia de disco às medições, o que motiva vTPMs isolados do host e do hipervisor (pecholt2022cocotpm, narayanan2023remote, mao2026towards, kulic2025early) e ferramentas abertas para atestar a cadeia de boot completa, inclusive com provisionamento da chave do disco no início do boot (wilke2024snpguard). Uma segunda linha combina a raiz do TEE com um TPM físico, para redundância diante do vazamento de chaves de atestação ou para provar a localização física da execução (galanou2022matee, shang2024ccxtrust, rezabek2025proof), complementada por raízes virtuais de confiança para migração segura em multi-nuvem (yuan2024elevating), atestação de nós de cluster com TPM (shang2023cluster) e atestação em camadas (thomas2026designing). Os resultados reivindicados são compatibilidade com ferramentas TPM existentes e ganhos de eficiência, como 24% na atestação composta (shang2024ccxtrust) e 71.4% no monitoramento de integridade frente ao Keylime (shang2023cluster). Em contrapartida, estudos empíricos das ofertas de nuvem pública (scopelliti2024understanding, eisoldt2025cloudy, asadujjaman2024securing, nadeem2025trust) mostram especificações difíceis de seguir, implementações incompletas e verificação apenas parcial da pilha pelo dono da CVM, o que contradiz a promessa de excluir o provedor da TCB, enquanto caracterizações de desempenho passam a incluir o custo das primitivas de atestação de SEV-SNP e TDX (misono2024confidential, murtas2025confbench). Faltam avaliações de persistência e migração do estado do vTPM (narayanan2023remote opta por um vTPM efêmero), de atualizações de firmware/TCB e de como o operador obtém valores de referência para o software provisionado pelo provedor; a maioria dos protótipos é SEV-SNP.",
+      "keys": [
+        "pecholt2022cocotpm",
+        "galanou2022matee",
+        "shang2023cluster",
+        "narayanan2023remote",
+        "shang2024ccxtrust",
+        "misono2024confidential",
+        "yuan2024elevating",
+        "wilke2024snpguard",
+        "asadujjaman2024securing",
+        "scopelliti2024understanding",
+        "eisoldt2025cloudy",
+        "murtas2025confbench",
+        "kulic2025early",
+        "rezabek2025proof",
+        "nadeem2025trust",
+        "thomas2026designing",
+        "mao2026towards"
+      ],
+      "findings": [
+        {
+          "claim": "Nas CVMs de provedores comerciais analisados, muitas etapas de atestação só podem ser parcialmente verificadas pelo dono da CVM; não há redução completa da TCB por atestação verificável de forma independente, e é preciso confiar no provedor para implantar software seguro e reportar dados de atestação com veracidade.",
+          "key": "scopelliti2024understanding"
+        },
+        {
+          "claim": "Grandes provedores de nuvem retêm controle sobre partes críticas da pilha de software confiável e, em alguns casos, intervêm no processo padrão de atestação remota.",
+          "key": "eisoldt2025cloudy"
+        },
+        {
+          "claim": "Na análise das ofertas Intel TDX de grandes provedores foi identificada a possibilidade de um ataque de injeção de malware; a solução de detecção proposta não adiciona overhead significativo.",
+          "key": "asadujjaman2024securing"
+        },
+        {
+          "claim": "Num protótipo AMD SEV-SNP com chips TPM, a atestação composta TEE+TPM melhorou a eficiência em 24% sem overhead significativo, enquanto o TPM confidencial teve redução de desempenho de 16.47% frente ao TPM padrão.",
+          "key": "shang2024ccxtrust"
+        },
+        {
+          "claim": "A atestação de CVMs certifica qual código executa, mas não onde; vincular a atestação TDX à evidência TPM da plataforma e ao estado de boot medido pelo vTPM impede ataques de relay, incluindo um novo ataque de proxy mix-and-match, com overheads práticos em instâncias bare-metal Intel TDX do Google Cloud.",
+          "key": "rezabek2025proof"
+        },
+        {
+          "claim": "Um vTPM efêmero e sem estado, executado no ambiente protegido do SEV-SNP, suporta atestação remota sem estado persistente no host e pareia cada CVM com uma instância privada de vTPM; o protótipo usa apenas componentes abertos (QEMU, Linux e Keylime).",
+          "key": "narayanan2023remote"
+        }
+      ]
+    },
+    {
+      "name": "Atestação em tempo de execução e evidência pós-boot",
+      "synthesis": "Os estudos convergem no diagnóstico de que a atestação de TEEs e CVMs é estática, presa à medição de lançamento, e não captura executáveis, bibliotecas, modelos e contêineres carregados depois do boot, nem operações administrativas ou comprometimentos em tempo de execução (akkus2024duet, qin2025mvmont, mao2026privilege, su2026trustweave, jeon2026carve). As abordagens dominantes estendem o IMA do Linux para os RTMRs do TDX ou para escopo de cgroup (su2026trustweave, jeon2026carve), capturam evidência sob políticas dinâmicas via eBPF e hooks LSM (galanou2025full) ou movem a autoridade de medição e imposição para um domínio de maior privilégio (mao2026privilege); alternativas incluem um controlador confiável em TEE de processo com log das operações administrativas sobre a CVM (akkus2024duet), monitoramento multivariante atestável (qin2025mvmont), exportação de memória para introspecção remota (felde2024maxpowr), medição dinâmica de contêineres com TrustZone (song2024dimac) e reatestação disparada por pontuação de risco (zhang2026runtime). Outra vertente trata frescor e completude da medição, com enclaves singleton contra ataques de reuso e inclusão de segredos provisionados e do sistema de arquivos na medição (gregor2023sinclave), e verificação preguiçosa incremental para reduzir a latência de partida de programas grandes como LLMs (huang2026attest). Os overheads reivindicados são em geral baixos (cerca de 8% em song2024dimac; 1.03% a 13.2% em gregor2023sinclave), mas medidos em protótipos, e nenhum resumo descreve integração da evidência dinâmica com serviços de verificação padronizados. Ficam em aberto como o verificador obtém valores de referência para evidência de tempo de execução, como gerenciar as políticas de medição ao longo de atualizações e como o volume de logs escala em frotas.",
+      "keys": [
+        "gregor2023sinclave",
+        "song2024dimac",
+        "akkus2024duet",
+        "felde2024maxpowr",
+        "galanou2025full",
+        "qin2025mvmont",
+        "zhang2026runtime",
+        "huang2026attest",
+        "jeon2026carve",
+        "mao2026privilege",
+        "su2026trustweave"
+      ],
+      "findings": [
+        {
+          "claim": "Medir apenas no início do TEE permite ataques de reuso de enclaves, demonstrados em diferentes frameworks; impor frescor (enclave singleton) e completude (incluindo segredos provisionados e conteúdo do sistema de arquivos) custa overhead de 1.03% a 13.2% em aplicações reais.",
+          "key": "gregor2023sinclave"
+        },
+        {
+          "claim": "A atestação de integridade em tempo de execução com escopo de contêiner (IMA ciente de cgroups) em CVMs AMD SEV-SNP custa em média 224 μs por evento de medição, adiciona 1.01 s ao boot da CVM e limita a latência mediana de atestação a 610 ms para uma carga pesada com 32 contêineres concorrentes.",
+          "key": "jeon2026carve"
+        },
+        {
+          "claim": "Estendendo o IMA com os RTMRs do Intel TDX para agentes LLM, a filtragem ciente da carga reduz o overhead de medição em 99.95%; o overhead de boot fica em 0.8–12.8% (reduzível a <10% com filtragem), o TTFT degrada em torno de 25% do baseline e o QPS escala de forma estável até 32 requisições concorrentes.",
+          "key": "su2026trustweave"
+        },
+        {
+          "claim": "A medição dinâmica de integridade de processos de contêineres multi-tenant com ARM TrustZone, capturando page faults para minimizar TOC-TOU e com atestação de fluxo de execução preservando privacidade, tem perda de desempenho de apenas cerca de 8%.",
+          "key": "song2024dimac"
+        },
+        {
+          "claim": "O offload seguro de memória para análise remota em TEEs de processo foi prototipado em Intel SGX com menos de 500 LoC, mas requer frequência de clock constante e assume um provedor de nuvem honest-but-curious.",
+          "key": "felde2024maxpowr"
+        },
+        {
+          "claim": "A verificação preguiçosa, que atesta metadados compactos do programa inteiro e verifica blocos de código e dados sob demanda, foi provada formalmente equivalente à atestação de programa inteiro e reduz significativamente o overhead de partida em Intel SGX e AMD SEV-SNP, inclusive em inferência de LLM.",
+          "key": "huang2026attest"
+        }
+      ]
+    },
+    {
+      "name": "Atestação integrada a canais seguros (TLS atestado, web) e identidade de workload (SPIFFE/SPIRE)",
+      "synthesis": "Duas linhas dominam: vincular a atestação ao canal seguro, seja por TLS atestado e variantes (weinhold2025separate, gu2026session, zhang2026trustchannel, sasaki2026attestation, huang2026securing, dang2026enforcing) ou por atestação verificável por usuários finais em navegadores e serviços web (galanou2023trustworthy, akama2024webs, preibsch2025site); e emitir identidades de workload SPIFFE/SPIRE apenas para ambientes atestados, como enclaves SGX via SCONE e CVMs SEV-SNP e TDX, abstraindo diferenças entre provedores e evitando segredos pré-provisionados (falcao2022supporting, pontes2023attesting, pontes2024interoperable, pontes2024multi, yerneni2025aegisfin). Análises formais mostram que o RA-TLS da Intel, usado em vários projetos industriais, não tem protocolo nem propriedades especificados e apresenta vulnerabilidades (sardar2024towards, com ProVerif), e que noções ambíguas de identidade afetam protocolos de TLS atestado do estado da arte (sardar2026identity). Os desafios operacionais levantados incluem o custo de atestar a cada conexão e a incompatibilidade com balanceamento de carga e pools elásticos de backends (guo2026janus), ataques de relay que substituem o endpoint mesmo com o serviço em TEE (gu2026session), a ausência de suporte nativo à verificação em navegadores (akama2024webs) e o aumento do tempo de boot das CVMs atestadas (pontes2023attesting, pontes2024interoperable). Como soluções, aparecem identidade atestada única no frontend com credenciais delegadas de curta duração (guo2026janus), atestação da key share efêmera do TLS 1.3 sem alterar aplicações (gu2026session) e entrega de chaves diretamente no processo de atestação do SPIRE, sem cofre central (pontes2024multi). Faltam padronização, já que as mitigações ainda estão em discussão no IETF segundo sardar2026identity, tratamento de revogação e rotação de certificados atestados e avaliação em escala de frota.",
+      "keys": [
+        "falcao2022supporting",
+        "pontes2023attesting",
+        "galanou2023trustworthy",
+        "pontes2024interoperable",
+        "pontes2024multi",
+        "akama2024webs",
+        "sardar2024towards",
+        "yerneni2025aegisfin",
+        "weinhold2025separate",
+        "preibsch2025site",
+        "dang2026enforcing",
+        "sardar2026identity",
+        "guo2026janus",
+        "sasaki2026attestation",
+        "huang2026securing",
+        "gu2026session",
+        "zhang2026trustchannel"
+      ],
+      "findings": [
+        {
+          "claim": "Abstraindo a atestação de CVMs via SPIFFE, as CVMs adicionam 1.3 s a 21.9 s ao tempo de boot (variando com o ambiente de nuvem), com degradação máxima de 2.6% em cargas de CPU, RAM e IO e de 3.6% a 7.13% em bancos de dados.",
+          "key": "pontes2024interoperable"
+        },
+        {
+          "claim": "O RA-TLS da Intel não tem protocolo nem propriedades especificados; a formalização em ProVerif encontrou vulnerabilidades tanto do lado da atestação quanto do TLS, e 11 de 14 chaves de uma formalização de referência do key schedule do TLS 1.3 desviavam da especificação.",
+          "key": "sardar2024towards"
+        },
+        {
+          "claim": "Noções ambíguas de identidade em TLS atestado levaram à descoberta de vulnerabilidades em dois protocolos do estado da arte, reconhecidas pelo SIG de atestação do Confidential Computing Consortium e pelo grupo de trabalho TLS; uma solução formalmente verificada e outras alternativas estão em discussão para padronização no IETF.",
+          "key": "sardar2026identity"
+        },
+        {
+          "claim": "Um frontend atestado detém a única identidade TLS voltada ao cliente (certificado X.509 com evidência em extensão) e admite backends com Delegated Credentials RFC-9345, de modo que cada backend é atestado uma única vez na admissão; o custo marginal de estabelecimento de conexão é de apenas 4 ms (modo proxy) e 12 ms (modo redirecionamento) frente ao TLS puro.",
+          "key": "guo2026janus"
+        },
+        {
+          "claim": "Executar o serviço em TEE não garante que o plaintext apareça só no ambiente protegido (ataque Endpoint-Substitution Relay); atestar a key share efêmera do TLS 1.3 sem mudar aplicações, bibliotecas TLS ou certificados reduz o tempo de conclusão de requisições de 1KB em 56.9%--65.5% frente ao TNG aninhado e de 64MB em 43.8%--82.4% frente ao CMaaS.",
+          "key": "gu2026session"
+        },
+        {
+          "claim": "Nenhum navegador suporta nativamente a verificação de atestação remota, o que torna soluções anteriores incômodas e arriscadas; o protocolo proposto usa mecanismos web estabelecidos para permitir a verificação em navegadores existentes.",
+          "key": "akama2024webs"
+        }
+      ]
+    },
+    {
+      "name": "Liberação de segredos condicionada à atestação e gestão de chaves (KMS/HSM em TEE)",
+      "synthesis": "O problema central é entregar segredos, como chaves de disco, chaves-mestre, credenciais e chaves de dados, somente a workloads que provaram por atestação executar no TEE e na configuração aprovados, sem concentrar a confiança num KMS ou provedor único. As abordagens incluem KMS e HSM executando dentro de TEEs (lu2024universally, mei2024svsm, nhat2026confidential), liberação de chaves governada por política vinculada a medições (mittal2026confidential, dasgupta2026confidential, cheu2025toward), provisionamento de chaves de disco após atestação mútua entre CVMs (mitrovic2026secure), provisionamento automatizado de chaves por contêiner (song2025fimfs), compartilhamento por limiar entre KMSs de nuvens diferentes (adamou2026threshold) e hierarquias com HSM, atestação antes da decifração e transparência binária (ghosh2026architecting). Os resultados mais fortes são uma prova de segurança no framework de composição universal (lu2024universally) e um KMS hospedado em TEE já implantado em produção (cheu2025toward), mas vários trabalhos são desenhos sem implementação medida, o que mittal2026confidential e dasgupta2026confidential declaram explicitamente. Apenas mittal2026confidential incorpora à decisão de liberação versões mínimas de segurança, rollback, comprometimento do verificador e exaustão do serviço; rotação de chaves após atualização de TCB, revogação e disponibilidade do KMS e do verificador seguem pouco avaliadas, e mitrovic2026secure aponta confiança centralizada e verificação de integridade do disco como desafios abertos.",
+      "keys": [
+        "lu2024universally",
+        "mei2024svsm",
+        "song2025fimfs",
+        "cheu2025toward",
+        "ghosh2026architecting",
+        "mittal2026confidential",
+        "nhat2026confidential",
+        "mitrovic2026secure",
+        "adamou2026threshold",
+        "dasgupta2026confidential"
+      ],
+      "findings": [
+        {
+          "claim": "Um KMS de código aberto hospedado em TEE (AMD SEV-SNP/Intel TDX) garante que os dados enviados pelos dispositivos só sejam acessíveis às etapas de processamento permitidas, também protegidas por TEE; o sistema foi implantado em produção e permite a qualquer parte externa verificar que todo dado bruto e derivado é processado em TEEs.",
+          "key": "cheu2025toward"
+        },
+        {
+          "claim": "O Attested Release Contract vincula medições do TEE, manifestos de configuração assinados, contexto de site e papel, versões mínimas de segurança, modos operacionais, comportamento de fallback e tempo de vida da credencial numa única decisão de liberação, com máquina de estados fail-safe cobrindo replay, personificação, rollback, comprometimento do verificador e exaustão do serviço; o trabalho não reivindica resultado de implementação medido.",
+          "key": "mittal2026confidential"
+        },
+        {
+          "claim": "Uma chave-mestre AES de 256-bit é dividida por Shamir sob política 2-of-3 entre AWS Key Management Service, Microsoft Azure Key Vault e Google Cloud KMS, com reconstrução transitória numa camada de orquestração em TEE e rotação dinâmica das shares sem alterar a chave subjacente.",
+          "key": "adamou2026threshold"
+        },
+        {
+          "claim": "Um protocolo de KMS que mantém a chave-mestre do cliente confinada no enclave e usa autenticação bidirecional contra provedores maliciosos foi provado seguro no framework de composição universal e prototipado em Intel TDX, com código-fonte público.",
+          "key": "lu2024universally"
+        },
+        {
+          "claim": "Um gerenciador de disco numa CVM sem armazenamento persistente gera e mantém as chaves LUKS apenas em memória protegida e só as libera a um agente em outra CVM após atestação mútua; confiança centralizada, verificação de integridade do disco e resiliência a ataques avançados permanecem desafios abertos.",
+          "key": "mitrovic2026secure"
+        },
+        {
+          "claim": "Um HSM em software sobre Intel SGX, compatível com PKCS#11 e aplicado a offload de chaves TLS e autenticação JWT, não sofre trade-offs substanciais de desempenho e reduz significativamente o custo frente a HSMs dedicados e soluções em nuvem.",
+          "key": "nhat2026confidential"
+        }
+      ]
+    },
+    {
+      "name": "Atestação em plataformas de implantação: contêineres, Kubernetes e serverless",
+      "synthesis": "A integração da atestação em contêineres e orquestradores aparece em três frentes: execução de grupos de contêineres não modificados em TEEs baseados em VM com políticas de execução atestadas (johnson2023parma, johnson2024confidential, brasser2022trusted, jarkas2026seed), granularidade da atestação e confiança no orquestrador Kubernetes (falcao2025confidential, asad2026confidential, yang2026implement, uppada2026encryption, adam2022partially) e serverless com inicialização sob demanda (holmes2024severifast, segarra2024serverless, vaidyanathan2025latency, momose2025securing). Um problema recorrente é a granularidade: o modelo de Confidential Containers com um Pod por VM atesta apenas a pilha do SO convidado, o que leva a propostas que embutem identidades de Pod no report_data da quote TDX (yang2026implement) ou mantêm cadeias de PCR por contêiner (jarkas2026seed); outro é que o plano de controle de Kubernetes gerenciado não pode ser atestado (asad2026confidential) e precisa ser apenas parcialmente confiável (adam2022partially). O custo de estabelecer a raiz de confiança domina a inicialização: com atestação e imagem cifrada, iniciar uma função leva até 17 seconds (segarra2024serverless), enquanto reduzir o custo de medição no caminho crítico do boot melhora o cold start em 86-93% (holmes2024severifast) e pools de enclaves pré-atestados trocam latência por custo extra de infraestrutura (vaidyanathan2025latency). Há evidência de implantação em produção (johnson2023parma no Azure Container Instances), mas faltam estudos sobre a reprodutibilidade das medições entre modelos de implantação, apontada como trade-off por falcao2025confidential, e sobre a atualização de políticas e imagens em clusters em operação. Plataformas de enclaves para workflows científicos e aplicações multipartes (zaman2023gridenclave, brescia2024secure) completam o tema, sendo brescia2024secure o único resumo do corpus a descrever uma infraestrutura DCAP.",
+      "keys": [
+        "adam2022partially",
+        "brasser2022trusted",
+        "zaman2023gridenclave",
+        "johnson2023parma",
+        "johnson2024confidential",
+        "holmes2024severifast",
+        "brescia2024secure",
+        "segarra2024serverless",
+        "falcao2025confidential",
+        "vaidyanathan2025latency",
+        "momose2025securing",
+        "asad2026confidential",
+        "uppada2026encryption",
+        "yang2026implement",
+        "jarkas2026seed"
+      ],
+      "findings": [
+        {
+          "claim": "No Knative portado para Confidential Containers, iniciar uma função serverless a partir de imagem de contêiner cifrada com atestação leva até 17 seconds, e iniciar 16 funções concorrentemente leva mais de três minutos, 20× mais lento que o equivalente não confidencial; os autores concluem que cVMs não estão prontas para funções serverless baseadas em contêiner.",
+          "key": "segarra2024serverless"
+        },
+        {
+          "claim": "O alto custo de estabelecer a raiz de confiança para cada nova VM torna o boot de microVMs SEV proibitivamente lento; reduzir o custo de medição no caminho crítico do boot melhora o cold start de VMs SEV em 86-93% em relação aos métodos atuais.",
+          "key": "holmes2024severifast"
+        },
+        {
+          "claim": "Políticas de execução atestadas para grupos de contêineres em AMD SEV-SNP resultam em overhead de 0-26% (média de 13% no SPEC2017), com menos de 1% adicional devido às políticas, sem modificar o código; a tecnologia sustenta os Confidential Containers do Azure Container Instances.",
+          "key": "johnson2023parma"
+        },
+        {
+          "claim": "O modelo 'one Pod per VM' do Confidential Containers atesta apenas a pilha do SO convidado; congelar as medições estáticas da plataforma no RTMR[3] via privilege fuse e embutir identidades de Pod (pod_uid, pod_spec_hash, workload_id) no report_data da quote TDX permite vários Pods por CVM, cada um com prova de identidade independente.",
+          "key": "yang2026implement"
+        },
+        {
+          "claim": "Avaliando cinco modelos de implantação Kubernetes na infraestrutura de três provedores com CPUs de dois fabricantes, o desempenho varia significativamente entre modelos, mas é similar entre fabricantes e provedores; a análise de segurança expõe trade-offs entre nível de isolamento, tamanho da TCB e reprodutibilidade das medições.",
+          "key": "falcao2025confidential"
+        },
+        {
+          "claim": "Incluir toda a pilha do contêiner na TCB com tamanho otimizado de 22 MB, mais de 30× menor que os 690 MB típicos, mantém o throughput dentro de 5% do nativo; cadeias de PCR por contêiner e atestação contínua no TEE bloqueiam ou confinam os 11 vetores de ataque de nuvem avaliados.",
+          "key": "jarkas2026seed"
+        }
+      ]
+    },
+    {
+      "name": "Verificação heterogênea, composta, escalável e descentralizada (multi-TEE e multipartes)",
+      "synthesis": "O tema reúne propostas para quando a confiança precisa abranger múltiplos TEEs, serviços ou partes mutuamente desconfiadas. Os problemas recorrentes são formatos de evidência distintos por âncora de hardware e listas de hashes difíceis de avaliar sem contexto (ott2023universal), verificadores cuja TCB cresce a cada nova plataforma suportada (sinaki2026trustmee), atestação aninhada de runtimes portáveis que não cobre a aplicação (xu2025latte, bravi2025application), atestação mútua entre TEEs de tipos diferentes (andrade2026know, patil2026crossguard) e o verificador central como gargalo de escalabilidade (yagawa2024delegating, cui2023slcsa, jing2025using, eckel2025appraises, koirala2026vordr). As abordagens dominantes são frameworks agnósticos de hardware com modelo de programação e protocolo de atestação comuns (brossard2022private, ott2023universal), evidência autoverificável via componentes WebAssembly integrada ao Trustee (sinaki2026trustmee), delegação e hierarquias de verificadores e endossos (yagawa2024delegating, vahldiekoberwagner2025proving, eckel2025appraises), multiassinaturas BLS para verificação em lote (cui2023slcsa), atestação recursiva com identidades independentes de instância (jing2025using), governança descentralizada via enclaves de relying party, contratos inteligentes ou blockchain (tian2024sras, zhou2025dstack, patil2026crossguard) e manifestos de colaboração incorporados à evidência para cenários multipartes (thijsman2026confidential, jamil2025leveraging). A delegação desloca o problema para 'quem avalia o avaliador', que eckel2025appraises resolve atestando o próprio verificador em TEE, acrescentando uma camada de confiança no TEE que hospeda o verificador. Faltam avaliação de disponibilidade de verificadores distribuídos e alinhamento com formatos padronizados (EAT aparece apenas em ott2023universal e sinaki2026trustmee), e vários trabalhos não informam avaliação.",
+      "keys": [
+        "brossard2022private",
+        "cui2023slcsa",
+        "ott2023universal",
+        "yagawa2024delegating",
+        "tian2024sras",
+        "bravi2025application",
+        "zhou2025dstack",
+        "xu2025latte",
+        "jamil2025leveraging",
+        "vahldiekoberwagner2025proving",
+        "jing2025using",
+        "eckel2025appraises",
+        "patil2026crossguard",
+        "andrade2026know",
+        "sinaki2026trustmee",
+        "thijsman2026confidential",
+        "koirala2026vordr"
+      ],
+      "findings": [
+        {
+          "claim": "Suportar cada nova plataforma aumenta a TCB do verificador; evidência autoverificável, que identifica sua lógica de verificação como componente WebAssembly executado pelo verificador, foi demonstrada no Trustee para AMD SNP, Intel TDX, Intel SGX, avaliação de políticas do agente Kata e atestação de fluxo de controle ReCFA, gerando claims no formato EAT.",
+          "key": "sinaki2026trustmee"
+        },
+        {
+          "claim": "Mover a avaliação de evidências do verificador central para TEEs na borda, com avaliação parcial, agregação de resultados e a quote do verificador vinculada ao resultado, reduziu o volume de rede e a carga de CPU central com overheads aceitáveis num protótipo CHARRA (TPM 2.0) com verificador em Intel SGX/Gramine.",
+          "key": "eckel2025appraises"
+        },
+        {
+          "claim": "O padrão de atestação aninhada para aplicações TEE portáveis, que atesta só o runtime e delega a ele a medição da aplicação, gera problemas de segurança; a atestação em camadas com identidades portáveis (WebAssembly sobre Intel SGX e RISC-V Penglai) introduz overhead mínimo frente ao padrão aninhado.",
+          "key": "xu2025latte"
+        },
+        {
+          "claim": "Gerar evidência, essencialmente uma lista de hashes, é fácil, mas avaliar a confiabilidade da plataforma a partir dela sem contexto é difícil e formatos diferem entre âncoras; um framework agnóstico de hardware com metadados significativos foi implementado para TPM, AMD SEV-SNP e ARM PSA EATs.",
+          "key": "ott2023universal"
+        },
+        {
+          "claim": "Com identidades de agentes atestadas por hardware ancoradas em blockchain e atestação cross-TEE sem raiz de confiança comum, o overhead de coordenação é de 660 ± 2ms por rodada de agregação com 20 participantes, a desaceleração do treino é de 45% em SGX e 5% em SEV-SNP, e o throughput escala linearmente até 50 agentes concorrentes.",
+          "key": "patil2026crossguard"
+        },
+        {
+          "claim": "Uma infraestrutura de analytics multipartes em AMD SEV-SNP no Google Cloud tem overhead de 22.3 per cent, throughput de cifragem de 260MB/s, taxa de sucesso de atestação de 99.98 percent e escala para dez participantes.",
+          "key": "jamil2025leveraging"
+        }
+      ]
+    },
+    {
+      "name": "Builds atestáveis/reprodutíveis, cadeia de suprimentos e gestão de valores de referência",
+      "synthesis": "A eficácia da atestação depende de o verificador conseguir rastrear a medição reportada até o código-fonte, mas wilde2026they constata que 91% de 115 implantações de TEE não são reprodutíveis, por barreiras técnicas e de ecossistema, como a falta de controle sobre o ambiente de build em projetos com várias partes. As respostas propostas são builds atestáveis em TEE que vinculam fonte, pipeline e artefato sem exigir determinismo (hugenroth2025attestable), ambientes de build em CVMs com Secure Boot, IMA e SELinux que amarram a proveniência à raiz de hardware (hassanshahi2025from) e pipelines de CI que combinam builds determinísticos (Nix) com atestação Intel TDX para reduzir a verificação do consumidor a checagens de assinatura e política (castillo2026evidence). Outra vertente ataca diretamente a gestão de valores de referência: artefatos proprietários cujos valores o verificador não consegue derivar (imamura2026attestable), o bootstrapping de valores de referência em atestação mútua (imamura2026bootstrapping) e a explosão de medições possíveis quando os mesmos componentes WebAssembly são ligados de formas diferentes (ngo2026ditto). Os overheads relatados são modestos (42 seconds de latência de partida e 14% de aumento na duração do build em hugenroth2025attestable) e há modelagem formal do design em hugenroth2025attestable. Ainda faltam mecanismos para distribuir, versionar e revogar valores de referência quando firmware, imagens ou TCB mudam, e nenhum estudo do tema trata medições de firmware fornecido pelo provedor de nuvem.",
+      "keys": [
+        "hugenroth2025attestable",
+        "hassanshahi2025from",
+        "wilde2026they",
+        "castillo2026evidence",
+        "imamura2026attestable",
+        "imamura2026bootstrapping",
+        "ngo2026ditto"
+      ],
+      "findings": [
+        {
+          "claim": "Numa análise técnica de 115 implantações de TEE (Intel SGX, Intel TDX e AMD SEV), 91% não eram reprodutíveis e 80% não forneciam código-fonte e build de referência; dos 12 desenvolvedores entrevistados, apenas um relatou reprodutibilidade como prioridade.",
+          "key": "wilde2026they"
+        },
+        {
+          "claim": "Builds atestáveis em TEE com contêineres de build isolados têm overhead de 42 seconds de latência de partida e 14% de aumento na duração do build, compilam projetos complexos como LLVM Clang sem modificar fontes ou scripts de build, e o design foi modelado e verificado formalmente.",
+          "key": "hugenroth2025attestable"
+        },
+        {
+          "claim": "Vincular builds determinísticos (Nix) a atestações Intel TDX reduz a verificação de artefatos de CI de recomputação redundante a checagens leves de assinatura e política, amortizando o overhead computacional inicial dos TEEs.",
+          "key": "castillo2026evidence"
+        },
+        {
+          "claim": "Quando o artefato medido é proprietário, o verificador não consegue derivar os valores de referência e precisa confiar plenamente no provedor desses valores; encadear build atestável e auditoria atestável (fuzzing, análise estática, auditoria por IA, métodos formais) executada em TEE fecha essa lacuna sem divulgar código-fonte nem artefato.",
+          "key": "imamura2026attestable"
+        },
+        {
+          "claim": "Em atestação mútua cada nó precisa manter os valores de referência das medições dos pares; formulado como equação de ponto fixo e resolvido pelo segundo teorema da recursão de Kleene, o problema permite derivar esses valores em tempo de execução, sem terceiro confiável e sem modificar pilhas de atestação existentes.",
+          "key": "imamura2026bootstrapping"
+        },
+        {
+          "claim": "Atestar hashes de componentes obriga o verificador a reconhecer toda medição possível; uma identidade baseada no grafo canônico de instanciação de componentes WebAssembly fornece um único valor de referência, válido quer os componentes estejam num único binário ou distribuídos entre máquinas, prototipada em Intel TDX.",
+          "key": "ngo2026ditto"
+        }
+      ]
+    },
+    {
+      "name": "Atestação em cargas de IA/LLM e GPUs confidenciais",
+      "synthesis": "Em cargas de IA e LLM, a atestação é usada para condicionar a liberação de modelos e chaves à verificação do runtime de serving (gudipati2026confidential), para oferecer garantias auditáveis a usuários e provedores de modelo (li2024confidential, fu2024encchain, amanna2025securing) e para provar a integridade do modelo servido contra substituição (cai2025getting). Os trabalhos mais recentes estendem a confiança a GPUs confidenciais NVIDIA H100/H200 combinadas a CVMs Intel TDX ou AMD SEV-SNP (bodea2025trusted, schambach2026enclavex, chantasantitam2026property, patidar2026decentralized) e propõem atestação de propriedades e de execução de ML além do snapshot inicial (chantasantitam2026property, chantasantitam2026enabling), atestação diferencial entre principais para agentes (bodea2025trusted), políticas de egress atestadas para chamadas de ferramentas via MCP (aggarwal2026tool) e compatibilização com fluxos interativos como fine-tuning (bing2026intcc). Os resultados reivindicados são overheads moderados (<11% em chantasantitam2026property; less than 5% no fine-tuning de LLM em bing2026intcc), com modelagem formal em Tamarin (chantasantitam2026property) e primitivas verificadas em F* (chantasantitam2026enabling). Um alerta operacional é que a pilha de orquestração permanece no perímetro de confiança, já que schambach2026enclavex destaca que administradores de Kubernetes podem acessar conteúdo de VMs confidenciais. Faltam medições do custo da atestação composta CPU-GPU e da liberação de pesos de modelo em escala, e vários trabalhos do tema são arquiteturas ou relatos sem avaliação (fu2024encchain, amanna2025securing, aggarwal2026tool).",
+      "keys": [
+        "li2024confidential",
+        "fu2024encchain",
+        "cai2025getting",
+        "amanna2025securing",
+        "bodea2025trusted",
+        "gudipati2026confidential",
+        "patidar2026decentralized",
+        "chantasantitam2026enabling",
+        "schambach2026enclavex",
+        "bing2026intcc",
+        "chantasantitam2026property",
+        "aggarwal2026tool"
+      ],
+      "findings": [
+        {
+          "claim": "CVMs existentes oferecem apenas proteção por binário, sem garantias de confiança entre principais, de isolamento no acelerador ou de supervisão do comportamento de agentes; sobre AMD SEV-SNP e NVIDIA H100, a atestação diferencial estabelece confiança entre principais e o estado dos agentes é protegido entre CVM e GPU.",
+          "key": "bodea2025trusted"
+        },
+        {
+          "claim": "A atestação de propriedades de grandes modelos generativos usando CVMs Intel TDX com GPU NVIDIA H100 incorre em overhead <11% em operações comuns, e o protocolo foi modelado no Tamarin Prover.",
+          "key": "chantasantitam2026property"
+        },
+        {
+          "claim": "Sistemas TEE atuais atestam apenas um snapshot estático da configuração inicial; um framework de proof of execution no firmware virtual do Intel TDX vincula o status de execução a medições de entradas e saídas, com overhead médio por requisição de 1.07× (árvores de decisão) a 2.13× (perceptrons multicamada).",
+          "key": "chantasantitam2026enabling"
+        },
+        {
+          "claim": "Num fluxo fim a fim que integra TEEs de CPU e GPU, avaliado com Intel TDX e GPUs NVIDIA H200, são destacadas vulnerabilidades como a capacidade de administradores de Kubernetes acessarem o conteúdo de VMs confidenciais.",
+          "key": "schambach2026enclavex"
+        },
+        {
+          "claim": "Métodos apenas de software para detectar substituição de modelo em APIs de LLM são fundamentalmente não confiáveis, pois testes estatísticos exigem muitas consultas e métodos com log-probabilidades são derrotados pelo não determinismo da inferência; TEEs fornecem garantias criptográficas de integridade do modelo com overhead modesto.",
+          "key": "cai2025getting"
+        },
+        {
+          "claim": "A garantia estática e única da atestação conflita com fluxos interativos como fine-tuning de LLM; particionar o TEE em controlador interativo e runtime verificável (AMD SEV-SNP com Confidential Containers) custa less than 5% no fine-tuning de LLM e under 17% em análise de dados.",
+          "key": "bing2026intcc"
+        }
+      ]
+    }
+  ],
+  "crosscutting": [
+    "SEV-SNP é o TEE mais frequente (39 dos 106 estudos, contra 21 SGX e 20 TDX; 42 genéricos; um estudo pode citar vários) e concentra os trabalhos de vTPM, boot medido e atestação em tempo de execução de CVMs, enquanto SGX segue como base de muitos verificadores delegados e protocolos (p.ex. cui2023slcsa, yagawa2024delegating, eckel2025appraises, sasaki2026attestation). GPUs confidenciais aparecem em apenas 5 estudos (bodea2025trusted, asad2026confidential, patidar2026decentralized, schambach2026enclavex, chantasantitam2026property), todos NVIDIA H100/H200 acoplados a TDX ou SEV-SNP; Arm CCA (2) e TrustZone (2) são marginais, e a China Secure Virtualization (CSV/Hygon) surge em huang2026securing e gu2026session, classificados como genéricos.",
+    "54 de 106 estudos (51%) avaliam em hardware real; 37 não informam o tipo de avaliação, 10 não têm avaliação, 4 são apenas formais e 1 usa emulação. Quatro entradas não têm resumo (mei2024svsm, momose2025securing, weinhold2025separate, koirala2026vordr) e foram classificadas só pelo título. Arquiteturas de zero trust e de IA em setores regulados tendem a ser relatos ou desenhos sem medição (amanna2025securing, dasgupta2026confidential, mittal2026confidential, ghosh2026architecting, uppada2026encryption, aggarwal2026tool). Análises formais (ProVerif, Tamarin, composição universal, F*) são minoria, mas foram elas que expuseram vulnerabilidades em protocolos já usados na indústria (sardar2024towards, sardar2026identity).",
+    "A atestação no caminho crítico de inicialização é o custo operacional mais quantificado: 10.8 to 20.9 seconds de boot com SPIRE em SEV-SNP (pontes2023attesting), +1.3 s a 21.9 s conforme a nuvem (pontes2024interoperable), até 17 seconds para iniciar uma função CoCo com atestação (segarra2024serverless) e 42 seconds de partida em builds atestáveis (hugenroth2025attestable). As mitigações convergem em amortizar a atestação ou retirá-la do caminho da requisição: atestar backends uma vez na admissão (guo2026janus), manter pools pré-atestados ao custo de superprovisionamento (vaidyanathan2025latency), minimizar a medição no boot (holmes2024severifast) e verificar de forma preguiçosa (huang2026attest).",
+    "A gestão de valores de referência é o gargalo de verificabilidade menos resolvido: medições só têm valor se rastreáveis ao código-fonte, mas 91% das implantações analisadas não são reprodutíveis (wilde2026they); componentes provisionados pelo provedor só são parcialmente verificáveis (scopelliti2024understanding, eisoldt2025cloudy); artefatos proprietários (imamura2026attestable), múltiplas formas de ligação de componentes (ngo2026ditto) e atestação mútua (imamura2026bootstrapping) exigem mecanismos próprios; e falcao2025confidential aponta a reprodutibilidade das medições como trade-off entre modelos de implantação Kubernetes.",
+    "Lacunas para operadores: nenhum resumo trata atualização de TCB ou firmware com rotação de valores de referência, cache de colaterais (p.ex. PCCS) ou revogação de evidências e certificados atestados. DCAP aparece apenas em brescia2024secure, Trustee só em sinaki2026trustmee, serviço do tipo Key Broker só em dasgupta2026confidential (sem implementação) e Intel Trust Authority só em patidar2026decentralized; rollback é mencionado apenas em nadeem2025trust e mittal2026confidential, e versões mínimas de segurança somente em mittal2026confidential. A disponibilidade de verificadores e KMS é discutida conceitualmente (mittal2026confidential, nhat2026confidential), mas não é medida em nenhum estudo.",
+    "Pelo menos 11 estudos apontam a atestação estática de lançamento como insuficiente (akkus2024duet, felde2024maxpowr, gregor2023sinclave, galanou2025full, qin2025mvmont, jeon2026carve, su2026trustweave, mao2026privilege, zhang2026runtime, chantasantitam2026enabling, bing2026intcc), mas as propostas de evidência em tempo de execução usam formatos e políticas próprios: só ott2023universal e sinaki2026trustmee mencionam o formato EAT e só dasgupta2026confidential o modelo IETF RATS, o que dificulta a integração com verificadores existentes e a definição de valores de referência para evidência dinâmica.",
+    "Contradições e tensões: (a) trabalhos que tratam CVMs de nuvem pública como base confiável (johnson2023parma no Azure Container Instances; amanna2025securing e jamil2025leveraging no Google Cloud; cheu2025toward em produção) contrastam com scopelliti2024understanding e eisoldt2025cloudy, que concluem que a atestação nessas ofertas não remove o provedor da TCB; (b) pontes2024interoperable e murtas2025confbench relatam overheads marginais ou toleráveis, enquanto segarra2024serverless conclui que cVMs não estão prontas para serverless, divergência explicada por medir regime estacionário versus inicialização com atestação; (c) centralizar a liberação de segredos num KMS atestado (lu2024universally, cheu2025toward, zhou2025dstack) contrasta com eliminar o cofre central (pontes2024multi) ou distribuir a chave por limiar entre provedores (adamou2026threshold); (d) o RA-TLS é usado em vários projetos industriais, mas sardar2024towards encontrou vulnerabilidades e ausência de especificação.",
+    "Especificamente para LLMs, poucos estudos medem o impacto da atestação na própria carga de inferência (su2026trustweave, com degradação do TTFT em torno de 25% do baseline; huang2026attest, com redução do overhead de partida), e a liberação de pesos de modelo condicionada à atestação aparece sobretudo como desenho (gudipati2026confidential, asad2026confidential), sem quantificar a latência de liberação, a atestação composta CPU-GPU em escala nem o fato de o plano de controle Kubernetes não ser atestável (asad2026confidential) e de administradores do cluster poderem acessar as CVMs (schambach2026enclavex)."
+  ],
+  "unassigned_keys": []
+}

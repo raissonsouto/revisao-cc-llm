@@ -1,0 +1,121 @@
+%==========================================================================
+\section{Avaliação de Vieses e Ameaças à Validade}\label{sec:vies}
+
+Esta seção avalia os vieses que podem ter afetado cada etapa e o quanto
+eles comprometem as conclusões. A Tabela~\ref{tab:vies} resume as
+ameaças, a direção provável do efeito, a mitigação adotada e o risco
+residual.
+
+\paragraph{Busca.} O uso de uma única fonte é a principal ameaça à
+completude. O Semantic Scholar indexa as bibliotecas da ACM, do IEEE e da
+USENIX e o arXiv, e a revocação de \nQGSrecall{} sobre o conjunto de
+controle indica cobertura adequada; mas o conjunto de controle foi
+montado pelo próprio autor e tende a conter estudos parecidos com os que
+a string já encontra, de modo que a revocação real é provavelmente
+menor. As duas perdas conhecidas mostram os mecanismos: registros sem
+resumo no índice e grafias incorretas dos termos-chave. Termos
+exclusivamente em inglês e o critério CI4 excluíram \nExclCIfour{}
+estudos pertinentes em outros idiomas (sérvio e indonésio), ambos
+avaliações de CVMs em nuvem pública, sem impacto previsível nas
+conclusões. A busca foi executada em \nSearchDate{}; estudos do fim de
+2026 podem ainda não estar indexados, o que subestima o ano mais
+produtivo do corpus.
+
+\paragraph{Seleção.} A triagem foi executada por um LLM em duas passadas
+independentes, o que traz dois riscos. O primeiro é a concordância
+superestimada: os dois ``revisores'' são instâncias do mesmo modelo,
+cujos erros tendem a ser correlacionados, de modo que a concordância
+observada --- a segunda passada confirmou \nAgreeInc{} das
+\nRoneIncTotal{} inclusões da primeira, sem nenhuma exclusão --- é limite
+superior da que dois revisores humanos alcançariam. O segundo é a
+exclusão indevida: como a segunda passada reexaminou apenas incluídos e
+incertos, uma amostra aleatória de \nSampExcl{} dos \nExclPool{}
+excluídos foi reavaliada às cegas, e nenhuma decisão foi revertida. Pela
+regra de três, o limite superior de 95\% para a taxa de exclusão
+indevida é de cerca de 5\%, o que corresponde a no máximo cerca de doze
+estudos --- número que não altera os temas, mas pode omitir resultados
+pontuais. A verificação das decisões pelo autor permanece condição para
+a versão final, e todas as decisões, com justificativa, estão nos
+artefatos. A inclusão de \emph{preprints} (\nPreprint{} estudos, 30\% do
+corpus e 39\% de QP3) aumenta a cobertura do período recente ao custo de
+evidência não revisada; a Tabela~\ref{tab:mapa} distingue os dois
+grupos, e os achados centrais de QP3 apoiam-se tanto em
+\emph{preprints} quanto em artigos publicados (por exemplo,
+\cite{park2026empirical,tan2024pipellm,martinezibarra2025performance}).
+
+\paragraph{Duplicatas.} Os quatro níveis de deduplicação removeram
+\nDupVersions{} versões, mas o último caso só foi encontrado na síntese,
+o que indica que podem restar versões não detectadas de um mesmo sistema
+publicadas com títulos e resumos diferentes. O efeito seria contar duas
+vezes o mesmo resultado; a síntese, porém, é temática e não agrega
+contagens de achados como votos, o que limita o impacto.
+
+\paragraph{Extração e síntese.} Três fontes de viés atuam aqui. (i)
+\emph{Dependência dos resumos}: \nEvalNI{} estudos (36\%) não informam no
+resumo o tipo de avaliação, \nNoAbstract{} não têm resumo e foram
+classificados pelo título, e a leitura integral da amostra encontrou
+seis divergências relevantes em relação ao que os resumos sugeriam
+(Seção~\ref{sec:qualidade}) --- sempre na direção de superestimar a
+maturidade. (ii) \emph{Viés de publicação e de resultado positivo}: as
+propostas de sistema comparam-se a linhas de base próprias e usam o pior
+caso como motivação, e caracterizações negativas são raras; a
+Tabela~\ref{tab:overheads} mostra que um mesmo fenômeno é relatado com
+\emph{overheads} que vão de 1\% a 900\%. (iii) \emph{Subjetividade dos
+temas}: a síntese foi conduzida por um único analista assistido por LLM;
+os temas, os estudos de cada um e os achados extraídos estão registrados
+em \texttt{protocolo/sintese/}, o que permite auditá-los, mas não
+substitui uma segunda codificação independente.
+
+\paragraph{Avaliação de qualidade.} A amostra ficou abaixo da meta
+(\nQaAssessed{} estudos em vez de 30) e é enviesada pelo acesso:
+\nQaInacc{} dos \nQaInCorpus{} estudos sorteados não puderam ser lidos,
+quase todos artigos publicados em IEEE ou ACM, de modo que os avaliados
+são majoritariamente \emph{preprints} (apenas \nQaPeer{} de
+\nQaAssessed{} revisados por pares, contra 70\% no corpus). A direção do
+efeito é incerta: \emph{preprints} tendem a descrever mais o ambiente e a
+publicar artefatos, mas também a ter menos escrutínio. Em \nQaVendor{} dos
+\nQaAssessed{} estudos há autores afiliados a fabricantes ou provedores;
+nesses casos, os resultados favoráveis à própria plataforma, como os
+\emph{overheads} baixos em GPUs recentes, merecem confirmação
+independente. Os critérios Q1--Q6 são de relato, não de correção
+técnica: um estudo pode pontuar bem e conter erros, como mostram os dois
+casos de validade comprometida identificados na leitura.
+
+\paragraph{Generalização.} As conclusões de QP3 valem para a
+implementação de GPU confidencial da NVIDIA, a única avaliada, e as de
+QP1 e QP2 refletem sobretudo SEV-SNP. Como quase todas as avaliações são
+de um nó ou de uma GPU, não se pode extrapolar os custos para operação
+em escala de frota. Por fim, a comparação com outras revisões
+(Seção~\ref{sec:relacionados}) baseia-se na leitura das revisões quando
+acessíveis; a classificação de cobertura parcial ou completa envolve
+julgamento e pode diferir da de outros leitores.
+
+\begin{table}[ht]
+\centering
+\caption{Síntese das ameaças à validade.}\label{tab:vies}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+Ameaça & Efeito provável & Mitigação & Risco residual \\
+\midrule
+Fonte única & Perda de estudos não indexados & Validação com conjunto de controle (\nQGSrecall); strings por QP & Médio \\
+Idioma e período & Perda de estudos não ingleses e do fim de 2026 & Exclusões registradas (\nExclCIfour) & Baixo \\
+Triagem por LLM & Erros correlacionados entre passadas & Passadas cegas; 3º julgamento; amostra de exclusões (0/\nSampExcl); verificação pelo autor & Médio \\
+\emph{Preprints} & Evidência sem revisão por pares & Identificação e estratificação (Tab.~\ref{tab:mapa}) & Médio \\
+Duplicatas residuais & Dupla contagem de resultados & Quatro níveis de deduplicação; síntese não agregativa & Baixo \\
+Dependência de resumos & Superestimar a maturidade & Leitura integral de amostra aleatória & Alto \\
+Viés de publicação & Ganhos superestimados & Valores tratados como relatados, não comparados & Médio \\
+Acesso ao texto completo & Amostra enviesada a \emph{preprints} & Registro das tentativas e substituições & Alto \\
+Afiliação a fornecedor & Resultados favoráveis à plataforma & Registro da afiliação (\nQaVendor/\nQaAssessed) & Médio \\
+Síntese por um analista & Temas subjetivos & Artefatos auditáveis por estudo & Médio \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Em conjunto, as ameaças de maior risco --- dependência de resumos e
+acesso ao texto completo --- atuam na mesma direção: tornam o corpus mais
+maduro do que ele é. As conclusões qualitativas desta revisão (custo
+concentrado no caminho de E/S, \emph{attestation} no caminho crítico de
+inicialização, ausência de estudos sobre as transições operacionais) são
+robustas a esse viés, pois uma correção o reforçaria; já as proporções e
+os valores numéricos devem ser lidos como estimativas otimistas.

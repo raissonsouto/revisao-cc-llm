@@ -1,0 +1,142 @@
+[
+ {
+  "k": "misono2024cvms",
+  "t": "Confidential VMs Explained: An Empirical Analysis of AMD SEV-SNP and Intel TDX",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": true
+ },
+ {
+  "k": "falcao2025confk8s",
+  "t": "Confidential Kubernetes Deployment Models: Architecture, Security, and Performance Trade-Offs",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": true
+ },
+ {
+  "k": "asad2026c8s",
+  "t": "C8s: A Confidential Kubernetes Architecture",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "liu2026teecontainers",
+  "t": "Characterizing Trust Boundary Vulnerabilities in TEE Containers: An Empirical Study",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": true
+ },
+ {
+  "k": "narayanan2023evtpm",
+  "t": "Remote attestation of SEV-SNP confidential VMs using e-vTPMs",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": true
+ },
+ {
+  "k": "wilke2024snpguard",
+  "t": "SNPGuard: Remote Attestation of SEV-SNP VMs Using Open Source Tools",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": true
+ },
+ {
+  "k": "eisoldt2025sok",
+  "t": "SoK: A cloudy view on trust relationships of CVMs",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "paju2023sok",
+  "t": "SoK: A Systematic Review of TEE Usage for Developing Trusted Applications",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "geppert2022tee",
+  "t": "Trusted Execution Environments: Applications and Organizational Challenges",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "chrapek2025confllm",
+  "t": "Confidential LLM Inference: Performance and Cost Across CPU and GPU TEEs",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": true
+ },
+ {
+  "k": "zhu2024hopper",
+  "t": "Confidential Computing on NVIDIA Hopper GPUs: A Performance Benchmark Study",
+  "g": "corpus",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "wang2024cpugpu",
+  "t": "Confidential Computing on Heterogeneous CPU-GPU Systems: Survey and Future Directions",
+  "g": "corpus+review",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "forough2026agents",
+  "t": "When Agents Handle Secrets: A Survey of Confidential Computing for Agentic AI",
+  "g": "corpus+review",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "zobaed2023edge",
+  "t": "Confidential Computing across Edge-to-Cloud for Machine Learning: A Survey Study",
+  "g": "corpus+review",
+  "origem": "proposta",
+  "controle_final": false
+ },
+ {
+  "k": "mo2024sokml",
+  "t": "Machine Learning with Confidential Computing: A Systematization of Knowledge",
+  "g": "review",
+  "origem": "assistente",
+  "controle_final": false
+ },
+ {
+  "k": "li2023securecomp",
+  "t": "A Survey of Secure Computation Using Trusted Execution Environments",
+  "g": "review",
+  "origem": "assistente",
+  "controle_final": false
+ },
+ {
+  "k": "chaudhuri2025gpusurvey",
+  "t": "Secured and Privacy-Preserving GPU-Based Machine Learning Inference in Trusted Execution Environment: A Comprehensive Survey",
+  "g": "review",
+  "origem": "assistente",
+  "controle_final": false
+ },
+ {
+  "k": "andreoletti2026ppllm",
+  "t": "Privacy-Preserving LLM Inference in Practice: A Comparative Survey of Techniques, Trade-Offs, and Deployability",
+  "g": "review",
+  "origem": "assistente",
+  "controle_final": false
+ },
+ {
+  "k": "lan2026hetero",
+  "t": "Heterogeneous Confidential Computing System for Large Language Models: A Survey",
+  "g": "review",
+  "origem": "assistente",
+  "controle_final": false
+ },
+ {
+  "k": "diaz2026sr",
+  "t": "Security Claims and Performance Evidence in TEE-Based LLM Inference: A Systematic Review on Assumptions, Validation, and Reproducibility",
+  "g": "review",
+  "origem": "assistente",
+  "controle_final": false
+ }
+]

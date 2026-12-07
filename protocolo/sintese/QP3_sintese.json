@@ -1,0 +1,285 @@
+{
+  "qp": "QP3",
+  "themes": [
+    {
+      "name": "Caracterização de desempenho de GPUs confidenciais e do caminho CPU–GPU (Hopper/Blackwell)",
+      "synthesis": "Os estudos convergem em que o modo CC das GPUs NVIDIA quase não afeta a computação dentro do pacote da GPU e que a penalidade se concentra na fronteira CVM–GPU: transferências cifradas via PCIe (zhu2024confidential), aumento do tempo de lançamento de kernels, de enfileiramento e de kernels com UVM (yang2025dissecting) e um canal host/dispositivo serializado com alto custo fixo por operação (yin2026serialized). Por isso o overhead depende fortemente da carga: diminui com modelos maiores, lotes maiores, sequências mais longas e processamento em pipeline (zhu2024confidential, mohan2024securing), mas cresce com troca ativa de modelos na memória da GPU (martinezibarra2025performance) e, no serving online, com filas, chunked prefill, swapping de KV cache e offloading de modelo (park2026empirical). Os resultados em Blackwell indicam que a configuração da pilha de software pesa tanto quanto o hardware: cerca de 1-3% de overhead com a pilha corretamente configurada contra 30 a 40% em pilhas padrão (khan2026benchmarking), e uma flag de escalonamento recupera parte relevante da lacuna (yin2026serialized). Para planejamento de capacidade, além da penalidade de throughput é preciso considerar o aumento de TTFT e a saturação antecipada sob concorrência (wang2026benchmarking). Lacunas: vários experimentos usam explicitamente uma única GPU ou um único host, o passthrough de GPUs em TDX é apenas analisado com microbenchmarks e requisitos de projeto (sato2025towards), e a atestação do fabric NVLink/NVSwitch permanece em aberto (yin2026serialized).",
+      "keys": [
+        "zhu2024confidential",
+        "mohan2024securing",
+        "yang2025dissecting",
+        "martinezibarra2025performance",
+        "sato2025towards",
+        "park2026empirical",
+        "khan2026benchmarking",
+        "wang2026benchmarking",
+        "yin2026serialized"
+      ],
+      "findings": [
+        {
+          "claim": "Em GPUs Hopper, a sobrecarga computacional dentro da GPU é mínima e a penalidade decorre principalmente da transferência de dados CPU–GPU via PCIe; para a maioria das consultas LLM típicas o overhead fica abaixo de 7%, quase nulo para modelos maiores e sequências mais longas.",
+          "key": "zhu2024confidential"
+        },
+        {
+          "claim": "Em NVIDIA B200 com Intel TDX, a inferência confidencial atinge overhead de throughput de cerca de 1-3% com a pilha corretamente configurada, enquanto pilhas de inferência padrão sofrem penalidades de 30 a 40% por configurações evitáveis; o custo tem dois eixos (custo fixo por operação do host, que se amortiza com o tamanho do lote, e custo por tráfego NVLink em coletivas cifradas), e computação, consumo de energia e capacidade de memória utilizável da GPU não são afetados pelo CC.",
+          "key": "khan2026benchmarking"
+        },
+        {
+          "claim": "Em B300, matmul BF16 roda a 0.998x do desempenho não confidencial, mas o serving LLM sob TDX + GPU-CC perde 13-27% de throughput; a causa dominante é a ponte CVM–GPU serializada (cópias seguras sem concorrência entre streams CUDA, transferências assíncronas bloqueando, custo fixo em travessias pequenas), que também explica +131% na restauração de KV cache e lentidão de 34x no carregamento de modelo; uma flag de escalonamento recupera 57% da lacuna e um dreno por worker-thread até 92%.",
+          "key": "yin2026serialized"
+        },
+        {
+          "claim": "O overhead de throughput offline varia por framework: 1-13% no vLLM e 3-66% no SGLang; em cenários online, o overhead de CC na latência ponta a ponta é frequentemente 2× maior que no throughput offline; swapping de KV cache pode aumentar a latência ponta a ponta em até 50% frente à recomputação e offloading de modelo gera overhead de throughput acima de 150% sob CC.",
+          "key": "park2026empirical"
+        },
+        {
+          "claim": "Em uma H100 80GB sob Intel TDX, o modo confidencial aumenta o TTFT médio em 21.8% (Mistral-7B) e 27.8% (Qwen3-30B-A3B) e reduz o throughput global de tokens em 17.7% e 21.1%; em concorrência de laço fechado a lacuna fica em 11.5-20.2% e o modelo maior atinge o joelho de saturação mais cedo.",
+          "key": "wang2026benchmarking"
+        },
+        {
+          "claim": "Em inferência em lote relaxada com troca de modelos em uma VM com uma H100, o modo não confidencial tem latência 20-30% menor, atendimento de SLA 15-20% maior, throughput 45-70% maior e utilização de GPU aproximadamente 50% maior, principalmente pela cifragem/decifragem no carregamento dos modelos na GPU.",
+          "key": "martinezibarra2025performance"
+        }
+      ]
+    },
+    {
+      "name": "Otimizações de sistemas para serving confidencial de LLM em GPU (E/S CPU–GPU, KV cache, batching, checkpoint)",
+      "synthesis": "Os sistemas deste tema atacam diretamente o gargalo de E/S cifrada entre CPU/CVM e GPU, que nos próprios trabalhos aparece como degradação severa (até 88.2% de queda de throughput em tan2024pipellm; inferência 54.12% a 903.9% mais lenta em wang2024fastrack). A abordagem dominante é ocultar ou eliminar trabalho criptográfico: sobrepor cifragem e computação por pipeline especulativo (tan2024pipellm), comunicação direta com a GPU TEE, autenticação paralela e sobreposição da decifragem com a transmissão PCIe (wang2024fastrack), evitar decifrar-e-recifrar o estado da GPU em checkpoints com rastreamento de páginas sujas (lee2026flash) e reorganizar escopo de locks do driver, granularidade de cópia e staging para KV cache hierárquico (xu2026hiperfcc). Um segundo eixo trata de multi-inquilinato: decodificação particionada com processo de prefill por usuário e processo de batching compartilhado dentro de uma CVM (li2024confidential) e KV cache selado com cifragem por inquilino em nós de borda (gudipati2026confidential). Os ganhos reportados são expressivos, mas medidos contra baselines distintos (sistemas sem CC, sistemas de C/R ou HiCache-Workers) e quase sempre em H100/H200; li2024confidential e gudipati2026confidential não apresentam números de desempenho nos resumos, e nenhum estudo trata de serving multi-LoRA confidencial (PEFT aparece apenas como baseline em tan2024pipellm).",
+      "keys": [
+        "wang2024fastrack",
+        "tan2024pipellm",
+        "li2024confidential",
+        "xu2026hiperfcc",
+        "lee2026flash",
+        "gudipati2026confidential"
+      ],
+      "findings": [
+        {
+          "claim": "Na H100, a comunicação CPU–GPU (cifrar, autenticar, decifrar e verificar) aumenta os custos em 12.69 a 33.53 vezes, tornando a inferência 54.12% a 903.9% mais lenta e o treinamento 10% a 455% mais lento; as fontes identificadas são recifragem redundante na CPU, paralelismo limitado de autenticação e serialização desnecessária, e o Fastrack reduz o tempo de inferência/treinamento em até 84.6%.",
+          "key": "wang2024fastrack"
+        },
+        {
+          "claim": "A cifragem do CC em H100 causa queda de throughput de até 52.8% (OPT-30B) e 88.2% (OPT-66B); com cifragem especulativa em pipeline, o PipeLLM fica com overhead < 19.6% em throughput frente a vLLM, PEFT e FlexGen sem CC, para modelos de 13B a 175B.",
+          "key": "tan2024pipellm"
+        },
+        {
+          "claim": "Sob GPU CC, cópias de KV em bloco mantêm locks do driver durante processamento prolongado na CPU, bloqueando operações independentes mesmo com threads e streams separados; o HiPerfCC-KVCache (em SGLang, sem mudanças de hardware ou driver) obtém speedup de throughput de 1.74× em média geométrica (até 2.72×) em H200 e reduz o TTFT médio em 36% (até 59%); em RTX PRO 6000 Blackwell o ganho é de 1.28× (até 2.20×).",
+          "key": "xu2026hiperfcc"
+        },
+        {
+          "claim": "Checkpoint de memória da GPU sob CC sofre penalidade de banda de 5.5× pela sequência cifrar/decifrar via PCIe, e um dump seguro completo de uma H100 de 80 GB leva cerca de 11 s com o serving parado; o FLASH reduz a latência de parada do checkpoint em até 9.4× ao preservar os dados HBM cifrados pela GPU e rastrear páginas modificadas em granularidade de 2 MB.",
+          "key": "lee2026flash"
+        },
+        {
+          "claim": "Secure Partitioned Decoding divide o serviço LLM em um processo por usuário (prefill e scores de atenção) e um processo compartilhado que faz batching para todos os usuários dentro de uma CVM atestada, preservando batching multiusuário sem expor prompts ao provedor.",
+          "key": "li2024confidential"
+        },
+        {
+          "claim": "Liberação de modelo e chaves condicionada à atestação remota do runtime, KV cache selado e cifragem por inquilino permitem serving LLM confidencial em nós de borda não confiáveis mantendo os objetivos de serviço da aplicação (o resumo não traz números).",
+          "key": "gudipati2026confidential"
+        }
+      ]
+    },
+    {
+      "name": "Inferência em TEEs de CPU e VMs confidenciais, e comparação CPU×GPU",
+      "synthesis": "Este grupo avalia até onde TEEs de CPU (SGX, TDX, SEV-SNP) atendem inferência de LLM e ML sem GPU confidencial. Em hardware Intel recente, pipelines Llama2 completos dentro de SGX e TDX ficam abaixo de 10% de overhead (chrapek2024fortify), e chrapek2025confidential reporta menos de 10% em throughput e 20% em latência, reduzidos com AMX, argumentando que TEEs de CPU podem ser mais custo-efetivas que GPUs confidenciais. Em contrapartida, a distância absoluta para a GPU é grande (razão GPU/CPU média de 12 em dong2025evaluating), o que restringe a viabilidade a modelos leves, destilados e quantizados (ben2025distilled, feng2026cellm), e o SGX com memória protegida limitada pode multiplicar a latência em quase 5 a mais de 50 vezes em inferência de visão na borda (bardovsky2026investigation). Em CVMs de nuvem, os overheads são geralmente toleráveis, com exceções em cargas intensivas em E/S, sobretudo em TDX (murtas2025confbench), e um benchmark de embeddings no Google Cloud não mostrou degradação sistemática, resultado interpretado com cautela por fatores de confusão da nuvem pública (foschine2026reproducible). Faltam linhas de base metodologicamente claras: três estudos relatam TDX superando a execução em CPU sem explicar o mecanismo, e a comparação de custo CPU×GPU aparece em um único estudo.",
+      "keys": [
+        "chrapek2024fortify",
+        "chrapek2025confidential",
+        "murtas2025confbench",
+        "ben2025distilled",
+        "dong2025evaluating",
+        "foschine2026reproducible",
+        "feng2026cellm",
+        "bardovsky2026investigation"
+      ],
+      "findings": [
+        {
+          "claim": "Pipelines completos de inferência Llama2 7B e 13B dentro de Intel SGX e Intel TDX atingem menos de 10% de overhead frente a bare metal.",
+          "key": "chrapek2024fortify"
+        },
+        {
+          "claim": "TEEs de CPU (TDX e SGX) impõem menos de 10% de overhead de throughput e 20% de latência em Llama2 (7B, 13B, 70B), reduzidos por AMX; em H100 Confidential Compute as penalidades de throughput são de 4–8% e diminuem com lotes e entradas maiores; TEEs de CPU podem ser mais custo-efetivas ou seguras que as de GPU.",
+          "key": "chrapek2025confidential"
+        },
+        {
+          "claim": "A razão de desempenho GPU/CPU média é 12 entre tamanhos do DeepSeek, menor para modelos menores; para DeepSeek-R1-1.5B a implementação em TDX supera a versão em CPU.",
+          "key": "dong2025evaluating"
+        },
+        {
+          "claim": "Para LLMs leves (até 7B parâmetros), o TPS em TDX é até 4× maior que em CPU, e a quantização INT4 oferece até 3× mais throughput e reduz o armazenamento em aproximadamente 70% frente a FP16.",
+          "key": "feng2026cellm"
+        },
+        {
+          "claim": "Em nó de fog com Intel SGX e SCONE em modo hardware, a inferência segura aumenta a latência quase 5 vezes no TensorFlow e mais de 50 vezes no TensorFlow Lite, devido ao limite de páginas de memória protegida e à intensa troca de páginas; o melhor conjunto (TinyYolo_v3, TensorFlow, SGX) atinge 331 ms por quadro.",
+          "key": "bardovsky2026investigation"
+        },
+        {
+          "claim": "CVMs Intel TDX e AMD SEV-SNP apresentam overheads geralmente toleráveis em inferência de ML, DBMS e operações do SO, com exceções principalmente em tarefas intensivas em E/S, especialmente com TDX.",
+          "key": "murtas2025confbench"
+        }
+      ]
+    },
+    {
+      "name": "Treinamento confidencial, fine-tuning e ML distribuído/federado",
+      "synthesis": "No treinamento, o problema recorrente é a comunicação: em GPU TEEs apenas o pacote da GPU (GPU e HBM) é confiável, então cada fase do ring-all-reduce exige cifragem e MAC, com custo que cresce com o número de GPUs e o tamanho do modelo (lee2025characterization), e as operações coletivas sofrem atrasos induzidos por cifragem frente a PCIe nativo ou NVLink (park2026scale). As respostas propostas reduzem ou contornam o tráfego cifrado: co-encryption usando recursos ociosos da GPU com algoritmo de comunicação dedicado (park2026scale), levar a GPU confidencial até o detentor dos dados para carregar o dataset direto na memória protegida (zhao2025travelling) e esquemas híbridos que executam fora do enclave operações não sensíveis no Spark (brito2023soteria e brito2023privacy, que descrevem o mesmo sistema Soteria em dois veículos). Para processamento de dados confidenciais em larga escala, lee2025iovalve move a imposição do sandbox de E/S para um dispositivo de rede programável fisicamente isolado, mirando canais encobertos, com overhead marginal em fine-tuning e inferência em lote. Em aprendizado federado com TDX apenas em CPU, o custo se concentra na execução dentro do TEE e não nas salvaguardas de artefatos (coulibaly2026confidential). Lacuna crítica: a única otimização de coletivas multi-GPU (park2026scale) recorre a modelagem porque o modo CC não estava disponível nas pilhas de software NVIDIA, e nenhum resumo relata treinamento confidencial multi-nó em hardware real.",
+      "keys": [
+        "brito2023privacy",
+        "brito2023soteria",
+        "lee2025characterization",
+        "zhao2025travelling",
+        "lee2025iovalve",
+        "park2026scale",
+        "coulibaly2026confidential"
+      ],
+      "findings": [
+        {
+          "claim": "Com quatro GPU TEEs, o tempo por iteração de treinamento DDP aumenta em média 8x e no máximo 41.6x frente ao DDP sem TEE, pois cada fase do ring-all-reduce exige cifragem e MAC e o overhead cresce proporcionalmente ao número de GPUs.",
+          "key": "lee2025characterization"
+        },
+        {
+          "claim": "Um projeto de co-encryption que aproveita recursos ociosos da GPU e um algoritmo de comunicação para o cenário confidencial reduzem em 40-70% os custos de segurança ligados à comunicação, estimados por modelagem a partir de traços de quatro clusters HGX H100/H200.",
+          "key": "park2026scale"
+        },
+        {
+          "claim": "GPU Travelling (Intel TDX + NVIDIA H100, avaliado com llm.c) obtém melhoria de velocidade de pelo menos 4x ao transmitir um bloco de dataset de 512 MiB frente à transmissão convencional.",
+          "key": "zhao2025travelling"
+        },
+        {
+          "claim": "O esquema híbrido que combina computação dentro e fora de enclaves SGX reduz o tempo de execução de algoritmos de ML em até 41% frente a trabalhos anteriores que executam tudo no enclave.",
+          "key": "brito2023soteria"
+        },
+        {
+          "claim": "Em aprendizado federado com TDX, o overhead de segurança concentra-se na execução dentro do TEE, enquanto as salvaguardas de artefatos custam cerca de 0.3 s por execução, aproximadamente 1% de uma rodada quando aplicadas no produtor e no receptor.",
+          "key": "coulibaly2026confidential"
+        },
+        {
+          "claim": "Um sandbox de E/S imposto em dispositivo de rede programável, fisicamente isolado e transmitindo apenas tráfego cifrado e regularizado, tem overhead marginal e suporta fine-tuning de LLM e inferência em lote.",
+          "key": "lee2025iovalve"
+        }
+      ]
+    },
+    {
+      "name": "Integridade, atestação e verificabilidade de cargas LLM/ML",
+      "synthesis": "Um conjunto recente de trabalhos (2025–2026) parte da constatação de que a atestação estática no lançamento é insuficiente para cargas LLM: impõe latência de inicialização proporcional ao tamanho do programa (huang2026attest), não cobre componentes carregados dinamicamente como novos modelos (su2026trustweave), não demonstra o que foi efetivamente executado (chantasantitam2026enabling) e é incompatível com fluxos interativos como fine-tuning com humano no laço (bing2026intcc). As abordagens dominantes estendem a medição para o tempo de execução — verificação preguiçosa por bloco, IMA com RTMRs do TDX, prova de execução no firmware virtual do TDX e hashing multiconjunto incremental de datasets (chantasantitam2026property) — ou particionam o TEE entre um controlador interativo fora do TCB e um runtime verificável (bing2026intcc). Os overheads variam de baixos (menos de 5% em fine-tuning em bing2026intcc; <11% em chantasantitam2026property) a significativos (até 2.13× por requisição em chantasantitam2026enabling; degradação de TTFT em torno de 25% em su2026trustweave). Do lado do cliente, cai2025getting mostra que métodos só de software não detectam de forma confiável a substituição de modelos em APIs e propõe TEEs como garantia de integridade com overhead modesto. Lacunas para operadores: só chantasantitam2026property cobre a composição CPU–GPU (TDX+H100) e nenhum estudo avalia o custo dessas medições em escala de cluster.",
+      "keys": [
+        "cai2025getting",
+        "huang2026attest",
+        "chantasantitam2026enabling",
+        "chantasantitam2026property",
+        "su2026trustweave",
+        "bing2026intcc"
+      ],
+      "findings": [
+        {
+          "claim": "O modelo measure-then-launch impõe latência de inicialização proporcional ao tamanho total do programa; a verificação preguiçosa (atestação de metadados compactos e verificação incremental de blocos antes do primeiro uso), implementada em Intel SGX e AMD SEV-SNP, reduz significativamente o overhead de inicialização em inferência LLM preservando as mesmas propriedades de segurança da atestação completa.",
+          "key": "huang2026attest"
+        },
+        {
+          "claim": "O filtro sensível à carga reduz o overhead de medição em 99.95%; com cinco modelos (0.6B-14B), o boot sofre 0.8–12.8% de overhead (redutível a <10% com filtragem), o TTFT degrada em torno de 25% e o QPS escala de forma estável até 32 requisições concorrentes.",
+          "key": "su2026trustweave"
+        },
+        {
+          "claim": "O EVOLVE, prova de execução em software implementada como módulo Rust no firmware virtual do Intel TDX, incorre em overhead médio por requisição de 1.07× (árvores de decisão) a 2.13× (perceptrons multicamadas).",
+          "key": "chantasantitam2026enabling"
+        },
+        {
+          "claim": "O PAL*M, em Intel TDX+NVIDIA H100, cobre operações CPU–GPU na atestação de propriedades de LLMs em treinamento e inferência e incorre em <11% de overhead para operações comuns.",
+          "key": "chantasantitam2026property"
+        },
+        {
+          "claim": "O INTCC, em AMD SEV-SNP com Confidential Containers, permite operações dinâmicas e interativas em TEEs com overhead de menos de 5% em fine-tuning de LLM e abaixo de 17% em análise de dados.",
+          "key": "bing2026intcc"
+        },
+        {
+          "claim": "Métodos só de software para detectar substituição de modelo em APIs LLM são pouco confiáveis (testes estatísticos exigem muitas consultas; métodos com log-probabilidades são derrotados pelo não determinismo da inferência em produção), enquanto TEEs fornecem garantias criptográficas de integridade do modelo com overhead modesto.",
+          "key": "cai2025getting"
+        }
+      ]
+    },
+    {
+      "name": "RAG, agentes e pipelines de dados com LLM confidenciais",
+      "synthesis": "Estes trabalhos deslocam a fronteira de confiança do modelo isolado para o fluxo de aplicação: RAG federado entre provedores de dados (addison2024fedrag), cifragem de bases de conhecimento e interações (fu2024encchain), agentes que acessam ferramentas e outros agentes (bodea2025trusted, aggarwal2026tool) e analytics com sumarização por LLM antes de agregação diferencialmente privada (cheu2025toward). A abordagem recorrente combina CVMs (e, em bodea2025trusted, GPUs confidenciais) com atestação remota, KMS hospedado em TEE e políticas que restringem quais etapas ou ferramentas acessam os dados. O problema central é que agentes e RAG precisam atravessar a fronteira do TEE — chamadas de ferramenta via MCP, recuperação entre silos, comunicação entre agentes — o que exige isolamento aninhado e atestação diferencial entre principais (bodea2025trusted) ou extensões de protocolo com políticas de egress atestadas (aggarwal2026tool). A evidência quantitativa é escassa: os resumos não trazem números de desempenho, e a acumulação de overhead de inferência em TEE ao longo dos passos de raciocínio agêntico é apontada como desafio, mas não medida (aggarwal2026tool). cheu2025toward é o único relato de implantação em produção do tema.",
+      "keys": [
+        "addison2024fedrag",
+        "fu2024encchain",
+        "cheu2025toward",
+        "bodea2025trusted",
+        "aggarwal2026tool"
+      ],
+      "findings": [
+        {
+          "claim": "CVMs oferecem apenas proteção por binário, sem garantias de confiança entre principais, isolamento no acelerador ou supervisão do agente; o Omega hospeda muitos agentes em uma única CVM com isolamento aninhado sobre AMD SEV-SNP e NVIDIA H100, protege o estado do agente entre CVM e GPU e estabelece confiança entre principais via atestação diferencial.",
+          "key": "bodea2025trusted"
+        },
+        {
+          "claim": "O MCP tem três incompatibilidades com TEEs (transporte que expõe parâmetros derivados do usuário a hosts não confiáveis, descoberta dinâmica de capacidades que viola requisitos de transparência pré-implantação e autenticação desalinhada com garantias de não-direcionabilidade); o C-MCP propõe topologia de servidor particionada em três zonas e Attested Egress Policies.",
+          "key": "aggarwal2026tool"
+        },
+        {
+          "claim": "Um sistema de analytics federado com TEEs AMD SEV-SNP/Intel TDX e KMS de código aberto hospedado em TEE, que restringe o acesso aos dados às etapas autorizadas (incluindo sumarização com LLM), foi implantado em produção e permite a terceiros verificar que todo dado bruto e derivado é processado em TEEs.",
+          "key": "cheu2025toward"
+        },
+        {
+          "claim": "O C-FedRAG viabiliza RAG federado entre uma rede descentralizada de provedores de dados garantindo a confidencialidade do contexto, implementado com NVIDIA FLARE SDK e avaliado com MedRAG e MIRAGE.",
+          "key": "addison2024fedrag"
+        },
+        {
+          "claim": "O EncChain, pacote Python, cifra bases de conhecimento e interações do usuário e opera em ambientes seguros com atestação remota; o resumo não apresenta avaliação experimental.",
+          "key": "fu2024encchain"
+        }
+      ]
+    },
+    {
+      "name": "Plataformas, orquestração e arquiteturas de implantação em nuvem (Kubernetes, zero trust, multi-cloud)",
+      "synthesis": "O tema reúne propostas de como provisionar e operar infraestrutura confidencial para IA: integração com Kubernetes gerenciado e Confidential Containers (asad2026confidential, ruocco2024aligning, schambach2026enclavex), arquiteturas zero trust que combinam identidade de carga de trabalho, políticas como código e atestação (yerneni2025aegisfin, amanna2025securing, patil2026crossguard), uma plataforma descentralizada de CVMs com TDX, Intel Trust Authority e NVIDIA CC (patidar2026decentralized) e um projeto híbrido de data center que estende garantias de enclave a aceleradores com e sem suporte a TEE (dhar2022empowering). Um problema recorrente é a fronteira de confiança no plano de controle: o plano de controle de serviços gerenciados como EKS, GKE e AKS não pode ser atestado (asad2026confidential) e administradores Kubernetes podem acessar o conteúdo de VMs confidenciais (schambach2026enclavex). Os poucos números operacionais indicam custos de controle baixos (avaliação de política p95 = 3.4 ms e atestação = 160 ms em yerneni2025aegisfin), enquanto a escolha do TEE pesa no treinamento (45% de lentidão em SGX contra 5% em SEV-SNP em patil2026crossguard). Predominam blueprints e relatos sem avaliação experimental (ruocco2024aligning, amanna2025securing, patidar2026decentralized, asad2026confidential), e faltam estudos sobre escalonamento de GPUs confidenciais, ciclo de vida de chaves e custo em clusters reais.",
+      "keys": [
+        "dhar2022empowering",
+        "ruocco2024aligning",
+        "yerneni2025aegisfin",
+        "amanna2025securing",
+        "asad2026confidential",
+        "patidar2026decentralized",
+        "schambach2026enclavex",
+        "patil2026crossguard"
+      ],
+      "findings": [
+        {
+          "claim": "Um projeto híbrido que oferece garantias de execução em enclave para computação distribuída sobre múltiplos nós de CPU e dispositivos com ou sem suporte a TEE apresenta overheads marginais de 0.42–8% em cargas reais de data centers de IA, independentes do número de nós.",
+          "key": "dhar2022empowering"
+        },
+        {
+          "claim": "O C8s estabelece uma fronteira de confiança enraizada em atestação ao redor de CVMs (AMD SEV-SNP, Intel TDX, NVIDIA CC), compatível com Kubernetes gerenciado (Amazon EKS, Google GKE, Microsoft AKS), onde o plano de controle não pode ser atestado.",
+          "key": "asad2026confidential"
+        },
+        {
+          "claim": "Um fluxo ponta a ponta que combina TEEs de CPU e GPU (configurações Intel TDX com NVIDIA H200) evidencia vulnerabilidades como a capacidade de administradores Kubernetes acessarem o conteúdo de VMs confidenciais, exigindo mecanismos de confidencialidade e integridade também no nível da aplicação.",
+          "key": "schambach2026enclavex"
+        },
+        {
+          "claim": "Em arquitetura zero trust com Intel TDX/AMD SEV-SNP, SPIFFE/SPIRE e OPA, os overheads de imposição permanecem baixos: avaliação de política p95 = 3.4 ms e tempo de atestação = 160 ms; o risco de inferência de pertinência é reduzido em 24%.",
+          "key": "yerneni2025aegisfin"
+        },
+        {
+          "claim": "A coordenação via blockchain custa 660 ± 2ms por rodada de agregação com 20 participantes; a lentidão de treinamento induzida pelo TEE é de 45% em SGX e 5% em SEV-SNP, com escala linear de throughput até 50 agentes concorrentes; um protocolo de atestação cross-TEE estabelece confiança mútua entre enclaves de fornecedores diferentes sem raiz de confiança comum.",
+          "key": "patil2026crossguard"
+        },
+        {
+          "claim": "As ferramentas de pipeline de plataformas de ML nativas de nuvem ainda não estão alinhadas com o projeto Confidential Containers, e a barreira host-guest impõe lacunas a serem preenchidas.",
+          "key": "ruocco2024aligning"
+        }
+      ]
+    }
+  ],
+  "crosscutting": [
+    "Onde o overhead se concentra: há convergência de que a computação dentro da GPU praticamente não é afetada pelo CC (zhu2024confidential; khan2026benchmarking; yin2026serialized, matmul BF16 a 0.998x) e de que a penalidade nasce nas travessias cifradas CVM–GPU e GPU–GPU: transferências via PCIe (zhu2024confidential), recifragem, autenticação e serialização (wang2024fastrack), locks do driver em cópias de KV (xu2026hiperfcc), canal host/dispositivo serializado com custo fixo por operação (yin2026serialized), carregamento de modelos (martinezibarra2025performance) e coletivas cifradas (lee2025characterization; park2026scale). Os resumos falam em cópias protegidas e staging, mas nenhum nomeia explicitamente bounce buffers. Para o operador, o requisito é dimensionar e medir o caminho de E/S (vCPUs da CVM, PCIe, NVLink), não a capacidade de computação da GPU.",
+    "Contradições aparentes nos overheads de inferência em GPU: <7% (zhu2024confidential), 4–8% (chrapek2025confidential), próximo da paridade (mohan2024securing) e 1-3% em Blackwell bem configurado (khan2026benchmarking), contra 13-27% (yin2026serialized), 17.7%/21.1% de throughput (wang2026benchmarking), 45-70% com troca de modelos (martinezibarra2025performance), 3-66% no SGLang (park2026empirical), 88.2% (tan2024pipellm) e até 903.9% de lentidão (wang2024fastrack). As diferenças são explicáveis por tamanho de lote e de modelo, regime offline vs. online, framework, frequência de transferências e configuração da pilha (30 to 40% em pilhas padrão em khan2026benchmarking); trabalhos de sistema reportam o pior caso como motivação, caracterizações o caso típico. Um único número de overhead não serve para planejamento de capacidade.",
+    "Otimizações padrão podem ser contraproducentes sob CC: torch.compile com grafo estático no SGLang, chunked prefill, swapping de KV cache e offloading de modelo pioram sob CC (park2026empirical), e os runtimes de inferência assumem DMA barato, concorrente e assíncrono, premissa violada pela ponte serializada (yin2026serialized). Ativar CC exige revalidar escalonamento, gestão de KV cache e offloading, em vez de herdar o tuning de ambientes não confidenciais.",
+    "Dependência de um único fornecedor de GPU: todos os 21 estudos com GPU confidencial usam NVIDIA CC (H100, H200, B200, B300, RTX PRO 6000); não há GPU confidencial de outro fornecedor no corpus, apenas aceleradores com suporte TEE customizado em protótipo (dhar2022empowering) e a análise de passthrough de GPUs legadas em CVMs (sato2025towards). Na composição CPU–GPU predomina Intel TDX; SEV-SNP com H100 aparece em bodea2025trusted e park2026empirical. Blackwell só é avaliado em três estudos de 2026 (khan2026benchmarking, xu2026hiperfcc, yin2026serialized).",
+    "Qualidade da evidência: 30 dos 49 estudos (61%) relatam avaliação em hardware real, 2 usam emulação/modelagem (sato2025towards; park2026scale) e 17 não informam ou não têm avaliação, concentrados em plataformas, zero trust, RAG e agentes — os temas mais próximos da operação. Entre os 21 estudos com GPU confidencial, 16 avaliam em hardware real. Do lado da CPU, há resultados contraditórios para SGX (<10% em chrapek2024fortify contra aumento de latência de quase 5 a mais de 50 vezes por paginação de memória protegida em bardovsky2026investigation; 45% contra 5% em SEV-SNP em patil2026crossguard), e afirmações de que TDX supera a CPU nativa (ben2025distilled; dong2025evaluating; feng2026cellm) ou ganhos em nuvem pública atribuídos a fatores de confusão (foschine2026reproducible) pedem cautela com as linhas de base.",
+    "Lacuna multi-GPU/multi-nó: quando há comunicação entre GPUs o custo dispara (média 8x e até 41.6x por iteração com quatro GPU TEEs em lee2025characterization; custo por tráfego NVLink cifrado em khan2026benchmarking), a única otimização de coletivas recorre a modelagem por indisponibilidade do CC na pilha NVIDIA (park2026scale), e yin2026serialized qualifica inquilinos NVSwitch em B300 (510 GB/s NVLink P2P dentro de CVM) mas aponta a atestação do fabric como lacuna para produção. Vários experimentos declaram uma única GPU ou host (martinezibarra2025performance; wang2026benchmarking; khan2026benchmarking) e nenhum resumo relata treinamento ou serving confidencial multi-nó em hardware real.",
+    "Composição de atestação e fronteira de confiança: em GPU TEEs só o pacote GPU+HBM é confiável (lee2025characterization), mas a cobertura conjunta CPU–GPU na atestação ou na proteção de estado é tratada explicitamente por poucos (bodea2025trusted, chantasantitam2026property, schambach2026enclavex); atestação entre fornecedores de TEE só em patil2026crossguard, atestação de runtime em su2026trustweave e chantasantitam2026enabling, e custo de atestação quantificado apenas em yerneni2025aegisfin (160 ms) e avaliado em murtas2025confbench. Planos de controle Kubernetes gerenciados não atestáveis (asad2026confidential), administradores Kubernetes com acesso ao conteúdo de CVMs (schambach2026enclavex) e o fabric NVLink/NVSwitch sem atestação (yin2026serialized) mostram que a fronteira de confiança operacional ainda tem pontos não cobertos — implicação de segurança direta para quem opera clusters.",
+    "Escalonamento, capacidade e custo são pouco explorados: apenas martinezibarra2025performance varia estratégias de escalonamento e SLA; park2026empirical e wang2026benchmarking mostram que filas amplificam o overhead e que modelos maiores saturam mais cedo; yin2026serialized recupera 57% da lacuna com uma flag de escalonamento. Custo comparativo aparece só em chrapek2025confidential (TEEs de CPU podem ser mais custo-efetivas) e, sem avaliação, em patidar2026decentralized. Serving multi-LoRA confidencial não é abordado, e multi-inquilinato aparece apenas em li2024confidential, gudipati2026confidential, bodea2025trusted e yin2026serialized."
+  ],
+  "unassigned_keys": []
+}
