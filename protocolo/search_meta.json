@@ -1,0 +1,49 @@
+{
+  "executed_at": "2026-12-06T17:49:09+00:00",
+  "source": "Semantic Scholar Academic Graph API, /paper/search/bulk (título e resumo)",
+  "years": "2022-2026",
+  "counts": {
+    "S1": {
+      "reported_total": 219,
+      "retrieved": 219
+    },
+    "S2": {
+      "reported_total": 133,
+      "retrieved": 133
+    },
+    "S3": {
+      "reported_total": 192,
+      "retrieved": 192
+    },
+    "S4": {
+      "reported_total": 159,
+      "retrieved": 159
+    },
+    "R": {
+      "reported_total": 110,
+      "retrieved": 110
+    }
+  },
+  "strings": {
+    "S1": {
+      "canonical": "((\"confidential computing\" OR \"confidential virtual machine\" OR \"confidential virtual machines\" OR \"confidential VM\" OR \"confidential VMs\" OR \"confidential container\" OR \"confidential containers\" OR \"SEV-SNP\" OR \"Intel TDX\" OR \"trust domain extensions\") OR (\"trusted execution environment\" OR \"trusted execution environments\")) AND (Kubernetes OR orchestration OR provisioning OR \"cloud-native\" OR container OR containers OR serverless)",
+      "s2_syntax": "((\"confidential computing\" | \"confidential virtual machine\" | \"confidential virtual machines\" | \"confidential VM\" | \"confidential VMs\" | \"confidential container\" | \"confidential containers\" | \"SEV-SNP\" | \"Intel TDX\" | \"trust domain extensions\") | (\"trusted execution environment\" | \"trusted execution environments\")) + (Kubernetes | orchestration | provisioning | \"cloud-native\" | container | containers | serverless)"
+    },
+    "S2": {
+      "canonical": "((\"confidential computing\" OR \"confidential virtual machine\" OR \"confidential virtual machines\" OR \"confidential VM\" OR \"confidential VMs\" OR \"confidential container\" OR \"confidential containers\" OR \"SEV-SNP\" OR \"Intel TDX\" OR \"trust domain extensions\") OR (\"trusted execution environment\" OR \"trusted execution environments\")) AND (\"remote attestation\" OR \"attestation service\" OR \"key broker\" OR \"secret provisioning\" OR vTPM)",
+      "s2_syntax": "((\"confidential computing\" | \"confidential virtual machine\" | \"confidential virtual machines\" | \"confidential VM\" | \"confidential VMs\" | \"confidential container\" | \"confidential containers\" | \"SEV-SNP\" | \"Intel TDX\" | \"trust domain extensions\") | (\"trusted execution environment\" | \"trusted execution environments\")) + (\"remote attestation\" | \"attestation service\" | \"key broker\" | \"secret provisioning\" | vTPM)"
+    },
+    "S3": {
+      "canonical": "((\"confidential computing\" OR \"confidential virtual machine\" OR \"confidential virtual machines\" OR \"confidential VM\" OR \"confidential VMs\" OR \"confidential container\" OR \"confidential containers\" OR \"SEV-SNP\" OR \"Intel TDX\" OR \"trust domain extensions\") AND ((GPU OR GPUs OR accelerator OR accelerators) OR (\"large language model\" OR \"large language models\" OR LLM OR LLMs))) OR ((\"trusted execution environment\" OR \"trusted execution environments\") AND ((GPU OR GPUs OR accelerator OR accelerators) OR (\"large language model\" OR \"large language models\" OR LLM OR LLMs)) AND (cloud OR inference OR serving OR datacenter OR \"data center\"))",
+      "s2_syntax": "((\"confidential computing\" | \"confidential virtual machine\" | \"confidential virtual machines\" | \"confidential VM\" | \"confidential VMs\" | \"confidential container\" | \"confidential containers\" | \"SEV-SNP\" | \"Intel TDX\" | \"trust domain extensions\") + ((GPU | GPUs | accelerator | accelerators) | (\"large language model\" | \"large language models\" | LLM | LLMs))) | ((\"trusted execution environment\" | \"trusted execution environments\") + ((GPU | GPUs | accelerator | accelerators) | (\"large language model\" | \"large language models\" | LLM | LLMs)) + (cloud | inference | serving | datacenter | \"data center\"))"
+    },
+    "S4": {
+      "canonical": "(\"confidential virtual machine\" OR \"confidential virtual machines\" OR \"confidential VM\" OR \"confidential VMs\" OR \"SEV-SNP\" OR \"Intel TDX\" OR \"trust domain extensions\") AND (performance OR overhead OR overheads OR benchmark OR benchmarking OR characterization)",
+      "s2_syntax": "(\"confidential virtual machine\" | \"confidential virtual machines\" | \"confidential VM\" | \"confidential VMs\" | \"SEV-SNP\" | \"Intel TDX\" | \"trust domain extensions\") + (performance | overhead | overheads | benchmark | benchmarking | characterization)"
+    },
+    "R": {
+      "canonical": "((\"confidential computing\" OR \"confidential virtual machine\" OR \"confidential virtual machines\" OR \"confidential VM\" OR \"confidential VMs\" OR \"confidential container\" OR \"confidential containers\" OR \"SEV-SNP\" OR \"Intel TDX\" OR \"trust domain extensions\") OR (\"trusted execution environment\" OR \"trusted execution environments\")) AND (survey OR \"literature review\" OR \"systematic review\" OR \"systematic mapping\" OR \"systematization of knowledge\" OR SoK)",
+      "s2_syntax": "((\"confidential computing\" | \"confidential virtual machine\" | \"confidential virtual machines\" | \"confidential VM\" | \"confidential VMs\" | \"confidential container\" | \"confidential containers\" | \"SEV-SNP\" | \"Intel TDX\" | \"trust domain extensions\") | (\"trusted execution environment\" | \"trusted execution environments\")) + (survey | \"literature review\" | \"systematic review\" | \"systematic mapping\" | \"systematization of knowledge\" | SoK)"
+    }
+  }
+}

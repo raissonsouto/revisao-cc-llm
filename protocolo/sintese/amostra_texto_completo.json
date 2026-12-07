@@ -1,0 +1,413 @@
+{
+ "QP3": [
+  {
+   "key": "sato2025towards",
+   "paperId": "d247b7a0876f4b54c632a88f7ca5a17db7abb8f3",
+   "title": "Towards GPU Passthrough in Intel TDX: Design Challenges and Early Baselines",
+   "year": 2025,
+   "venue": "Symposium on Dependable Autonomic and Secure Computing",
+   "doi": "10.1109/DASC68382.2025.00028",
+   "arxiv": ""
+  },
+  {
+   "key": "addison2024fedrag",
+   "paperId": "33ed66220f8f2db504ebf4b9a43e69f8aab59775",
+   "title": "C-FedRAG: A Confidential Federated Retrieval-Augmented Generation System",
+   "year": 2024,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2412.13163",
+   "arxiv": "2412.13163"
+  },
+  {
+   "key": "park2026empirical",
+   "paperId": "81d606ef9793de86bc6f1f27029a0c069e7f90fe",
+   "title": "An Empirical Study of LLM Serving in Confidential GPUs",
+   "year": 2026,
+   "venue": "IEEE International Symposium on Performance Analysis of Systems and Software",
+   "doi": "10.1109/ISPASS69572.2026.00038",
+   "arxiv": ""
+  },
+  {
+   "key": "aggarwal2026tool",
+   "paperId": "b1208e4e541eef2a0a1c859cbf3c23e9159fa303",
+   "title": "Tool Calling Behind the Curtain: Secure Function Execution for Agentic LLMs Inside Confidential VMs",
+   "year": 2026,
+   "venue": "International journal of computer information systems and industrial management applications",
+   "doi": "10.70917/ijcisim-2026-4123",
+   "arxiv": ""
+  },
+  {
+   "key": "brito2023soteria",
+   "paperId": "527d9e2dc30a1d7ad0b0021c188cb67652490f0c",
+   "title": "SOTERIA: Preserving Privacy in Distributed Machine Learning",
+   "year": 2023,
+   "venue": "ACM Symposium on Applied Computing",
+   "doi": "10.1145/3555776.3578591",
+   "arxiv": ""
+  },
+  {
+   "key": "ruocco2024aligning",
+   "paperId": "88927c5b813b51abd8e1336a6e03a46dac944368",
+   "title": "Aligning Confidential Computing with Cloud-native ML Platforms",
+   "year": 2024,
+   "venue": "Proceedings 2024 Workshop on AI Systems with Confidential COmputing",
+   "doi": "10.14722/aiscc.2024.23014",
+   "arxiv": ""
+  },
+  {
+   "key": "mohan2024securing",
+   "paperId": "cde27d88115e3df018659c2508cc23b51df05ccc",
+   "title": "Securing AI Inference in the Cloud: Is CPU-GPU Confidential Computing Ready?",
+   "year": 2024,
+   "venue": "IEEE International Conference on Cloud Computing",
+   "doi": "10.1109/CLOUD62652.2024.00028",
+   "arxiv": ""
+  },
+  {
+   "key": "chrapek2024fortify",
+   "paperId": "bcf8214ea460e9801dccd3fff1b3a6ca080bb2af",
+   "title": "Fortify Your Foundations: Practical Privacy and Security for Foundation Model Deployments In The Cloud",
+   "year": 2024,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2410.05930",
+   "arxiv": "2410.05930"
+  },
+  {
+   "key": "dhar2022empowering",
+   "paperId": "3e850b327556c6fff5614bf08de5f2ace7f0fcf7",
+   "title": "Empowering Data Centers for Next Generation Trusted Computing",
+   "year": 2022,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2211.00306",
+   "arxiv": "2211.00306"
+  },
+  {
+   "key": "lee2025iovalve",
+   "paperId": "1d0bdcced6758a8cd8f7c781c3d26df7c2edad58",
+   "title": "IOValve: Leakage-Free I/O Sandbox for Large-Scale Untrusted Data Processing",
+   "year": 2025,
+   "venue": "Conference on Computer and Communications Security",
+   "doi": "10.1145/3719027.3765121",
+   "arxiv": ""
+  },
+  {
+   "key": "wang2024fastrack",
+   "paperId": "0415de4e29f4396564487e0eb1304a7cc6f05ae6",
+   "title": "Fastrack: Fast IO for Secure ML using GPU TEEs",
+   "year": 2024,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2410.15240",
+   "arxiv": "2410.15240"
+  },
+  {
+   "key": "yin2026serialized",
+   "paperId": "eaa243f682208916b58fc0079e35b87b076f7280",
+   "title": "The Serialized Bridge: Understanding and Recovering LLM Serving Performance under Blackwell GPU Confidential Computing",
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2606.23969",
+   "arxiv": "2606.23969"
+  },
+  {
+   "key": "gudipati2026confidential",
+   "paperId": "bd43c59870610e93e0d19329fc04c5f40c62610d",
+   "title": "Confidential and Attack-Resilient Edge LLM Serving for Multilingual Chatbots",
+   "year": 2026,
+   "venue": "International Conference on Applied Informatics and Communication",
+   "doi": "10.1109/ICAIC67076.2026.11395808",
+   "arxiv": ""
+  },
+  {
+   "key": "foschine2026reproducible",
+   "paperId": "3ed94671045997548fcfb23a1980e1687975ef9d",
+   "title": "A Reproducible Evaluation of Confidential Computing for AI Inference in Public Clouds",
+   "year": 2026,
+   "venue": "Anais Estendidos do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026)",
+   "doi": "10.5753/sbseg_estendido.2026.29276",
+   "arxiv": ""
+  },
+  {
+   "key": "murtas2025confbench",
+   "paperId": "2ce8218a80bbcd68efa51ccb4d79b23c33efc0fd",
+   "title": "ConfBench: A Tool for Easy Evaluation of Confidential Virtual Machines",
+   "year": 2025,
+   "venue": "Dependable Systems and Networks",
+   "doi": "10.1109/DSN64029.2025.00038",
+   "arxiv": ""
+  }
+ ],
+ "QP2": [
+  {
+   "key": "dang2026enforcing",
+   "paperId": "472317420a3d1ae2583a9383210679b864cdc293",
+   "title": "Enforcing Attestable Workflows across Untrusted Networks",
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2605.09297",
+   "arxiv": "2605.09297"
+  },
+  {
+   "key": "scopelliti2024understanding",
+   "paperId": "dd0473520a5c3a9cd83d03dc6364b3b6085ffc98",
+   "title": "Understanding Trust Relationships in Cloud-Based Confidential Computing",
+   "year": 2024,
+   "venue": "2024 IEEE European Symposium on Security and Privacy Workshops (EuroS&PW)",
+   "doi": "10.1109/EuroSPW61312.2024.00023",
+   "arxiv": ""
+  },
+  {
+   "key": "jing2025using",
+   "paperId": "77cafcbb8fe68b86d545f9b9e3c07693b9100a8f",
+   "title": "Using Recursive Attestation to Scale Trust in Modern Heterogeneous Cloud Architectures",
+   "year": 2025,
+   "venue": "Asia Pacific Workshop on Systems",
+   "doi": "10.1145/3725783.3764390",
+   "arxiv": ""
+  },
+  {
+   "key": "ott2023universal",
+   "paperId": "5a8cffcb365ffc80883aff47efa2d38e5b904b32",
+   "title": "Universal Remote Attestation for Cloud and Edge Platforms",
+   "year": 2023,
+   "venue": "ARES",
+   "doi": "10.1145/3600160.3600171",
+   "arxiv": ""
+  },
+  {
+   "key": "vahldiekoberwagner2025proving",
+   "paperId": "42b8a8be9cd093d243d433e7c26ef594870ce8d3",
+   "title": "Proving Attributes About Confidential Compute Services with Validation and Endorsement Services",
+   "year": 2025,
+   "venue": "2025 IEEE European Symposium on Security and Privacy Workshops (EuroS&PW)",
+   "doi": "10.1109/EuroSPW67616.2025.00053",
+   "arxiv": ""
+  },
+  {
+   "key": "su2026trustweave",
+   "paperId": "bb3f810348fc87c43ea720a0afaae19d93d627c2",
+   "title": "TrustWeave: Integrity Measurement and Attestation For Multi-Cloud LLMs",
+   "year": 2026,
+   "venue": "European Conference on Computer Systems",
+   "doi": "10.1145/3767295.3803586",
+   "arxiv": ""
+  },
+  {
+   "key": "bing2026intcc",
+   "paperId": "90437bfd6691d5bac89cc66b749a3817f5596b78",
+   "title": "INTCC: A Framework for Interactive Confidential Computing",
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2609.35552",
+   "arxiv": "2609.35552"
+  },
+  {
+   "key": "song2025fimfs",
+   "paperId": "67c6b0e9a7252dec60ef04767af498b1929e5731",
+   "title": "FIMFS: A Fine-Grained in-Memory Secure Storage System for Distributed Confidential Containers",
+   "year": 2025,
+   "venue": "International Symposium on Image and Signal Processing and Analysis",
+   "doi": "10.1109/ISPA67752.2025.00126",
+   "arxiv": ""
+  },
+  {
+   "key": "brasser2022trusted",
+   "paperId": "a3a862fb16304b697ec0053ea113e4b6e32cfacc",
+   "title": "Trusted Container Extensions for Container-based Confidential Computing",
+   "year": 2022,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2205.05747",
+   "arxiv": "2205.05747"
+  },
+  {
+   "key": "galanou2023trustworthy",
+   "paperId": "dd75bf90b622ab734da88de8814f5c8d2bf515a2",
+   "title": "Trustworthy confidential virtual machines for the masses",
+   "year": 2023,
+   "venue": "International Middleware Conference",
+   "doi": "10.1145/3590140.3629124",
+   "arxiv": "2402.15277"
+  },
+  {
+   "key": "tian2024sras",
+   "paperId": "0a0f7d476811e4703818e14f3c1e98100d380b62",
+   "title": "SRAS: Self-governed Remote Attestation Scheme for Multi-party Collaboration",
+   "year": 2024,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2407.03745",
+   "arxiv": "2407.03745"
+  },
+  {
+   "key": "mao2026towards",
+   "paperId": "30e758ce6ae40a3ddaee89b46d4baa75e9d23711",
+   "title": "Towards Verifiable Trust Proof for Trusted Confidential Virtual Machines",
+   "year": 2026,
+   "venue": "IEEE Transactions on Network Science and Engineering",
+   "doi": "10.1109/TNSE.2025.3584986",
+   "arxiv": ""
+  },
+  {
+   "key": "sinaki2026trustmee",
+   "paperId": "552f0ab3c3f2efadce0cae8961d13a42c4601c44",
+   "title": "TrustMee: Self-Verifying Remote Attestation Evidence",
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2602.13148",
+   "arxiv": "2602.13148"
+  },
+  {
+   "key": "jamil2025leveraging",
+   "paperId": "53fa20d6c73e423c860b4a36ad6df57c1ee6b0f0",
+   "title": "Leveraging Confidential Computing for Secure Multi-Party Analytics in the Public Cloud",
+   "year": 2025,
+   "venue": "Scholars Journal of Engineering and Technology",
+   "doi": "10.36347/sjet.2025.v13i11.003",
+   "arxiv": ""
+  },
+  {
+   "key": "asad2026confidential",
+   "paperId": "0828e63bef49d818c237923476d939b202aab4cc",
+   "title": "C8s: A Confidential Kubernetes Architecture",
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2604.26974",
+   "arxiv": "2604.26974"
+  }
+ ],
+ "QP1": [
+  {
+   "key": "feng2026cellm",
+   "paperId": "8506722a91685cd2a434ba68cc25c0ff9764531c",
+   "title": "CELLM: Confidential and Efficient Lightweight LLM Inference in TEEs",
+   "year": 2026,
+   "venue": "IEEE International Symposium on Quality Electronic Design",
+   "doi": "10.1109/ISQED69900.2026.11534707",
+   "arxiv": ""
+  },
+  {
+   "key": "kuvaiskii2024gramine",
+   "paperId": "57a5c8c0260877f449b4151da3f89bd7ac7d6dee",
+   "title": "Gramine-TDX: A Lightweight OS Kernel for Confidential VMs",
+   "year": 2024,
+   "venue": "Conference on Computer and Communications Security",
+   "doi": "10.1145/3658644.3690323",
+   "arxiv": ""
+  },
+  {
+   "key": "zaman2023gridenclave",
+   "paperId": "cb2551a5784dbd236f2cdf010178fa7e850ee878",
+   "title": "GridEnclave: A Confidentiality Computing Platform for Secure Smart Grid and Multi-Party Application Execution",
+   "year": 2023,
+   "venue": "2023 IEEE International Conference on Power Electronics, Smart Grid, and Renewable Energy (PESGRE)",
+   "doi": "10.1109/PESGRE58662.2023.10405255",
+   "arxiv": ""
+  },
+  {
+   "key": "ramcharan2025container",
+   "paperId": "2d94a21003af48f85c637eb69b1a7b2183fa2a8b",
+   "title": "A Container-Based Approach to Zero-Trust Computing: Deploying a Secure Workload on an Azure Confidential VM",
+   "year": 2025,
+   "venue": "International Journal of Computer Applications Technology and Research",
+   "doi": "10.7753/ijcatr1410.1013",
+   "arxiv": ""
+  },
+  {
+   "key": "nakai2025comprehensive",
+   "paperId": "5541f9d9d71b60fe93f9f18bc2dece4bbccfb80f",
+   "title": "Comprehensive Performance Evaluation of Microservices on Confidential Containers in Mutli-access Edge Computing Environments",
+   "year": 2025,
+   "venue": "2025 IEEE International Conference on Cloud Engineering (IC2E)",
+   "doi": "10.1109/IC2E65552.2025.00025",
+   "arxiv": ""
+  },
+  {
+   "key": "yan2023performance",
+   "paperId": "dadcc02bb255a3b703fe677a2f246dc8d953aa00",
+   "title": "Performance Overheads of Confidential Virtual Machines",
+   "year": 2023,
+   "venue": "IEEE/ACM International Symposium on Modeling, Analysis, and Simulation On Computer and Telecommunication Systems",
+   "doi": "10.1109/MASCOTS59514.2023.10387607",
+   "arxiv": ""
+  },
+  {
+   "key": "pontes2024multi",
+   "paperId": "4ecaef7838936f77575c57b093102bb068a12814",
+   "title": "Multi-Platform and Vault-Free Attestation of Confidential VMs",
+   "year": 2024,
+   "venue": "Latin-American Symposium on Dependable Computing",
+   "doi": "10.1145/3697090.3698036",
+   "arxiv": ""
+  },
+  {
+   "key": "adam2022partially",
+   "paperId": "78123e8a53a6f7746871ea23731186df78d5c5e4",
+   "title": "Partially Trusting the Service Mesh Control Plane",
+   "year": 2022,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2210.12610",
+   "arxiv": "2210.12610"
+  },
+  {
+   "key": "zhao2023reusable",
+   "paperId": "84f16962e10f45ae72a4d448accc2299133dee26",
+   "title": "Reusable Enclaves for Confidential Serverless Computing",
+   "year": 2023,
+   "venue": "USENIX Security Symposium",
+   "doi": "",
+   "arxiv": ""
+  },
+  {
+   "key": "wei2026optimizing",
+   "paperId": "f86c93b6c5275eba720d2e065626a7860106c836",
+   "title": "Optimizing Launch Latency for Confidential VMs with Device Passthrough in the Linux KVM Hypervisor",
+   "year": 2026,
+   "venue": "SysTEX@EuroSys",
+   "doi": "10.1145/3805690.3805730",
+   "arxiv": ""
+  },
+  {
+   "key": "brossard2022private",
+   "paperId": "d098549e1b2fdadd3c621bb693d3e61d6fbe460c",
+   "title": "Private Delegated Computations Using Strong Isolation",
+   "year": 2022,
+   "venue": "IEEE Transactions on Emerging Topics in Computing",
+   "doi": "10.1109/TETC.2023.3281738",
+   "arxiv": "2205.03322"
+  },
+  {
+   "key": "niroula2026performance",
+   "paperId": "e0868ae9a7e8a9ada5ac22b690d46661e06d261d",
+   "title": "Performance Study of Serverless Workloads in Confidential Virtual Machines",
+   "year": 2026,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2609.04478",
+   "arxiv": "2609.04478"
+  },
+  {
+   "key": "chrapek2025confidential",
+   "paperId": "dc6f1b1ef4688da7b2f6e9fd0cf0ed26e9abb8de",
+   "title": "Confidential LLM Inference: Performance and Cost Across CPU and GPU TEEs",
+   "year": 2025,
+   "venue": "IEEE International Symposium on Workload Characterization",
+   "doi": "10.1109/IISWC66894.2025.00017",
+   "arxiv": "2509.18886"
+  },
+  {
+   "key": "zhao2024ditto",
+   "paperId": "165a42aaec895d565026114ae049757b3fee687a",
+   "title": "Ditto: Elastic Confidential VMs with Secure and Dynamic CPU Scaling",
+   "year": 2024,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2409.15542",
+   "arxiv": "2409.15542"
+  },
+  {
+   "key": "lee2025characterization",
+   "paperId": "9ffd1826dc86a65d7289629c22e290b718642e57",
+   "title": "Characterization of GPU TEE Overheads in Distributed Data Parallel ML Training",
+   "year": 2025,
+   "venue": "arXiv.org",
+   "doi": "10.48550/arXiv.2501.11771",
+   "arxiv": "2501.11771"
+  }
+ ]
+}

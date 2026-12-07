@@ -4,13 +4,21 @@
 \usepackage{graphicx,url}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
+% Usa o suporte clássico (texlive-lang-portuguese) se existir; senão, o locale .ini do babel.
+\IfFileExists{portuges.ldf}{\usepackage[brazilian]{babel}}{\usepackage{babel}\babelprovide[import,main]{brazilian}}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\input{secoes/numeros}
+
+\newcommand{\cF}{$\bullet$}   % cobertura completa
+\newcommand{\cP}{$\circ$}     % cobertura parcial
+\newcommand{\cN}{--}          % não coberto
 
 \sloppy
 
-\title{Provisionamento e Operação de Infraestrutura para Computação\\
-Confidencial Aplicada a LLMs: uma Revisão da Literatura}
+\title{Provisionamento e Operação de Infraestrutura para Computação
+Confidencial Aplicada a LLMs: uma Revisão Sistemática da Literatura}
 
 \author{Raisson Adrian Grangeiro Souto\inst{1}}
 
@@ -24,77 +32,556 @@ Confidencial Aplicada a LLMs: uma Revisão da Literatura}
 \maketitle
 
 \begin{abstract}
-  % TODO: abstract em inglês (máx. 10 linhas).
+  Confidential Graphics Processing Units (GPUs) bring hardware Trusted
+  Execution Environments (TEEs) to Large Language Models (LLMs), but the
+  hardware guarantee alone does not make a secure service, which also
+  depends on provisioning and operating the infrastructure. This
+  systematic review screened \nScreened{} studies (2022--2026) found with
+  explicit search strings tested against known studies, maps \nIncluded{} eligible ones,
+  reads a core of \nCore{} in full, and compares itself with \nRel{}
+  reviews, none covering the operational lifecycle. Costs concentrate on
+  input/output and startup, and a confidential virtual machine can take
+  five times longer to boot. Attestation primitives take milliseconds,
+  but commercial offerings analyzed in 2024 kept the provider in the
+  trusted base, and most
+  analyzed TEE deployments are not reproducible, so reference values cannot be
+  traced to source code. Confidential LLM inference overheads range from
+  near zero to tens of percent, driven by CPU--GPU data movement, and
+  links between GPUs lack attestation.
 \end{abstract}
 
 \begin{resumo}
-  % TODO: resumo em português (máx. 10 linhas). Escrever por último.
+  Unidades de processamento gráfico (GPUs) confidenciais levam os
+  \emph{Trusted Execution Environments} (TEEs) às \emph{Large Language
+  Models} (LLMs), mas a garantia do hardware não se converte, por si só,
+  em um serviço seguro, que depende também do provisionamento e da
+  operação da infraestrutura. Esta revisão sistemática triou
+  \nScreened{} estudos (2022--2026), recuperados com strings de busca
+  explícitas e testadas contra estudos conhecidos, mapeia \nIncluded{} elegíveis, lê no texto
+  completo um núcleo de \nCore{} e se compara a \nRel{} revisões, nenhuma
+  das quais cobre o ciclo de vida operacional. O custo se concentra na
+  entrada e saída e na inicialização, e o \emph{boot} de uma máquina
+  virtual confidencial pode levar cinco vezes mais tempo. As operações
+  de atestação levam milissegundos, mas as ofertas comerciais analisadas
+  em 2024 mantinham o provedor na base confiável, e a maioria das implantações de TEE analisadas não
+  é reprodutível, o que impede rastrear os valores de referência até o
+  código-fonte. A sobrecarga da inferência confidencial de LLMs vai de
+  quase zero a dezenas de pontos percentuais, causada pela movimentação
+  de dados entre o processador central (CPU) e a GPU, e as conexões entre
+  GPUs não têm atestação.
 \end{resumo}
 
+%==========================================================================
 \section{Introdução}\label{sec:intro}
-% Contexto: LLMs como serviço multi-tenant expõem pesos, prompts e saídas.
-% Problema: TEEs (SGX, TDX, SEV-SNP, GPUs confidenciais) deslocam a
-%   complexidade para provisionamento e operação.
-% Objetivo e questões de pesquisa (QP1--QP3).
-% Contribuições e organização do artigo.
 
+As \emph{Large Language Models} (LLMs), modelos avançados de inteligência
+artificial, têm tido adoção acelerada, mas a infraestrutura própria
+das empresas não tem acompanhado essa demanda. Por
+isso, muitas organizações executam ou consomem LLMs em provedores de
+nuvem pública, o que concentra numa mesma infraestrutura os pesos do
+modelo, os \emph{prompts} e as respostas de partes distintas, todos
+desprotegidos durante o uso. A criptografia em repouso e em trânsito não
+cobre esse intervalo, em que os dados estão abertos na memória e ao
+alcance do operador da nuvem e de um hipervisor comprometido, isto é, do
+software que gerencia as máquinas virtuais (VMs). Como a máquina física é
+compartilhada, outro cliente do provedor (\emph{tenant}) executando na
+mesma máquina também é uma ameaça, pois pode explorar falhas de
+isolamento do hipervisor ou canais laterais, como o uso compartilhado de
+\emph{cache}, para acessar ou inferir dados alheios. A computação
+confidencial, que protege dados em uso por meio de isolamento garantido
+pelo hardware, ataca essa lacuna com \emph{Trusted Execution
+Environments} (TEEs) nas unidades centrais de processamento (CPUs) e,
+mais recentemente, nas unidades de processamento gráfico (GPUs), como a
+NVIDIA H100~\cite{dhanuskodi2023gpus}.
+
+A garantia do hardware, porém, não se converte sozinha em um serviço
+seguro. É preciso provisionar nós com TEE, orquestrar as cargas entre as
+máquinas de um \emph{cluster}, manter os valores de referência (as
+medições esperadas de cada imagem aprovada) e operar os serviços que
+verificam o software em execução e liberam chaves, entre outras tarefas.
+Parte da garantia de segurança passa, assim, a depender do
+provisionamento, isto é, da preparação e configuração dos recursos
+computacionais, e da operação, que os mantém, atualiza e monitora. Um
+erro nessas etapas, como um valor de referência desatualizado ou um
+verificador indisponível, compromete a segurança ou a disponibilidade da
+carga mesmo com o hardware correto.
+
+As revisões existentes tratam de arquiteturas de TEE e do desempenho da
+inferência~\cite{diaz2026security,wang2026analysis}, mas nenhuma estuda o
+ciclo de vida operacional da infraestrutura confidencial, que vai do
+provisionamento dos nós e da construção das imagens à atestação remota,
+à atualização de \emph{firmware} e ao monitoramento em produção. Esta
+revisão sistemática responde a três questões de pesquisa (QPs):
+
+\begin{itemize}
+  \item \textbf{QP1:} Como VMs, contêineres e \emph{clusters}
+    confidenciais são provisionados e orquestrados para LLMs, e com que
+    custos?
+  \item \textbf{QP2:} Como a atestação remota e a liberação de segredos
+    se integram ao ciclo de vida de implantação dessas LLMs, e com que
+    desafios operacionais?
+  \item \textbf{QP3:} Quais requisitos a inferência de LLMs e o
+    aprendizado de máquina (ML, \emph{Machine Learning}) em GPU sobre
+    TEEs impõem à infraestrutura?
+\end{itemize}
+
+As contribuições são um protocolo de busca reprodutível, a comparação com
+\nRel{} revisões existentes, a síntese do corpus e uma avaliação de
+qualidade e de vieses, da qual deriva uma agenda de lacunas operacionais.
+A Seção~\ref{sec:fundamentacao} apresenta os conceitos de LLMs, TEEs e
+GPUs confidenciais. A Seção~\ref{sec:relacionados} compara esta revisão
+com as existentes. A Seção~\ref{sec:metodologia} descreve o protocolo de
+busca, seleção e extração. A Seção~\ref{sec:resultados} apresenta e
+discute os resultados por questão de pesquisa, a avaliação de qualidade e
+as lacunas. A Seção~\ref{sec:vies} analisa os vieses e as ameaças à
+validade, e a Seção~\ref{sec:conclusao} conclui o trabalho.
+
+%==========================================================================
 \section{Fundamentação Teórica}\label{sec:fundamentacao}
 
+\subsection{Large Language Models}
+
+Uma LLM é uma rede neural, em geral do tipo \emph{Transformer}, treinada
+para prever a próxima unidade de texto (\emph{token}). Na inferência, a
+LLM recebe um \emph{prompt} e gera a resposta \emph{token} a
+\emph{token}, guardando os estados intermediários de cada requisição no
+\emph{KV cache} (\emph{key-value cache}), que cresce com o tamanho do
+contexto. Servir LLMs em produção exige GPUs com muita memória e motores
+de inferência, como vLLM e SGLang, que agrupam requisições em lotes e
+movem dados entre CPU e GPU para maximizar a vazão. Pesos,
+\emph{prompts} e \emph{KV cache} são ativos sensíveis que permanecem na
+memória durante todo o uso.
+
 \subsection{Trusted Execution Environments}
-% Enclave (SGX) vs. VM confidencial (TDX, SEV-SNP); unidade de isolamento.
 
-\subsection{Attestation Remota}
-% Modelo RATS (Attester, Verifier, Relying Party); liberação de segredos.
+Um TEE é um ambiente de execução isolado pelo hardware que protege a
+confidencialidade e a integridade de uma carga mesmo diante de software
+privilegiado comprometido. No Intel SGX (\emph{Software Guard
+Extensions}), o TEE é um enclave, uma região protegida de um processo. Nas
+máquinas virtuais confidenciais (CVMs), como AMD SEV-SNP (\emph{Secure
+Encrypted Virtualization with Secure Nested Paging}) e Intel TDX
+(\emph{Trust Domain Extensions}), é a VM inteira. Isso dispensa modificar
+a aplicação, mas inclui o sistema convidado na base computacional
+confiável (TCB, \emph{Trusted Computing Base}), o conjunto de componentes
+em que é preciso confiar.
 
-\subsection{Orquestração de Cargas Confidenciais}
-% Confidential Containers (Kata + Trustee/KBS); ofertas gerenciadas.
+A atestação remota permite que um terceiro verifique o que executa no TEE
+antes de confiar nele. O hardware mede o código e a configuração
+carregada, isto é, calcula seus resumos criptográficos (\emph{hashes}),
+e emite uma evidência assinada com chaves certificadas pelo fabricante.
+Na arquitetura RATS (\emph{Remote ATtestation procedureS})~\cite{rfc9334},
+um verificador compara essa evidência com os valores de referência, e só
+então um serviço de chaves, como um KBS (\emph{Key Broker Service}),
+libera os segredos da carga.
 
-\subsection{GPUs Confidenciais e Inferência de LLMs}
-% H100/H200 CC mode; extensão da fronteira de confiança.
+\subsection{GPUs Confidenciais}
 
+Até a NVIDIA H100, os TEEs se limitavam à CPU, e uma LLM executada numa
+CVM expunha pesos e \emph{KV cache} na memória da GPU. No modo
+confidencial da H100, a GPU tem raiz de confiança própria, protege uma
+região de sua memória contra o hospedeiro e emite evidências de atestação
+certificadas pelo fabricante~\cite{dhanuskodi2023gpus}. Como a CVM não
+permite o acesso direto do dispositivo à sua memória (DMA, \emph{Direct
+Memory Access}), os dados trafegam entre CPU e GPU por \emph{buffers}
+compartilhados e cifrados. Antes de liberar os pesos do modelo, o
+verificador precisa avaliar as evidências da CPU e da GPU, o que se chama
+atestação composta.
+
+%==========================================================================
+\section{Trabalhos Relacionados}\label{sec:relacionados}
+
+A string R (Seção~\ref{sec:metodologia}) recuperou \nR{} estudos
+secundários, isto é, revisões e sistematizações de outros trabalhos.
+Foram mantidas as revisões sobre computação confidencial em servidores ou
+nuvem e descartadas as de TEEs móveis, de ataques microarquiteturais e de
+privacidade em geral, restando \nRel. A cobertura de cada uma foi avaliada
+em sete dimensões (Tabela~\ref{tab:relacionados}), e a
+avaliação individual está nos artefatos.
+
+\input{secoes/tab_relacionados_resumo}
+
+Só duas seguem protocolo sistemático. A SoK (\emph{Systematization of
+Knowledge}) de Wang et al.~\cite{wang2026analysis} classifica 51
+propostas de TEEs para aceleradores, isto é, mecanismos que estendem o
+isolamento do TEE a dispositivos especializados, como GPUs e unidades de
+processamento neural, que executam operações de redes neurais mais rápido
+que a CPU. A análise é feita sob a ótica do projeto de hardware. Seu protocolo é leve, com busca no Google
+Scholar e por citações (\emph{snowballing}) e sem string publicada, e
+ela não trata de orquestração nem de operações do ciclo de vida. A mais
+próxima, de Díaz et al.~\cite{diaz2026security}, segue o PRISMA
+(\emph{Preferred Reporting Items for Systematic Reviews and
+Meta-Analyses}), diretriz de relato de revisões sistemáticas, sobre
+Scopus e Web of Science. Ela analisa 32 relatos de inferência de LLMs em
+TEEs, nenhum em produção, e conclui que a sobrecarga (\emph{overhead})
+causada pelo TEE não é um valor fixo. Ela varia com o hardware, o modelo,
+o tamanho dos lotes e a configuração, e por isso nenhum número isolado
+resume o custo de usar TEEs. Difere desta revisão no objeto, pois
+estuda a inferência e não a infraestrutura que a sustenta: Kubernetes,
+verificadores e serviços de chaves não são sintetizados, e a atestação
+remota aparece só como item de relato. Difere também na cobertura, pois
+exclui \emph{preprints} (versões ainda não revisadas por pares), que
+somam \nPreLast{} dos \nYearLast{} estudos elegíveis de 2026.
+
+A Tabela~\ref{tab:relacionados} mostra a lacuna de duas formas.
+Primeiro, nenhuma revisão dedica seção à orquestração e às LLMs ao
+mesmo tempo. As
+três que dedicam seção à orquestração não tratam de LLMs, e as quatro que
+dedicam seção às LLMs tratam a orquestração apenas de passagem. Segundo,
+nenhuma revisão dedica seção ao ciclo de vida operacional, que inclui a
+atualização da TCB e dos valores de referência, a construção de imagens
+reprodutíveis, a integração e entrega contínuas (CI/CD) dessas imagens, a
+observabilidade e o custo. Entre as revisões encontradas, esta é a
+primeira a examinar esse ciclo de vida, e mostra o quanto ele é pouco
+estudado. Ela adota a
+perspectiva de quem opera a infraestrutura, reúne sob um mesmo protocolo
+as três camadas de um serviço confidencial de LLMs (plataforma e
+orquestração, atestação remota e segredos, e aceleradores) e disponibiliza
+strings, resultados brutos e decisões, o que permite repetir e atualizar
+a busca.
+
+%==========================================================================
 \section{Metodologia}\label{sec:metodologia}
-% Questões de pesquisa; bases (arXiv, ACM DL, IEEE Xplore, USENIX);
-% strings de busca; critérios de inclusão/exclusão (2022--2026);
-% processo de seleção (n encontrados -> n incluídos); eixos de análise.
 
-\section{Resultados e Discussão}\label{sec:resultados}
+A revisão segue as diretrizes de Kitchenham e
+Charters~\cite{kitchenham2007guidelines} para revisões sistemáticas em
+engenharia de software. Strings, scripts, resultados brutos, decisões de
+triagem justificadas e extrações estão no diretório \texttt{protocolo/}.
 
-\subsection{Eixo 1: Provisionamento de VMs e Containers Confidenciais}
-% \cite{misono2024cvms}, \cite{confk8s2025mdpi}, \cite{c8s2026},
-% \cite{teecontainers2025trust}
-
-\subsection{Eixo 2: Attestation Remota e Automação de Políticas}
-% \cite{narayanan2023evtpm}, \cite{snpguard2024}, \cite{sokattest2025},
-% \cite{paju2023sok}, \cite{geppert2022tee}
-
-\subsection{Eixo 3: Computação Confidencial para LLMs e GPUs}
-% \cite{chrapek2025confllm}, \cite{zhu2024h100}, \cite{wang2024cpugpu},
-% \cite{forough2026agents}, \cite{edgecloud2023ml}
-
-\subsection{Análise Crítica e Lacunas}
-% Tabela comparativa dos trabalhos (Tab.~\ref{tab:comparacao}).
-% Lacunas: orquestração heterogênea em escala de fleet; CI/CD para builds
-% atestáveis; observabilidade sob TEE.
+\textbf{Busca.} A busca foi feita na interface de programação (API,
+\emph{Application Programming Interface}) do Semantic Scholar, que aplica
+operadores booleanos sobre título e resumo e indexa ACM, IEEE, USENIX,
+grandes editoras e arXiv, no período de 2022 a 2026. As strings foram
+refinadas em buscas piloto, e a versão final foi executada em
+\nSearchDate. Cada conceito tem um bloco
+de sinônimos unidos por \texttt{OR}, e os blocos são unidos por
+\texttt{AND} (Tabela~\ref{tab:strings}). Uma conjunção de todos os
+conceitos exigiria que cada estudo tratasse ao mesmo tempo de
+orquestração, atestação remota e GPUs, por isso usou-se uma string por
+QP. As strings S1, S2 e S4 não exigem termos de LLM porque a camada de
+plataforma, atestação e segredos é a mesma usada para servir LLMs.
 
 \begin{table}[ht]
 \centering
-\caption{Comparação dos trabalhos revisados.}\label{tab:comparacao}
-\begin{tabular}{@{}llll@{}}
+\caption{Blocos de termos (OR dentro de cada bloco) e strings de busca, com o número de resultados (título e resumo, 2022--2026).}\label{tab:strings}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
-Trabalho & Eixo & TEE & Contribuição \\
+\textsf{CC}  & "confidential computing", "confidential virtual machine(s)", "confidential VM(s)", "confidential container(s)", "SEV-SNP", "Intel TDX", "trust domain extensions" \\
+\textsf{CVM} & \textsf{CC} sem "confidential computing" e "confidential container(s)" \\
+\textsf{TEE} & "trusted execution environment(s)" \\
+\textsf{ORQ} & Kubernetes, orchestration, provisioning, "cloud-native", container(s), serverless \\
+\textsf{ATT} & "remote attestation", "attestation service", "key broker", "secret provisioning", vTPM \\
+\textsf{GPU} / \textsf{LLM} & GPU(s), accelerator(s) \;/\; "large language model(s)", LLM(s) \\
+\textsf{CTX} & cloud, inference, serving, datacenter, "data center" \\
+\textsf{PERF} & performance, overhead(s), benchmark, benchmarking, characterization \\
+\textsf{REV} & survey, "literature review", "systematic review", "systematic mapping", "systematization of knowledge", SoK \\
 \midrule
-% TODO
+S1 (QP1, \nSone) & (\textsf{CC} OR \textsf{TEE}) AND \textsf{ORQ} \\
+S2 (QP2, \nStwo) & (\textsf{CC} OR \textsf{TEE}) AND \textsf{ATT} \\
+S3 (QP3, \nSthree) & (\textsf{CC} AND (\textsf{GPU} OR \textsf{LLM})) OR (\textsf{TEE} AND (\textsf{GPU} OR \textsf{LLM}) AND \textsf{CTX}) \\
+S4 (QP1, \nSfour) & \textsf{CVM} AND \textsf{PERF} \\
+R (revisões, \nR) & (\textsf{CC} OR \textsf{TEE}) AND \textsf{REV} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-\subsection{Ameaças à Validade}
-% Viés de seleção, predominância de preprints, recorte temporal.
+A validação usou como conjunto de controle (\emph{quasi-gold standard})
+os \nQGSctrl{} estudos primários revisados por pares citados na proposta
+deste trabalho, escrita antes da busca. As strings finais recuperaram os
+\nQGSctrlFound, uma revocação (fração dos relevantes encontrados) de
+\nQGSctrlRecall. Como esses estudos também orientaram o refinamento das
+strings, o resultado não estima quantos estudos desconhecidos a busca
+deixou de encontrar.
 
+\textbf{Critérios.} Incluíram-se estudos primários, em inglês, sobre TEEs
+de servidor, nuvem ou aceleradores, cuja contribuição envolva implantação,
+orquestração, atestação remota e segredos, desempenho e custo, ou
+infraestrutura de ML e LLMs. Os critérios de exclusão (CE) foram: TEE
+apenas como componente de outra aplicação (CE1), ataques
+microarquiteturais (CE2), TEEs móveis ou embarcados (CE3), documentos que
+não são artigos científicos, como \emph{whitepapers} e resumos (CE4), estudos fora do tema (CE5) e estudos sem texto acessível
+(CE6). \emph{Preprints} foram mantidos e identificados.
+
+\textbf{Triagem e duplicatas.} Das \nRaw{} ocorrências retornadas,
+\nDupSame{} eram o mesmo registro recuperado por mais de uma string.
+Versões duplicadas de um mesmo trabalho foram removidas em três momentos:
+\nDupPre{} antes da triagem, por títulos quase idênticos, \nDupPost{}
+depois dela, por mesmo primeiro autor e títulos e resumos semelhantes, e
+\nDupSynth{} na síntese. Manteve-se a versão revisada por pares, quando havia, ou a
+mais completa (Tabela~\ref{tab:duplicatas}).
+
+\input{secoes/tab_duplicatas}
+
+Os \nScreened{} estudos únicos foram triados por título e resumo por uma
+LLM (Claude, da Anthropic), seguindo o protocolo escrito. A triagem
+excluiu \nTriExcl{} estudos, sobretudo por CE5, CE3 e CE1, separou
+\nSecondary{} estudos secundários e identificou \nDupPost{} versões
+duplicadas. A síntese fundiu mais \nDupSynth{} versão, e a extração
+excluiu \nExtrExcl{} não artigos. Restaram
+\nIncluded{} elegíveis.
+
+\textbf{Seleção do núcleo.} Como ler \nIncluded{} estudos completos
+excede a capacidade de um revisor, a análise em profundidade foi restrita a um núcleo de \nCore{} estudos, escolhidos pelo
+autor entre os elegíveis com três critérios: (i) relação direta com uma
+das QPs, sob a perspectiva de quem opera a infraestrutura, (ii)
+contribuição verificável, isto é, avaliação experimental, modelagem,
+análise formal, estudo de campo ou ferramenta pública, e (iii) prioridade
+a estudos revisados por pares e aos já citados na proposta do trabalho,
+com equilíbrio entre as QPs. Um estudo escolhido inicialmente foi
+trocado por outro da mesma QP por não ter texto completo acessível (CE6).
+O núcleo tem \nCoreQPone{} estudos da QP1,
+\nCoreQPtwo{} da QP2 e \nCoreQPthree{} da QP3 (Tabela~\ref{tab:nucleo}),
+e os demais elegíveis entram só no mapeamento e em contagens.
+
+\textbf{Extração e qualidade.} Os elegíveis foram classificados por
+facetas (QP, TEE, tipo de contribuição e de avaliação) a partir dos
+resumos. Os estudos do núcleo foram lidos no texto completo e receberam
+0, \textonehalf{} ou 1 em seis critérios: objetivo
+claro (Q1), modelo de ameaças explícito, isto é, o atacante considerado
+(Q2), ambiente reprodutível (Q3), metodologia de
+avaliação (Q4), limitações discutidas (Q5) e artefatos públicos (Q6).
+Os elegíveis e o núcleo estão listados em \texttt{protocolo/}.
+
+%==========================================================================
+\section{Resultados e Discussão}\label{sec:resultados}
+
+\subsection{Mapeamento dos Estudos Elegíveis}\label{sec:mapa}
+
+A produção cresce a cada ano, de \nYearFirst{} estudos elegíveis em 2022
+a \nYearLast{} em 2026, e 30\% são \emph{preprints}. Predomina a família
+AMD SEV (\nTeeSEV{} estudos), seguida de SGX (\nTeeSGX) e TDX
+(\nTeeTDX), e entre GPUs comerciais só a NVIDIA é avaliada (\nGpuCC).
+Apenas 46\% dos elegíveis declaram no resumo avaliação em hardware real,
+proporção de 9 em 9 nas caracterizações de CVMs, mas só 5 em 14 em
+orquestração e 4 em 10 em liberação de segredos.
+
+\subsection{QP1: Provisionamento, Orquestração e Custos}
+
+No Kubernetes, orquestrador que distribui contêineres, agrupados em
+\emph{pods}, entre os nós de um \emph{cluster}, os elegíveis descrevem
+três padrões de implantação: nós que são CVMs, uma CVM por \emph{pod},
+abordagem do projeto Confidential Containers, e um contêiner por enclave.
+O único estudo comparativo avaliou cinco modelos de implantação,
+medindo o desempenho em servidor próprio e no Azure e o custo em três
+provedores. Segundo os autores, o desempenho varia muito entre os
+modelos, mas pouco entre fabricantes de CPU. Nos nós CVM já ativos, uma
+carga inicia em menos de 1~s. Com uma CVM por \emph{pod}, o início
+inclui ligar e atestar essa CVM e leva cerca de 40~s, ou 92~s quando a
+CVM é criada pela API do provedor~\cite{falcao2025confidential}.
+
+O custo de desempenho concentra-se na entrada e saída (E/S)
+(Tabela~\ref{tab:custos}). Comparadas a
+uma VM comum, CVMs com as três versões da tecnologia da AMD (SEV, SEV-ES
+e SEV-SNP) quase não perdem desempenho em cargas de CPU, mas perdem até 56\%
+em disco e 36\% em rede, porque os dados de E/S passam
+por cópias extras fora da memória cifrada~\cite{yan2023performance}. Com
+a CPU saturada, essa perda chega a 60\%, e o \emph{boot} fica até 231\%
+(SEV-SNP) e 394\% (TDX) mais lento~\cite{misono2024confidential}. O custo
+operacional mais visível é a inicialização. No Knative, plataforma de
+funções \emph{serverless} (executadas sob demanda), portado para
+Confidential Containers com imagem cifrada e atestação, iniciar
+uma função leva 10 a 14~s a mais que numa VM
+comum~\cite{segarra2024serverless}.
+
+A cifragem da memória também quebra mecanismos de operação, como o
+\emph{ballooning} (devolução de memória ociosa ao hospedeiro) e a
+migração ao vivo, que os elegíveis restauram um a um, em protótipos
+isolados. O custo
+financeiro aparece em poucos
+estudos~\cite{falcao2025confidential,chrapek2025confidential}. Para quem
+opera, o custo depende mais do caminho de E/S e do modelo de implantação
+do que do TEE.
+
+\subsection{QP2: Atestação Remota e Liberação de Segredos}
+
+A atestação remota entra no ciclo de vida em três pontos: no
+\emph{boot} da CVM, na admissão da carga pelo orquestrador e no
+estabelecimento do canal seguro com o cliente. As operações de
+atestação em si levam poucos milissegundos, e o custo vem do \emph{boot}
+e da rede que as acompanham~\cite{misono2024confidential}. A medição de
+lançamento de
+uma CVM SEV-SNP cobre apenas o \emph{firmware} inicial. O SNPGuard a
+estende ao kernel e ao sistema de arquivos inicial, com ferramentas
+abertas que liberam a chave do disco cifrado após a
+atestação~\cite{wilke2024snpguard}. Para atestar também o estado em tempo de execução, outro
+estudo coloca dentro da própria CVM~\cite{narayanan2023remote} um TPM (\emph{Trusted Platform Module}) virtual, o vTPM, componente que
+registra medições e assina evidências, e que responde de 1,8 a 5 vezes
+mais rápido que o vTPM do hospedeiro.
+
+Três achados têm implicação direta de segurança. Primeiro, nas CVMs
+comerciais da AWS, do Azure e do GCP analisadas em 2024, muitas etapas
+da atestação só são parcialmente verificáveis
+pelo dono da CVM, que precisa confiar no
+provedor~\cite{scopelliti2024understanding}. Em um dos provedores, o
+verificador nem consegue confirmar que o relatório é recente. O provedor
+permanece, portanto, na TCB.
+Segundo, a análise formal do RA-TLS (\emph{Remote Attestation TLS}) da
+Intel, que insere a evidência de atestação no certificado de uma sessão
+TLS (\emph{Transport Layer Security}), mostrou que ele não garante que a
+evidência pertence à sessão atual, o que permite reapresentar evidências
+antigas~\cite{sardar2024towards}. Terceiro, 91\% de 115
+implantações de TEE analisadas não são reprodutíveis, isto é, não é
+possível reconstruir a imagem a partir do código-fonte e obter a mesma
+medição, e 10 de 12 desenvolvedores entrevistados disseram que a
+reprodutibilidade não é prioridade~\cite{wilde2026they}. Sem ela, o
+verificador não consegue rastrear o valor de referência até o código.
+
+Entre os elegíveis, pelo menos 11 estudos julgam insuficiente a
+atestação de lançamento e propõem evidências em tempo de execução, mas em
+formatos próprios, e só dois usam um formato padronizado. Nenhum resumo dos elegíveis trata da
+atualização da TCB com rotação dos valores de referência ou da revogação
+de plataformas vulneráveis, e a disponibilidade de verificadores e
+serviços de chaves não é medida.
+
+\subsection{QP3: Requisitos de LLMs em GPU}
+
+A computação dentro da GPU confidencial é praticamente inalterada: a
+multiplicação de matrizes roda a 0,998$\times$ do desempenho não
+confidencial em GPUs Blackwell, geração posterior à H100. A penalidade nasce na ponte entre CVM e GPU, um canal
+serializado e cifrado que viola a premissa dos motores de inferência de
+que transferências por DMA são baratas e
+assíncronas. Mudar o motor recupera parte da perda: desativar o
+escalonamento assíncrono fecha 57\% dela, e drenar as cópias em
+\emph{threads} separadas chega a 92\% com alta
+concorrência~\cite{yin2026serialized}. Em H100 e H200, a sobrecarga fica
+abaixo de 7\% na maioria das consultas e perto de zero em modelos
+maiores, e também vem das transferências entre CPU e GPU pelo barramento
+PCI Express (PCIe)~\cite{zhu2024confidential}. Quando a operação troca modelos na
+memória da GPU, a vazão cai de 31 a 41\%, porque carregar um modelo na GPU confidencial exige cifrar e decifrar os
+pesos~\cite{martinezibarra2025performance}. TEEs de CPU podem ter melhor
+custo-benefício ou segurança que GPUs confidenciais, mas a sobrecarga do TDX, de 6 a 11\%
+com um soquete, chega a 24\% com dois~\cite{chrapek2025confidential}.
+
+\begin{table}[ht]
+\centering
+\caption{Efeito do modo confidencial segundo os estudos do núcleo. Sinal negativo indica perda de desempenho, e sinal positivo, tempo adicional. Condições não comparáveis entre linhas.}\label{tab:custos}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Estudo & Plataforma & Carga e condição & Efeito do modo confidencial \\
+\midrule
+\cite{yan2023performance} & SEV, SEV-ES e SEV-SNP & CPU, disco, rede, \emph{boot} & CPU $\approx$0, disco $-$56\%, rede $-$36\%, \emph{boot} +15--30~s \\
+\cite{misono2024confidential} & SEV-SNP e TDX & \emph{boot}, rede com CPU saturada & \emph{boot} +231\% e +394\%, rede $-$60\% \\
+\cite{segarra2024serverless} & Confidential Containers & início de função (Knative) & início +10--14~s \\
+\cite{chrapek2025confidential} & TDX, H100 & Llama2 7B--70B & vazão: TDX $-$6 a $-$24\%, H100 $-$4 a $-$8\% \\
+\cite{zhu2024confidential} & H100 e H200 & Llama 3.1 8B--70B, vLLM & vazão até $-$7\%, $\approx$0 em modelos maiores \\
+\cite{martinezibarra2025performance} & H100 & vários LLMs, troca de modelos & vazão $-$31 a $-$41\% \\
+\cite{yin2026serialized} & Blackwell + TDX & inferência com vLLM & vazão $-$13 a $-$27\%, 57--92\% recuperável \\
+\cite{lee2025characterization} & H100 (modelado) & treino paralelo, 4 GPUs & iteração 8,7$\times$ mais lenta em média, até 41,6$\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O uso de várias GPUs é o ponto frágil. Os custos de treinamento
+distribuído vêm de um modelo de software, porque a NVIDIA não oferecia
+suporte a treinamento confidencial com várias
+GPUs~\cite{lee2025characterization}, e o \emph{fabric} NVLink, a
+interconexão direta entre GPUs, não tem atestação~\cite{yin2026serialized}.
+Isso confirma que não há sobrecarga universal~\cite{diaz2026security} e
+localiza sua causa. A infraestrutura precisa dimensionar o caminho entre
+CVM e GPU, revalidar o motor de inferência sob o modo confidencial e
+compor a atestação de CPU, GPU e \emph{fabric} antes de liberar os pesos.
+
+\subsection{Avaliação de Qualidade}
+
+Os \nCore{} estudos do núcleo foram avaliados no texto completo
+(Tabela~\ref{tab:nucleo}). A média foi \nCoreMean{} de 6. Todos têm objetivo claro, mas só
+\nCoreArtifacts{} publicam código.
+
+\input{secoes/tab_nucleo}
+
+\subsection{Lacunas para a Operação}
+
+Os estudos avaliam mecanismos isolados, em geral num único nó ou num
+\emph{cluster} pequeno e em regime estacionário, e não medem as transições, como atualização de
+\emph{firmware} e de valores de referência, migração e falha do
+verificador. Entre os elegíveis, a orquestração heterogênea em escala de
+frota aparece em só cinco estudos, CI/CD para imagens
+atestáveis tem três propostas, nenhuma integrada a orquestradores, e a
+observabilidade sob TEE soma cinco estudos, só um avaliado em hardware
+real.
+
+%==========================================================================
+\section{Avaliação de Vieses e Ameaças à Validade}\label{sec:vies}
+
+\textbf{Busca.} A fonte é única e o idioma, inglês, o que excluiu
+\nExclCIfour{} estudos pertinentes em outros idiomas. A revocação de
+\nQGSctrlRecall{} vale para apenas \nQGSctrl{} estudos, já conhecidos pelo
+autor e usados no refinamento das strings, e por isso é otimista.
+
+\textbf{Triagem.} A triagem foi feita por uma LLM, sujeita a erros
+sistemáticos. Para checar as exclusões, uma amostra aleatória de
+\nSampExcl{} foi reavaliada sem acesso à decisão anterior, e nenhuma foi
+revertida. Pela regra de três, isso indica, com 95\% de confiança, que no
+máximo 5\% das exclusões foram indevidas. A verificação
+das decisões pelo autor é condição para a versão final.
+
+\textbf{Seleção do núcleo.} O núcleo foi escolhido pelo autor, depois da
+triagem, com critérios declarados mas aplicados por julgamento. A
+prioridade aos estudos já citados na proposta favorece o que o autor
+conhecia e pode confirmar suas expectativas. 
+
+\textbf{Fontes e extração.} \emph{Preprints}, ainda não revisados por
+pares, são 30\% dos elegíveis e \nCorePre{} dos \nCore{} estudos do
+núcleo. As contagens sobre os elegíveis vêm só dos resumos, e 36\% deles
+nem informam como o estudo foi avaliado. E quem propõe um sistema costuma
+compará-lo com linhas de base que escolheu (viés de resultado positivo).
+
+\textbf{Qualidade.} \nCoreVendor{} dos \nCore{} estudos do núcleo têm
+autores de fabricantes ou provedores, cujos
+resultados favoráveis à própria plataforma pedem confirmação
+independente.
+
+\textbf{Generalização.} As GPUs avaliadas são só da NVIDIA, e predomina a
+família AMD SEV. Com um núcleo de \nCore{} estudos, os números devem ser
+lidos como indicativos.
+
+%==========================================================================
 \section{Conclusão}\label{sec:conclusao}
-% Síntese, resposta às QPs, trabalhos futuros (orquestração attestation-aware).
+
+Esta revisão sistemática triou \nScreened{} estudos, mapeou
+\nIncluded{} elegíveis e analisou a fundo um núcleo de \nCore.
+Quanto à QP1, o provisionamento confidencial tem padrões reconhecíveis, e
+seu custo é dominado pela E/S e pela inicialização. O modelo de implantação pesa mais que o fabricante:
+dar a cada \emph{pod} a sua própria CVM aumenta o isolamento, mas faz
+cada carga esperar o \emph{boot} e a atestação de uma CVM, de 40 a 92~s. Quanto à QP2, a
+atestação remota em si é rápida, mas sua garantia depende de valores de
+referência que muitas vezes não podem ser reproduzidos e, nas ofertas
+comerciais, de componentes controlados pelo próprio provedor, enquanto a
+atualização da TCB e a disponibilidade de verificadores seguem sem
+estudo. Quanto à QP3, a computação na GPU confidencial é praticamente
+inalterada, e a ponte entre CVM e GPU, a carga de modelos e o
+\emph{fabric} entre GPUs definem custo e segurança. Em conjunto, os
+resultados mostram que a computação confidencial para LLMs já funciona
+em ambientes pequenos, mas sua operação em escala depende de práticas
+que a literatura não estudou.
+
+Como trabalhos futuros, propõem-se quatro frentes. Na revisão, ampliar
+as fontes para Scopus, IEEE Xplore e ACM Digital Library, verificar a
+triagem com revisores humanos e estender a leitura completa a mais
+elegíveis. Na avaliação, reproduzir os experimentos do núcleo em ambiente
+controlado, como o autor já fez com um
+deles~\cite{chrapek2025confidential,souto2026reproducao},
+e medir as transições operacionais em escala de \emph{cluster}:
+atualização de \emph{firmware} com rotação dos valores de referência,
+migração de CVMs e falha de verificadores e serviços de chaves. Na
+engenharia, integrar \emph{builds} reprodutíveis a fluxos de CI/CD que
+publiquem os valores de referência automaticamente e construir um
+escalonador que combine nós SEV-SNP, TDX e GPUs confidenciais com
+atestação composta. Na segurança, estender a atestação ao \emph{fabric}
+entre GPUs e viabilizar a observabilidade sob TEE sem violar o
+isolamento.
+
+\section*{Declaração de Uso de Inteligência Artificial}
+
+Uma LLM (Claude, da Anthropic) executou a triagem segundo o protocolo,
+apoiou a extração, a síntese e a avaliação de qualidade e auxiliou na
+escrita do texto e dos \emph{scripts}. As decisões estão em
+\texttt{protocolo/}, as limitações desse uso, na Seção~\ref{sec:vies}, e
+o autor responde pelo conteúdo final.
 
 \bibliographystyle{sbc}
-\bibliography{references}
+\bibliography{references_curta}
 
 \end{document}

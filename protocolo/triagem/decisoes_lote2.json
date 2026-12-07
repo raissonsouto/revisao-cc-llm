@@ -1,0 +1,860 @@
+[
+ {
+  "id": "30f091a25495746f32c50078065e97bbea1dbe41",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "SPIFFE-based CVM attestation abstraction across clouds; measures CVM boot and workload overheads."
+ },
+ {
+  "id": "6021e87b5912b328ec9d2d741dd4d5912cf385f9",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "TEE-backed etcd-like datastore for Kubernetes control plane; may be CE1 datastore, check infra role."
+ },
+ {
+  "id": "3be65b591506ec20e6f4b42ac2f4d15c569a43e7",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Stateful FaaS framework on SGX2 TEEs; serverless deployment with performance evaluation."
+ },
+ {
+  "id": "2b98d44a16317622182b58e033b37ee8f4fca194",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Runtime memory attestation/export protocol for SGX in cloud; unclear lifecycle/operation relevance."
+ },
+ {
+  "id": "6288abe997c4c9fc95192fabc1e281a255f694ba",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Blockchain-based decentralized sharded inference; TEE only mentioned peripherally."
+ },
+ {
+  "id": "4ecaef7838936f77575c57b093102bb068a12814",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Multi-cloud TDX CVM attestation via SPIRE plus vault-free key provisioning."
+ },
+ {
+  "id": "80665f094ce341d311a56613799e11d446c3e1d8",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Distributed TEE across wearables/smartphones; mobile device TEEs."
+ },
+ {
+  "id": "7e10e2c9ce766233c3dcd396abf19ddbdfc47da9",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "No abstract; arXiv version of NDSS 'The Road to Trust' (3db3c686); merge as duplicate."
+ },
+ {
+  "id": "a57d989819da946a4f7567aa41844370ecb25c5b",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Offsite LLM fine-tuning/inference with obfuscation plus partial TEE; unclear real TEE deployment."
+ },
+ {
+  "id": "1bdbc728d205ea4aa403416769e7b2ae090e1409",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Mapping optimization for secure ML accelerators (cloud/edge); simulated hardware, check deployment relevance."
+ },
+ {
+  "id": "4ef4d8b12647dfdad942d078b9bf79b7ff3d7a9d",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "SGX plus Ethereum for edge resource discovery/payment; TEE as blockchain building block."
+ },
+ {
+  "id": "0e6b7e1bf0215b52cbe5e356ebcccde4719162ec",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Confidential LLM serving on H100 CC; pipelined encryption cuts overhead, evaluated vs vLLM."
+ },
+ {
+  "id": "be70236b2ea8691e55bd82e80259e08c84965a22",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "TEE/GPU layer partitioning for cloud MLaaS inference; mostly reconstruction-attack analysis."
+ },
+ {
+  "id": "56572c9c269b69f2c982ec23b618683be8d24a35",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Survey of privacy-preserving LLM mechanisms including TEEs."
+ },
+ {
+  "id": "7274790327898d95d807c856caa5aeba7270f3c1",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Private LLM benchmarking system using confidential computing; check TEE deployment details."
+ },
+ {
+  "id": "be44a0e3c11ffe4944873eb415ced25ed36f7534",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "Defense against HPC side channels in SEV CVMs; no deployment/operation dimension."
+ },
+ {
+  "id": "ad144489f4cc289e136118c156b0e4a3f85d32f9",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Browser-compatible remote attestation protocol for TEE-hosted cloud web services."
+ },
+ {
+  "id": "9df6b323e7742221816558a1117f626653b51830",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Edge-cloud adaptive AI pipeline; confidential computing only mentioned in passing."
+ },
+ {
+  "id": "08241213a687581a2cb15d0cce3ea5d99a7db3fa",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Remote attestation for AI inference engines in confidential SoC/SiP; possibly conceptual position paper."
+ },
+ {
+  "id": "e7c46304c3f76df77d334319095111af73db9c3d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Multi-tenant confidential TPU accelerator in cloud with partition-level attestation."
+ },
+ {
+  "id": "c3b33fb515efc15128c93acd244701dab8597475",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "TPM/TEE architecture for safety-critical embedded RTOS infrastructures (railway)."
+ },
+ {
+  "id": "72dbbb8867acbd6ef2d81b1321721e9c5b397609",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Arm kernel integrity protection reusing CVM framework; not confidential computing deployment."
+ },
+ {
+  "id": "ce43271c8e18b63d181b43b971128ebacec8cf9a",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Fast cold start of SEV microVMs for confidential serverless; measured boot trade-offs."
+ },
+ {
+  "id": "c5af826760dd42388d94a5012d162b6670fb6afa",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Open-source SEV-SNP boot attestation workflows with key provisioning for encrypted rootfs."
+ },
+ {
+  "id": "0a0f7d476811e4703818e14f3c1e98100d380b62",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Self-governed remote attestation/verification service for multi-party cloud SGX."
+ },
+ {
+  "id": "e033fc877559b74ef495d3330e5c40d964ef040c",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "No abstract; title suggests SVSM-based key management for SEV-SNP CVMs (secret provisioning)."
+ },
+ {
+  "id": "bf95cb32d222a794a0b2beb29402550e3cb42640",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Relational database inside TDX; database application, no infrastructure contribution."
+ },
+ {
+  "id": "6d0073e24804f5f2c4e2056ad14da115b4310482",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Gramine/SGX framework for remote workflows with DCAP attestation infrastructure and overheads."
+ },
+ {
+  "id": "cde27d88115e3df018659c2508cc23b51df05ccc",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Performance evaluation of TDX plus H100 CC for LLM inference."
+ },
+ {
+  "id": "3f07c58b1c6dd59220fca1214743448ce49fb137",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Attestation guidelines and verification for TDX CVM offerings in public clouds."
+ },
+ {
+  "id": "6177848bb33b420b7c7f66728a8c60c6faa89508",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Docker-based 'distributed TEE' for Web3 data sharing; no hardware TEE/CC."
+ },
+ {
+  "id": "6828edb9fe5411dc8cbf1643f40b1e9b8c9b8946",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Experience porting Knative to Confidential Containers; startup/attestation overhead analysis."
+ },
+ {
+  "id": "2ca723a0bd93622ee4e7cae881bbc8bc724620ba",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Core-gapped CVM scheduling against transient attacks; hypervisor resource allocation with performance evaluation."
+ },
+ {
+  "id": "4ed6974c8d09daea5c73e7a7bef27fc90af385bc",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "CVM overhead for Flink streaming and protection-aware scheduling across cluster resources."
+ },
+ {
+  "id": "cfee93a2f28a1577651bad5afd7ef06c8c540bdb",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Remote attestation for ROS 2 robotic nodes; robotics/embedded context."
+ },
+ {
+  "id": "7eee399dbb7a05c43d04ed40b5d5a5d18cba1062",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "TrustZone-based TEE for ARM/FPGA SoC; embedded platform."
+ },
+ {
+  "id": "30361a2cb47a0c477516815bea62c69495700865",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "SGX confidential containers sharing enclaves to cut startup latency and memory."
+ },
+ {
+  "id": "6b3b3e6da226e476c29e392cb2bf73a497acc319",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Decentralized PUF-rooted TEE remote attestation on smart contracts; platform/cloud scope unclear."
+ },
+ {
+  "id": "9418d8d8dc58ebe78899945eb10c628c82afb0e8",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Cloud DNN training system combining CPU TEE with distributed GPUs."
+ },
+ {
+  "id": "585078c670c551b4bf3d191eec55c47ff411237e",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Enables memory ballooning for SEV CVMs; cloud CVM resource management."
+ },
+ {
+  "id": "10d4604f2f1c8db83f271b2ea5e7a6dabc48f0e6",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Performance study of SEV CVMs for database workloads; deployment cost characterization."
+ },
+ {
+  "id": "3db3c6865a9ea4b40e3da674cc37d4150508ce90",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Enclaves inside SEV-SNP CVMs via VMPL with attestation; security mechanism, check operational relevance."
+ },
+ {
+  "id": "d9c6bc42308860d0906020f075922ddb5e5163aa",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Secure vTPM-based trust chain and attestation for SEV CVMs."
+ },
+ {
+  "id": "aeab68648c210f3100988cb3ffcdfbd84722d82b",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Formal analysis of Intel RA-TLS finding vulnerabilities; attestation protocol, not deployment."
+ },
+ {
+  "id": "bb54c8a6dfd9d21ffdc3c41aef0f927258b8b9ab",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "TEE-based secure container live migration for cloud-native; prototype on ARMv8 boards."
+ },
+ {
+  "id": "2730853ae7d632fe6bdec55d5ddc687c8f2b6a66",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Confidential federated learning with confidential containers/GPUs; ACM Queue practitioner article."
+ },
+ {
+  "id": "dd0473520a5c3a9cd83d03dc6364b3b6085ffc98",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Analysis of attestability of commercial CVM offerings and CSP trust."
+ },
+ {
+  "id": "9d1262e01712f98b6fc0b7b00b79210731c5cd56",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Verifiable DNN inference on edge devices (HiKey 960) with TEE."
+ },
+ {
+  "id": "a28f3690883afc6e700cde4346c97beb86db7086",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "DoD zero-trust policy analysis; confidential computing peripheral."
+ },
+ {
+  "id": "2375c04e951a0d8c7cd9b15c9b3fcb2d324cf2b0",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Hardware I/O isolation design for TEEs; no provisioning/operation contribution (fails CI3)."
+ },
+ {
+  "id": "5c240a0afbbdc3a3af95c7fd78541c71e7120fe7",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Voting PoC on confidential Kubernetes cluster with IaC; likely CE1, check deployment detail."
+ },
+ {
+  "id": "cd0a7d8cd601fc7832fa96ffdc66ce96239c2179",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "Reverse engineering SEV-SNP RMP caching; side-channel leakage."
+ },
+ {
+  "id": "d390aba7acbc43392ea99a882994f7906ce1dff4",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Taxonomy-based evaluation of CSP CVM deployment and attestation control; may extend dd047352."
+ },
+ {
+  "id": "d2e8e39f23e9ebca654a09699e83504666423df4",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Comparative review of CC technologies for cloud databases."
+ },
+ {
+  "id": "2d94a21003af48f85c637eb69b1a7b2183fa2a8b",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "No abstract; title indicates container workload deployment on Azure confidential VM."
+ },
+ {
+  "id": "e340f43630cdc815be6cb6cd30b94eeb48f82b6f",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Enclave privilege model on RISC-V Penglai; no provisioning/operation (fails CI2/CI3)."
+ },
+ {
+  "id": "5545b01ac4f45867819563c90fdf4965c45818d8",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Review of agent-to-agent protocol; CC only as future direction."
+ },
+ {
+  "id": "207938cad0170a32d9473fdb1ab6d77f9ef9daca",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Symbolic analysis tool for TDX module; no provisioning/operation (fails CI3)."
+ },
+ {
+  "id": "50340f8e80d2da54f10d91a3644d644836cec714",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "SGX-based IIoT data management; TEE as data-system building block."
+ },
+ {
+  "id": "feacee67d8876fd267cf2f9124046008e8cd0c4b",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Post-quantum blockchain with PoET in TEEs; simulation."
+ },
+ {
+  "id": "aa97c34ec0f52a823c89f7e5faeecdc2b67b1443",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Survey of LLM privacy risks and protections including confidential computing."
+ },
+ {
+  "id": "8075114818c4f944ce4b5df3ce4faf727a13b78a",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "RISC-V virtualization-based CC targeting edge/embedded systems."
+ },
+ {
+  "id": "09a1f1ed7fd3dabbb869190cf922a2d683a078e2",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Financial digital twins; confidential computing only mentioned."
+ },
+ {
+  "id": "52924cdf9bc30fc89652f6982224fe19da4ea131",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "On-device DNN protection on Armv8 SoC (Rockchip NPU)."
+ },
+ {
+  "id": "1399d2a2ba7835addad5bd6ba9650555a61259c7",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Proof-of-data-possession service inside SEV-SNP; TEE as application building block."
+ },
+ {
+  "id": "acf8ce8afdb42de82badc28c9d73ba85cd9537cd",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Decentralized serverless cloud on mobile-device TEEs with blockchain consensus."
+ },
+ {
+  "id": "c429ca954eafe79eeeb024035aaf142f07e3f098",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Random number generation for dApps using IoT TEEs."
+ },
+ {
+  "id": "83646a6f1def95d426261eec16ed76540902aa27",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "5G security orchestration overview; TEE peripheral."
+ },
+ {
+  "id": "7b335fd1c5f9c54949ec2221a9da8a7a69a7de01",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Hybrid-cloud AI architecture with SPIFFE, TDX/SEV-SNP attestation gating; overheads measured."
+ },
+ {
+  "id": "d14c4f32c2487c177604c9c8f05859c1342f26ee",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "TEE-shielded on-device LM inference; device TEE."
+ },
+ {
+  "id": "84370acc0d6537bac6508fe4fa9d81eaeeb94ff5",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "On-device model protection with TEE plus obfuscation."
+ },
+ {
+  "id": "03be3efe0e5f3f33b79823f81c02b439fb3db8f9",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Extends Enarx with application-level remote attestation for TEE deployments."
+ },
+ {
+  "id": "9ec6eb1356ae72ee367f527fd303a80616a29bc5",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Proposes TEEs to audit LLM API model substitution; evaluates overhead, check infrastructure detail."
+ },
+ {
+  "id": "d321d3384561272a492798c804b5774c35d0d41f",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Attestation for on-device LLMs; device vendor TEE."
+ },
+ {
+  "id": "e3b7262065c64e4ec47b29ff573aef4b19992e6d",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "TEE-based attestable build pipelines; supply-chain application, may inform attestation reference values."
+ },
+ {
+  "id": "ac494788997d1176791ab25ce0f54ac8d5b8d5fe",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "LLM-based code porting to TEEs; software engineering, no infrastructure."
+ },
+ {
+  "id": "66345d9555c83a3ae1c0396bdd091cbbe8722749",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "Oblivious map accelerator against access-pattern leakage; FPGA."
+ },
+ {
+  "id": "c14a628abbe4336a30817f0333dc19bfb585df7f",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Application performance comparison of TDX vs SEV-SNP on Azure."
+ },
+ {
+  "id": "bd157a220a8ff19d3b860c778add1496cf149987",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Firecracker-based VMM for fast ARM CCA microVM startup in confidential serverless."
+ },
+ {
+  "id": "4a2ce3e6ee81cdce3494262fb1fb51ac8c45c6a7",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Security analysis of NVIDIA GPU-CC architecture, bootstrap and CPU-GPU transfer protection."
+ },
+ {
+  "id": "5308bea693b59b48097ae991659f475293317dd0",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Attestable inter-CVM shared memory on Arm CCA; mechanism, check operational relevance."
+ },
+ {
+  "id": "f693213401f4e9429d1270a72ccdc033a8b6cdaa",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Gossip attestation for vehicular peer-to-peer networks; simulation."
+ },
+ {
+  "id": "9ffd1826dc86a65d7289629c22e290b718642e57",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Characterizes GPU TEE overheads in distributed data-parallel training."
+ },
+ {
+  "id": "8d079791048b68a68a53427c5a14ca0c0e29bd3d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Empirical vulnerability study of TEE containers including orchestration layer."
+ },
+ {
+  "id": "7b98cba7411311c2601a432634d81028dbdb0a9e",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "No abstract; arXiv version of 8d079791; merge as duplicate."
+ },
+ {
+  "id": "dbf53088a19f08ae2ee56ccceb7de504618f6975",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Comparative review of AWS Nitro Enclaves and Azure confidential computing."
+ },
+ {
+  "id": "5541f9d9d71b60fe93f9f18bc2dece4bbccfb80f",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Performance evaluation of microservices on Kata-based Confidential Containers at MEC."
+ },
+ {
+  "id": "2ce8218a80bbcd68efa51ccb4d79b23c33efc0fd",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Tool managing CVM workload lifecycle and benchmarking TDX/SEV-SNP including attestation costs."
+ },
+ {
+  "id": "304469c1a6158cfe1c1793ef98ec324be8b76b19",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "Spark confidential analytics combining TEEs and PHE; analytics application."
+ },
+ {
+  "id": "a4475faff484196822c86f2d11575bb2ccec3f01",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Overview of confidential computing architectures in cloud."
+ },
+ {
+  "id": "3454b2a47e75033e2becb8450886e95ef8443ccc",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Designs and evaluates five confidential Kubernetes deployment models across clouds."
+ },
+ {
+  "id": "dc6f1b1ef4688da7b2f6e9fd0cf0ed26e9abb8de",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Performance and cost of LLM inference in TDX/SGX and H100 CC."
+ },
+ {
+  "id": "8fda00a7f542c9acd91fd6d9ce65e96743f426cf",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Confidential serverless system with nested execution in CVMs."
+ },
+ {
+  "id": "f6ebfbe2563c0861eee38ecae1914ebd19642bb6",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Discussion overview of confidential computing for serverless; no system or evaluation."
+ },
+ {
+  "id": "4b182ee6636fdda70dd86a000c3ec7b82e361851",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Building access control with TEE on embedded controllers/mobile."
+ },
+ {
+  "id": "b8a809ed0e6f1977866b3621630f40c822e9b1ed",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "Performance-counter side-channel attack on SEV-SNP."
+ },
+ {
+  "id": "9d999aa5560e96051b7d5cc2e55de5d5a2c7335d",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "AI customer platform security discussion; CC peripheral."
+ },
+ {
+  "id": "14d7a3b44827576d8bdf8dee749029f0b35101ed",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Blockchain-hub remote attestation for TEE nodes with reference-value policies; possibly CE1."
+ },
+ {
+  "id": "e071a655a4e9a4455782617655c0548985cade6d",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Cloud compliance/sovereignty framework; CC peripheral."
+ },
+ {
+  "id": "b2c3e5d865e49b1079c8a71f71ac205dbfaade26",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Performance overhead analysis of CC on GPU systems, including LLM inference."
+ },
+ {
+  "id": "205540dbb15b05629e123d85a8a0a9cb37d09019",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "TEE-assisted LLM distillation on edge devices."
+ },
+ {
+  "id": "47bb28d2fb5005a5d1055b2b6e7860aa0838027d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "LLM performance in TDX vs CPU/GPU; likely overlaps a9af5e2a (same study line)."
+ },
+ {
+  "id": "28b914800966639dcddd5844c84cd77d2bff2ef3",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Confidential container framework with portable CVMs, KMS and gateway."
+ },
+ {
+  "id": "589394ef077f3b8c675ae9462e97962e7ebfe699",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Extends SNPGuard with vTPM quote for early CVM attestation and FDE."
+ },
+ {
+  "id": "5e417c9442d7f54106a60f9c9acf52459ca52406",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "eSIM provisioning for consumer IoT devices."
+ },
+ {
+  "id": "6854b169116415f0f05d8be1b7a4b5cde85fdcca",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "TEE-based attestation for federated learning on IoT devices."
+ },
+ {
+  "id": "f078304e2fccb2cdebe1c4f860129cfa6a8509a6",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "SNPGuard extension using tmpfs in SEV-SNP CVMs for Docker workloads."
+ },
+ {
+  "id": "94c1e41fdd29eda4979a054e3f7f43473cf456c7",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Sandbox architecture in CVMs; LLM inference overhead in cloud deployments."
+ },
+ {
+  "id": "a9af5e2ac10c2d308918201a20217db10ceb89f1",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Benchmarks DeepSeek LLM inference in TDX vs CPU/GPU."
+ },
+ {
+  "id": "0ad9bffcf713708da1c24f38b33182a382e53c19",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Firmware attestation for Mali mobile GPUs; emulated."
+ },
+ {
+  "id": "67c6b0e9a7252dec60ef04767af498b1929e5731",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "In-memory secure FS for SEV Kata containers with KMS per-container key provisioning."
+ },
+ {
+  "id": "265cd4528e6d26879df326957a0390e6528864f0",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Confidential container framework for virtualized cloud FPGAs."
+ },
+ {
+  "id": "76960c706f9b5b621b96fa073630a41b56209682",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Federated LLM data modeling framework; CC mentioned peripherally."
+ },
+ {
+  "id": "1ac5a57aafc8c752e35824faeba69cff431798e2",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Mechanized formal proof of RA security; no deployment/operation (fails CI3)."
+ },
+ {
+  "id": "68ad7a242caca0a6ed3a5e0b2179b4eb57e2bc59",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "SEV-SNP CVM build environments with attestation and IMA; supply-chain application."
+ },
+ {
+  "id": "9f552095d1c916f556b9b1eb46575e355499ecb4",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Policy-driven runtime attestation across CVM lifecycle for cloud-native workloads."
+ },
+ {
+  "id": "f10005c33cb135e09337de296238bfe3bf5ad02d",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Confidential collaborative LLM training with TDX plus H100."
+ },
+ {
+  "id": "5b8baa63f115ae5657b6203933250a24599fa9f1",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Confidential computing architecture for discrete NPUs with task attestation; Llama evaluation."
+ },
+ {
+  "id": "dfa83efc76d9808b534335451b7eb4ad859e83b2",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Taxonomy of HSM/TPM failures in cloud; CC only as emerging defense."
+ },
+ {
+  "id": "11e0812d974793441b3248fd16c25ace951fd7ec",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "FIDO2 authenticator binding service on SEV-SNP; TEE as application building block."
+ },
+ {
+  "id": "9322e9d51dca24450782422598e7ae7c07e19241",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "CC-compliant disaggregated NVMe-oF storage with SmartNIC offload; AI training evaluated."
+ },
+ {
+  "id": "af4652b0063e3f0b257bc67be5add9bf2e71c573",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Survey of heterogeneous confidential computing for LLMs."
+ },
+ {
+  "id": "bf89378bb573648320c7e9d7db00a55109024b4b",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Container file integrity measurement; not hardware TEE/CC."
+ },
+ {
+  "id": "8bc49f78ee319cb78a8940937be4916e208d773b",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "No abstract; title indicates homomorphic encryption, not TEE."
+ },
+ {
+  "id": "e5c33922f78c3a090df3afe5d32e40b9bf3433bf",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "Unikernel obfuscation against side channels in CVMs."
+ },
+ {
+  "id": "1d0bdcced6758a8cd8f7c781c3d26df7c2edad58",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "SmartNIC-enforced I/O sandbox for confidential large-scale LLM training/inference."
+ },
+ {
+  "id": "3bf5f34cfccab1d1e85880a9ad106cf02449adb0",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Edge IoT AI agent paradigm; TEE peripheral."
+ },
+ {
+  "id": "74b5e5a9a2b6a611c9ed94aac76698810bed3f1f",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Key distribution for UAV swarms."
+ },
+ {
+  "id": "0d12cd66eb4301dbca97aaa291c2baa2a53d52f5",
+  "decision": "SEC",
+  "criterion": "SEC",
+  "note": "Tutorial on TEE-based oblivious primitives."
+ },
+ {
+  "id": "5136d9a45fa6442c86fd82813ae0e98e67dba86d",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Theoretical pre-warmed attested enclave pool for provisioning latency; modeling only."
+ },
+ {
+  "id": "1db7eb4bd3be92f1c76e9511b4e6f7b7a8dc8d27",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Layered attestation for portable TEE applications on heterogeneous cloud TEEs."
+ },
+ {
+  "id": "53fa20d6c73e423c860b4a36ad6df57c1ee6b0f0",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "SEV-SNP multi-party analytics infrastructure on GCP with attestation metrics; possibly CE1."
+ },
+ {
+  "id": "6814d707b0e1f550baebde21c6753d0d7e2f6996",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Server-side TEE framework for multi-tenant LoRA LLM inference."
+ },
+ {
+  "id": "1d56f86a302492387c7b53e044901217d8985441",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "Attestable multi-variant runtime monitoring for cloud-native confidential deployments."
+ },
+ {
+  "id": "6b6a8a4926b67807cbe7d646b4c1bea0d75a3eb3",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "TEE-assisted white-box SM2 signatures; crypto application."
+ },
+ {
+  "id": "3ca7c078a5a8ace458ea2a1a5dae4b52beb23fe1",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "SWIFT deployment on Azure review; CC peripheral."
+ },
+ {
+  "id": "8bcd28546497fc69fef96e32a04e73c458209b30",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Multi-tenant cloud architecture patterns; CC peripheral."
+ },
+ {
+  "id": "8979d8fbbc5d25678108a6978e08cee47ddb58cd",
+  "decision": "EXCLUIR",
+  "criterion": "CE5",
+  "note": "Vision paper on federated AI for oncology; CC peripheral."
+ },
+ {
+  "id": "f68d7fc82a856efa5a8e52cfbbf860505ec91721",
+  "decision": "EXCLUIR",
+  "criterion": "CE2",
+  "note": "No abstract; title indicates attack on SEV-SNP Secure TSC."
+ },
+ {
+  "id": "b111fcd5d17b30564e3c1d539054dfa6bf656e17",
+  "decision": "INCERTO",
+  "criterion": "?",
+  "note": "Arm CCA emulation platform on commodity boards for lifecycle/performance research."
+ },
+ {
+  "id": "be1565b58a0944f1394a44b9fa04ceadd18f7e37",
+  "decision": "EXCLUIR",
+  "criterion": "CE1",
+  "note": "H100 CC TEEs for blockchain rollup verification of LLM inference; simulation."
+ },
+ {
+  "id": "b7ab2da8a57e832c12eb8eb9998ea2470a5933ae",
+  "decision": "EXCLUIR",
+  "criterion": "CE3",
+  "note": "Runtime attestation for TrustZone OP-TEE on Raspberry Pi."
+ },
+ {
+  "id": "c9a11f8ca03a242f027b7891bd67bb50895a0af1",
+  "decision": "INCLUIR",
+  "criterion": "CI",
+  "note": "LLM inference latency/throughput on H100 CC with model swapping and scheduling."
+ }
+]

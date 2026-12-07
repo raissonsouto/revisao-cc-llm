@@ -1,0 +1,89 @@
+{
+ "descricao": "Núcleo de estudos analisados em profundidade, escolhido pelo autor entre os 266 elegíveis. Critérios: (i) relação direta com uma QP sob a perspectiva de quem opera a infraestrutura; (ii) contribuição verificável (avaliação experimental, modelagem, análise formal, estudo de campo ou ferramenta pública); (iii) prioridade a estudos revisados por pares e aos citados na proposta do trabalho, com equilíbrio entre as QPs. 'origem' indica se o estudo já era citado no texto do artigo ou na proposta do projeto. Park et al. (park2026empirical), escolhido inicialmente para a QP3, saiu do núcleo por não ter texto completo acessível (CE6) e foi substituído por martinezibarra2025performance, da mesma QP, revisado por pares e com texto aberto. Park continua entre os elegíveis.",
+ "estudos": [
+  {
+   "key": "falcao2025confidential",
+   "qp": "QP1",
+   "tipo": "comparação de modelos de implantação",
+   "origem": "texto e proposta"
+  },
+  {
+   "key": "yan2023performance",
+   "qp": "QP1",
+   "tipo": "caracterização de desempenho",
+   "origem": "texto"
+  },
+  {
+   "key": "segarra2024serverless",
+   "qp": "QP1",
+   "tipo": "protótipo e medição",
+   "origem": "texto"
+  },
+  {
+   "key": "misono2024confidential",
+   "qp": "QP1",
+   "tipo": "caracterização de desempenho e segurança",
+   "origem": "proposta"
+  },
+  {
+   "key": "scopelliti2024understanding",
+   "qp": "QP2",
+   "tipo": "análise de ofertas comerciais",
+   "origem": "texto"
+  },
+  {
+   "key": "sardar2024towards",
+   "qp": "QP2",
+   "tipo": "análise formal",
+   "origem": "texto"
+  },
+  {
+   "key": "wilde2026they",
+   "qp": "QP2",
+   "tipo": "estudo de campo e entrevistas",
+   "origem": "texto"
+  },
+  {
+   "key": "narayanan2023remote",
+   "qp": "QP2",
+   "tipo": "sistema e medição",
+   "origem": "proposta"
+  },
+  {
+   "key": "wilke2024snpguard",
+   "qp": "QP2",
+   "tipo": "ferramenta pública",
+   "origem": "proposta"
+  },
+  {
+   "key": "chrapek2025confidential",
+   "qp": "QP3",
+   "tipo": "caracterização em CPU e GPU",
+   "origem": "texto e proposta"
+  },
+  {
+   "key": "martinezibarra2025performance",
+   "qp": "QP3",
+   "tipo": "caracterização com troca de modelos",
+   "origem": "substituto (CE6)"
+  },
+  {
+   "key": "yin2026serialized",
+   "qp": "QP3",
+   "tipo": "caracterização e otimização",
+   "origem": "texto"
+  },
+  {
+   "key": "lee2025characterization",
+   "qp": "QP3",
+   "tipo": "caracterização com modelagem",
+   "origem": "texto"
+  },
+  {
+   "key": "zhu2024confidential",
+   "qp": "QP3",
+   "tipo": "caracterização de inferência",
+   "origem": "proposta"
+  }
+ ]
+}

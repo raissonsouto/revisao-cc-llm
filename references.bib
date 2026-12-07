@@ -1,107 +1,1273 @@
-% Entradas marcadas [VERIFICAR] vieram de abstracts/busca, não de leitura
-% integral: confirmar autores, venue e revisão por pares antes de citar.
-
-@misc{chrapek2025confllm,
-  author = {Chrapek, Marcin and Copik, Marcin and Mettaz, Jules and Hoefler, Torsten},
-  title  = {Confidential {LLM} Inference: Performance and Cost Across {CPU} and {GPU} {TEEs}},
-  year   = {2025},
-  note   = {arXiv:2509.18886}
+% --- Fundamentação (não fazem parte do corpus) ---
+@misc{costan2016sgx,
+  author = {Victor Costan and Srinivas Devadas},
+  title = {Intel {SGX} Explained},
+  howpublished = {Cryptology ePrint Archive, Paper 2016/086},
+  year = {2016}
 }
-
-@article{misono2024cvms,
-  author  = {Misono, Masanori and others},
-  title   = {Confidential {VMs} Explained: An Empirical Analysis of {AMD} {SEV-SNP} and {Intel} {TDX}},
-  journal = {Proc. ACM Meas. Anal. Comput. Syst.},
-  volume  = {8},
-  number  = {3},
-  year    = {2024}
+@inproceedings{arnautov2016scone,
+  author = {Sergei Arnautov and Bohdan Trach and Franz Gregor and Thomas Knauth and Andre Martin and Christian Priebe and Joshua Lind and Divya Muthukumaran and Dan O'Keeffe and Mark L. Stillwell and David Goltzsche and David Eyers and R{\"u}diger Kapitza and Peter Pietzuch and Christof Fetzer},
+  title = {{SCONE}: Secure {Linux} Containers with {Intel} {SGX}},
+  booktitle = {12th USENIX Symposium on Operating Systems Design and Implementation (OSDI 16)},
+  pages = {689--703},
+  year = {2016}
 }
-
-@misc{narayanan2023evtpm,
-  author = {Narayanan, Vikram and others},
-  title  = {Remote Attestation of {SEV-SNP} Confidential {VMs} Using e-{vTPMs}},
-  year   = {2023},
-  note   = {arXiv:2303.16463}
+@inproceedings{tsai2017graphene,
+  author = {Chia-Che Tsai and Donald E. Porter and Mona Vij},
+  title = {{Graphene-SGX}: A Practical Library {OS} for Unmodified Applications on {SGX}},
+  booktitle = {2017 USENIX Annual Technical Conference (USENIX ATC 17)},
+  pages = {645--658},
+  year = {2017}
 }
-
-@misc{snpguard2024,
-  author = {{[VERIFICAR]}},
-  title  = {{SNPGuard}: Remote Attestation of {SEV-SNP} {VMs} Using Open Source Tools},
-  year   = {2024},
-  note   = {arXiv:2406.01186}
+@misc{amd2020snp,
+  author = {{AMD}},
+  title = {{AMD} {SEV-SNP}: Strengthening {VM} Isolation with Integrity Protection and More},
+  howpublished = {White paper},
+  year = {2020}
 }
-
-@misc{paju2023sok,
-  author = {Paju, Arttu and others},
-  title  = {{SoK}: A Systematic Review of {TEE} Usage for Developing Trusted Applications},
-  year   = {2023},
-  note   = {arXiv:2306.15025}
+@article{cheng2024tdx,
+  author = {Pau-Chen Cheng and Wojciech Ozga and Enriquillo Valdez and Salman Ahmed and Zhongshu Gu and Hani Jamjoom and Hubertus Franke and James Bottomley},
+  title = {{Intel} {TDX} Demystified: A Top-Down Approach},
+  journal = {{ACM} Computing Surveys},
+  volume = {56}, number = {9}, pages = {1--33},
+  year = {2024},
+  note = {doi:10.1145/3652597}
 }
-
+@misc{rfc9334,
+  author = {Henk Birkholz and Dave Thaler and Michael Richardson and Ned Smith and Wei Pan},
+  title = {Remote {ATtestation} {procedureS} ({RATS}) Architecture},
+  howpublished = {RFC 9334, IETF},
+  year = {2023}
+}
+@article{dhanuskodi2023gpus,
+  author = {Gobikrishna Dhanuskodi and Sudeshna Guha and Vidhya Krishnan and Aruna Manjunatha and Rob Nertney and Michael O'Connor and Phil Rogers},
+  title = {Creating the First Confidential {GPUs}},
+  journal = {Communications of the {ACM}},
+  volume = {67}, number = {1}, pages = {60--67},
+  year = {2024},
+  note = {doi:10.1145/3626827}
+}
+@misc{coco,
+  author = {{Confidential Containers}},
+  title = {Confidential Containers},
+  howpublished = {\url{https://github.com/confidential-containers}},
+  year = {2026}
+}
+@misc{kata,
+  author = {{Kata Containers}},
+  title = {Kata Containers},
+  howpublished = {\url{https://katacontainers.io}},
+  year = {2026}
+}
+@article{zhang2011qgs,
+  author = {He Zhang and Muhammad Ali Babar and Paolo Tell},
+  title = {Identifying relevant studies in software engineering},
+  journal = {Information and Software Technology},
+  volume = {53}, number = {6}, pages = {625--637},
+  year = {2011}
+}
+@inproceedings{wohlin2014snowballing,
+  author = {Claes Wohlin},
+  title = {Guidelines for Snowballing in Systematic Literature Studies and a Replication in Software Engineering},
+  booktitle = {Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering (EASE)},
+  year = {2014}
+}
+@techreport{kitchenham2007guidelines,
+  author = {Barbara Kitchenham and Stuart Charters},
+  title = {Guidelines for Performing Systematic Literature Reviews in Software Engineering},
+  institution = {Keele University and Durham University},
+  number = {EBSE 2007-001},
+  year = {2007}
+}
+@misc{eisoldt2025sok,
+  author = {Jana Eisoldt and Anna Galanou and Andrey Ruzhanskiy and Nils K{\"u}chenmeister and Yewgenij Baburkin and Tianxiang Dai and Ivan Gudymenko and Stefan K{\"o}psell and R{\"u}diger Kapitza},
+  title = {{SoK}: A cloudy view on trust relationships of {CVMs} -- How Confidential Virtual Machines are falling short in Public Cloud},
+  howpublished = {arXiv:2503.08256},
+  year = {2025}
+}
+@misc{andreoletti2026ppllm,
+  author = {Davide Andreoletti and Alessandro Rudi and Emanuele Carpanzano and Francesco Lelli and Tiziano Leidi},
+  title = {Privacy-Preserving {LLM} Inference in Practice: A Comparative Survey of Techniques, Trade-Offs, and Deployability},
+  howpublished = {Cryptology ePrint Archive, Paper 2026/105},
+  year = {2026}
+}
+@misc{s2api,
+  author = {Rodney Kinney and others},
+  title = {The {Semantic Scholar} Open Data Platform},
+  howpublished = {arXiv:2301.10140},
+  year = {2023}
+}
 @article{geppert2022tee,
-  author  = {Geppert, Tim and others},
-  title   = {Trusted Execution Environments: Applications and Organizational Challenges},
+  author = {Tim Geppert and Stefan Deml and David Sturzenegger and Nico Ebert},
+  title = {Trusted Execution Environments: Applications and Organizational Challenges},
   journal = {Frontiers in Computer Science},
-  volume  = {4},
-  pages   = {930741},
-  year    = {2022}
+  volume = {4}, pages = {930741},
+  year = {2022},
+  note = {doi:10.3389/fcomp.2022.930741}
+}
+@misc{souto2026reproducao,
+  author = {Raisson Adrian Grangeiro Souto},
+  title = {Reprodução de ``{Confidential} {LLM} Inference: Performance and Cost Across {CPU} and {GPU} {TEEs}''},
+  howpublished = {\url{https://github.com/raissonsouto/confidential-llms-in-tees/tree/gpu-tests}},
+  year = {2026}
 }
 
-@misc{zhu2024h100,
-  author = {Zhu, Yang and others},
-  title  = {Confidential Computing on {NVIDIA} {H100} {GPU}: A Performance Benchmark Study},
-  year   = {2024},
-  note   = {arXiv:2409.03992}
+@inproceedings{akram2022limitations,
+  author = {Ayaz Akram and Venkatesh Akella and Sean Peisert and Jason Lowe-Power},
+  title = {{SoK}: Limitations of Confidential Computing via {TEEs} for High-Performance Compute Systems},
+  booktitle = {2022 {IEEE} International Symposium on Secure and Private Execution Environment Design ({SEED})},
+  year = {2022},
+  pages = {121--132},
+  note = {doi:10.1109/SEED55351.2022.00018}
 }
 
-@misc{wang2024cpugpu,
-  author = {Wang, Jianping and Oswald, David},
-  title  = {Confidential Computing on Heterogeneous {CPU-GPU} Systems: Survey and Future Directions},
-  year   = {2024},
-  note   = {arXiv:2408.11601}
+@misc{michaud2025abstraction,
+  author = {Quentin Michaud and Sara Ramezanian and D. Ayed and O. Levillain and Joaquín García},
+  title = {Abstraction of Trusted Execution Environments as the Missing Layer for Broad Confidential Computing Adoption: A Systematization of Knowledge},
+  howpublished = {arXiv:2512.22090},
+  year = {2025}
 }
 
-@misc{forough2026agents,
-  author = {Forough, M. and Kogias, D. {[VERIFICAR]}},
-  title  = {When Agents Handle Secrets: A Survey of Confidential Computing for Agentic {AI}},
-  year   = {2026},
-  note   = {arXiv:2605.03213}
+@article{wang2024confidential,
+  author = {Qifan Wang and David Oswald},
+  title = {Confidential Computing on Heterogeneous {CPU-GPU} Systems: Survey and Future Directions},
+  journal = {{ACM} Computing Surveys},
+  year = {2026},
+  volume = {58},
+  number = {9},
+  pages = {1--35},
+  note = {doi:10.1145/3793532}
 }
 
-@misc{edgecloud2023ml,
-  author = {{[VERIFICAR]}},
-  title  = {Confidential Computing across Edge-to-Cloud for Machine Learning: A Survey Study},
-  year   = {2023},
-  note   = {arXiv:2307.16447}
+@inproceedings{guanciale2022confidential,
+  author = {Roberto Guanciale and Nicolae Paladi and Arash Vahidi},
+  title = {{SoK}: Confidential Quartet - Comparison of Platforms for Virtualization-Based Confidential Computing},
+  booktitle = {2022 {IEEE} International Symposium on Secure and Private Execution Environment Design ({SEED})},
+  year = {2022},
+  pages = {109--120},
+  note = {doi:10.1109/SEED55351.2022.00017}
 }
 
-@misc{teecontainers2025trust,
-  author = {{[VERIFICAR]}},
-  title  = {Characterizing Trust Boundary Vulnerabilities in {TEE} Containers: An Empirical Study},
-  year   = {2025},
-  note   = {arXiv:2508.20962}
+@article{zobaed2023confidential,
+  author = {Sm Zobaed and Mohsen Amini Salehi},
+  title = {Confidential Computing Across Edge‐To‐Cloud for Machine Learning: A Survey Study},
+  journal = {Software: Practice and Experience},
+  year = {2025},
+  volume = {55},
+  number = {5},
+  pages = {896--924},
+  note = {doi:10.1002/spe.3398}
 }
 
-@article{confk8s2025mdpi,
-  author  = {{[VERIFICAR]}},
-  title   = {Confidential {Kubernetes} Deployment Models {[VERIFICAR título]}},
+@article{mo2022machine,
+  author = {Fan Mo and Zahra Tarkhani and Hamed Haddadi},
+  title = {Machine Learning with Confidential Computing: A Systematization of Knowledge},
+  journal = {{ACM} Computing Surveys},
+  year = {2024},
+  volume = {56},
+  number = {11},
+  pages = {1--40},
+  note = {doi:10.1145/3670007}
+}
+
+@inproceedings{chaudhuri2025secured,
+  author = {Arunava Chaudhuri and Shubhi Shukla and Sarani Bhattacharya and Debdeep Mukhopadhyay},
+  title = {Secured and Privacy-Preserving {GPU-Based} Machine Learning Inference in Trusted Execution Environment: A Comprehensive Survey},
+  booktitle = {2025 17th International Conference on {COMmunication} Systems and {NETworks} ({COMSNETS})},
+  year = {2025},
+  pages = {207--216},
+  note = {doi:10.1109/COMSNETS63942.2025.10885734}
+}
+
+@misc{forough2026when,
+  author = {Javad Forough and Marios Kogias and H. Haddadi},
+  title = {When Agents Handle Secrets: A Survey of Confidential Computing for Agentic {AI}},
+  howpublished = {arXiv:2605.03213},
+  year = {2026}
+}
+
+@inproceedings{li2024understanding,
+  author = {Mengyuan Li and Yuheng Yang and Guoxing Chen and Mengjia Yan and Yinqian Zhang},
+  title = {{SoK}: Understanding Design Choices and Pitfalls of Trusted Execution Environments},
+  booktitle = {Proceedings of the 19th {ACM} Asia Conference on Computer and Communications Security},
+  year = {2024},
+  pages = {1600--1616},
+  note = {doi:10.1145/3634737.3644993}
+}
+
+@article{babar2023trusted,
+  author = {Mohammad Fakhruddin Babar and Monowar Hasan},
+  title = {Trusted Deep Neural Execution—A Survey},
+  journal = {{IEEE} Access},
+  year = {2023},
+  volume = {11},
+  pages = {45736--45748},
+  note = {doi:10.1109/ACCESS.2023.3274190}
+}
+
+@article{diaz2026security,
+  author = {Félix Díaz and Nhell Cerna and Bryan Motta and Anibal Alviz-Meza},
+  title = {Security Claims and Performance Evidence in {TEE-Based} {LLM} Inference: A Systematic Review on Assumptions, Validation, and Reproducibility},
+  journal = {Information},
+  year = {2026},
+  volume = {17},
+  number = {11},
+  pages = {1114},
+  note = {doi:10.3390/info17111114}
+}
+
+@inproceedings{wang2026analysis,
+  author = {Chenxu Wang and Junjie Huang and Yujun Liang and Xuanyao Peng and Yuqun Zhang and Fengwei Zhang and Jiannong Cao and Hang Lu and Rui Hou and Shoumeng Yan and Tao Wei and Zhengyu He},
+  title = {{SoK}: Analysis of Accelerator {TEE} Designs},
+  booktitle = {Proceedings 2026 Network and Distributed System Security Symposium},
+  year = {2026},
+  note = {doi:10.14722/ndss.2026.241424}
+}
+
+@article{lan2025heterogeneous,
+  author = {Hao Lan and Ziang Zhou and Qi Zhu and Wei Yan and Qinfen Hao and Xiaochun Ye and Yong Liu and Ninghui Sun},
+  title = {Heterogeneous Confidential Computing System for Large Language Models: A Survey},
+  journal = {{ACM} Transactions on Architecture and Code Optimization},
+  year = {2026},
+  volume = {23},
+  number = {1},
+  pages = {1--26},
+  note = {doi:10.1145/3779307}
+}
+
+@inproceedings{paju2023systematic,
+  author = {Arttu Paju and Muhammad Owais Javed and Juha Nurmi and Juha Savimäki and Brian McGillion and Billy Bob Brumley},
+  title = {{SoK}: A Systematic Review of {TEE} Usage for Developing Trusted Applications},
+  booktitle = {Proceedings of the 18th International Conference on Availability, Reliability and Security},
+  year = {2023},
+  pages = {1--15},
+  note = {doi:10.1145/3600160.3600169}
+}
+
+@misc{li2023survey,
+  author = {Xiao-Guo Li and Bowen Zhao and G. Yang and Tao Xiang and J. Weng and R. Deng},
+  title = {A Survey of Secure Computation Using Trusted Execution Environments},
+  howpublished = {arXiv:2302.12150},
+  year = {2023}
+}
+
+@misc{schneider2022hardware,
+  author = {Moritz Schneider and R. Masti and Shweta Shinde and Srdjan Čapkun and R. Perez},
+  title = {{SoK}: Hardware-supported Trusted Execution Environments},
+  howpublished = {arXiv:2205.12742},
+  year = {2022}
+}
+
+@article{feng2024survey,
+  author = {Dengguo Feng and Yu Qin and Wei Feng and Wei Li and Ketong Shang and Hongzhan Ma},
+  title = {Survey of research on confidential computing},
+  journal = {{IET} Communications},
+  year = {2024},
+  volume = {18},
+  number = {9},
+  pages = {535--556},
+  note = {doi:10.1049/cmu2.12759}
+}
+
+
+@misc{adam2022partially,
+  author = {C. Adam and Abdulhamid Adebayo and H. Franke and Ed C. Snible and Tobin Feldman-Fitzthum and James Cadden and Nerla Jean-Louis},
+  title = {Partially Trusting the Service Mesh Control Plane},
+  howpublished = {arXiv:2210.12610},
+  year = {2022}
+}
+
+@inproceedings{adamou2026threshold,
+  author = {Musa Adamou and Ivan Nkwawir and Amir Schur},
+  title = {Threshold-Based Key Management Across Heterogeneous Multi-Cloud Key Management Systems},
+  booktitle = {{AHFE} International},
+  year = {2026},
+  note = {doi:10.54941/ahfe1008425}
+}
+
+@misc{addison2024fedrag,
+  author = {Parker Addison and M. Nguyen and Tomislav Medan and Jinali Shah and Mohammad T. Manzari and Brendan McElrone and Laksh Lalwani and Aboli More and Smita Sharma and Holger R. Roth and Isaac Yang and Chester Chen and Da-Guang Xu and Yan Cheng and A. Feng and Zi-Yue Xu},
+  title = {C-{FedRAG}: A Confidential Federated Retrieval-Augmented Generation System},
+  howpublished = {arXiv:2412.13163},
+  year = {2024}
+}
+
+@article{aggarwal2026tool,
+  author = {Ankur Aggarwal},
+  title = {Tool Calling Behind the Curtain: Secure Function Execution for Agentic {LLMs} Inside Confidential {VMs}},
+  journal = {International Journal of Computer Information Systems and Industrial Management Applications},
+  year = {2026},
+  volume = {18},
+  number = {13s},
+  pages = {791--802},
+  note = {doi:10.70917/ijcisim-2026-4123}
+}
+
+@misc{akama2024webs,
+  author = {Kosei Akama and Yoshimichi Nakatsuka and Korry Luke and Masaaki Sato and K. Uehara},
+  title = {{RA-WEBs}: Remote Attestation for {WEB} services},
+  howpublished = {arXiv:2411.01340},
+  year = {2024}
+}
+
+@inproceedings{akkus2024duet,
+  author = {Istemi Ekin Akkus and Ivica Rimac},
+  title = {Duet: Combining a Trustworthy Controller with a Confidential Computing Environment},
+  booktitle = {2024 {IEEE} European Symposium on Security and Privacy Workshops ({EuroS}\&{PW})},
+  year = {2024},
+  pages = {436--442},
+  note = {doi:10.1109/EuroSPW61312.2024.00028}
+}
+
+@inproceedings{atiiq2024demystifying,
+  author = {Syafiq Al Atiiq and Aris Cahyadi Risdianto},
+  title = {Demystifying {AMD} {SEV} Performance Penalty for {NFV} Deployment},
+  booktitle = {Proceedings of the 2024 13th International Conference on Networks, Communication and Computing},
+  year = {2024},
+  pages = {1--8},
+  note = {doi:10.1145/3711650.3711651}
+}
+
+@article{bardovsky2026investigation,
+  author = {A. A. Bardovsky and S. G. Fomicheva},
+  title = {{INVESTIGATION} {OF} {THE} {CONFIDENTIAL} {CONTAINERS} {PERFORMANCE} {IN} {FOG} {COMPUTING} {FOR} {OBJECT} {DETECTION} {TASKS}},
+  journal = {Problems of information security. Computer systems},
+  year = {2026},
+  volume = {68},
+  number = {1},
+  pages = {31--57},
+  note = {doi:10.66424/2071-8217-2026-1-3}
+}
+
+@misc{bing2026intcc,
+  author = {Qing-Zhe Bing and Kai-Yuan Zhang and Yin-Qian Zhang},
+  title = {{INTCC}: A Framework for Interactive Confidential Computing},
+  howpublished = {arXiv:2609.35552},
+  year = {2026}
+}
+
+@misc{bodea2025trusted,
+  author = {Teofil Bodea and Masanori Misono and Julian Pritzi and Patrick Sabanic and Thore Sommer and Harshavardhan Unnibhavi and David Schall and Nuno Santos and Dimitrios Stavrakakis and Pramod Bhatotia},
+  title = {Trusted {AI} Agents in the Cloud},
+  howpublished = {arXiv:2512.05951},
+  year = {2025}
+}
+
+@misc{brasser2022trusted,
+  author = {F. Brasser and Patrick Jauernig and F. Pustelnik and A. Sadeghi and Emmanuel Stapf},
+  title = {Trusted Container Extensions for Container-based Confidential Computing},
+  howpublished = {arXiv:2205.05747},
+  year = {2022}
+}
+
+@inproceedings{brescia2024secure,
+  author = {Lorenzo Brescia and Marco Aldinucci},
+  title = {Secure Generic Remote Workflow Execution with {TEEs}},
+  booktitle = {Proceedings of the 2nd Workshop on Workflows in Distributed Environments},
+  year = {2024},
+  pages = {8--13},
+  note = {doi:10.1145/3642978.3652834}
+}
+
+@article{brossard2022private,
+  author = {Mathias Brossard and Guilhem Bryant and Basma El Gaabouri and Xinxin Fan and Alexandre Ferreira and Edmund Grimley Evans and Christopher Haster and Evan Johnson and Derek Miller and Fan Mo and Dominic P. Mulligan and Nick Spinale and Eric van Hensbergen and Hugo J. M. Vincent and Shale Xiong},
+  title = {Private Delegated Computations Using Strong Isolation},
+  journal = {{IEEE} Transactions on Emerging Topics in Computing},
+  year = {2024},
+  volume = {12},
+  number = {1},
+  pages = {386--398},
+  note = {doi:10.1109/TETC.2023.3281738}
+}
+
+@misc{cai2025getting,
+  author = {Will Cai and Tian-Neng Shi and Xuandong Zhao and D. Song},
+  title = {Are You Getting What You Pay For? Auditing Model Substitution in {LLM} {APIs}},
+  howpublished = {arXiv:2504.04715},
+  year = {2025}
+}
+
+@inproceedings{cai2026towards,
+  author = {Jianquan Cai and Xiaoxi Ren and Shuang Liu and Shoumeng Yan and Kehuan Zhang and Yinqian Zhang},
+  title = {Towards Practical Live Migration for Heterogeneous Confidential Virtual Machines},
+  booktitle = {Proceedings of the 63rd {ACM}/{IEEE} Design Automation Conference},
+  year = {2026},
+  pages = {1--7},
+  note = {doi:10.1145/3770743.3804271}
+}
+
+@misc{castillo2026evidence,
+  author = {Fernando Castillo and E. Brito and Pille Pullonen-Raudvere and Sebastian Werner and S. Tai},
+  title = {An Evidence-driven Protocol for Trustworthy {CI} Pipelines},
+  howpublished = {arXiv:2605.21089},
+  year = {2026}
+}
+
+@misc{chang2026vsock,
+  author = {Yun-Tang Chang and Hao-Jung Wei and Shih-Wei Li},
+  title = {Vsock-net: Safe and Fast Paravirtualized Network I/O for Confidential {VMs}},
+  howpublished = {arXiv:2612.02371},
+  year = {2026}
+}
+
+@misc{chantasantitam2026property,
+  author = {Prach Chantasantitam and A. Caulfield and Vasisht Duddu and Lachlan J. Gunn and N. Asokan},
+  title = {{PAL}*M: Property Attestation for Large Generative Models},
+  howpublished = {arXiv:2601.16199},
+  year = {2026}
+}
+
+@misc{cheu2025toward,
+  author = {Albert Cheu and A. Lagzdin and Brett McLarnon and Daniel Ramage and Katharine Daly and M. Gruteser and Peter Kairouz and Rakshit Tandon and Stanislav Chiknavaryan and Timon Van Overveldt and Zoe Gong},
+  title = {Toward provably private analytics and insights into {GenAI} use},
+  howpublished = {arXiv:2510.21684},
+  year = {2025}
+}
+
+@misc{chrapek2024fortify,
+  author = {Marcin Chrapek and Anjo Vahldiek-Oberwagner and Marcin Spoczynski and Scott Constable and Mona Vij and T. Hoefler},
+  title = {Fortify Your Foundations: Practical Privacy and Security for Foundation Model Deployments In The Cloud},
+  howpublished = {arXiv:2410.05930},
+  year = {2024}
+}
+
+@inproceedings{chrapek2025confidential,
+  author = {Marcin Chrapek and Marcin Copik and Etienne Mettaz and Torsten Hoefler},
+  title = {Confidential {LLM} Inference: Performance and Cost Across {CPU} and {GPU} {TEEs}},
+  booktitle = {2025 {IEEE} International Symposium on Workload Characterization ({IISWC})},
+  year = {2025},
+  pages = {84--98},
+  note = {doi:10.1109/IISWC66894.2025.00017}
+}
+
+@misc{chrapek2025hazel,
+  author = {Marcin Chrapek and Meni Orenbach and Ahmad Atamli and Marcin Copik and M. Khalilov and Fritz Alder and T. Hoefler},
+  title = {Hazel: Secure and Efficient Disaggregated Storage},
+  howpublished = {arXiv:2510.18756},
+  year = {2025}
+}
+
+@misc{dang2026enforcing,
+  author = {Hung Dang and T. Nguyen},
+  title = {Enforcing Attestable Workflows across Untrusted Networks},
+  howpublished = {arXiv:2605.09297},
+  year = {2026}
+}
+
+@article{dasgupta2026confidential,
+  author = {Soham Dasgupta},
+  title = {Confidential Computing Pipelines for {Kubernetes} Observability Data: An Attested Architecture for Logs, Metrics, Traces, and Audit Events},
+  journal = {International Journal of Modern Computer Science and {IT} Innovations},
+  year = {2026},
+  volume = {03},
+  number = {10},
+  pages = {18--41},
+  note = {doi:10.55640/ijmcsit-v03i10-03}
+}
+
+@inproceedings{deng2024design,
+  author = {Chang Deng and Zheyun Shen and Dingji Li and Zeyu Mi and Yubin Xia},
+  title = {The Design and Optimization of Memory Ballooning in {SEV} Confidential Virtual Machines},
+  booktitle = {2024 {IEEE} International Conference on Joint Cloud Computing ({JCC})},
+  year = {2024},
+  pages = {9--16},
+  note = {doi:10.1109/JCC62314.2024.00009}
+}
+
+@misc{dhar2022empowering,
+  author = {Aritra Dhar and Supraja Sridhara and Shweta Shinde and Srdjan Čapkun and Renzo Andri},
+  title = {Empowering Data Centers for Next Generation Trusted Computing},
+  howpublished = {arXiv:2211.00306},
+  year = {2022}
+}
+
+@misc{dong2025evaluating,
+  author = {Ben Dong and Qian Wang},
+  title = {Evaluating the Performance of the {DeepSeek} Model in Confidential Computing Environment},
+  howpublished = {arXiv:2502.11347},
+  year = {2025}
+}
+
+@inproceedings{eckel2025appraises,
+  author = {Michael Eckel and Georgios Gkoktsis and Markus Horn},
+  title = {Who Appraises the Appraiser? Decentralized Attestation with Partial Appraisal and Aggregated Results},
+  booktitle = {2025 {IEEE} 24th International Conference on Trust, Security and Privacy in Computing and Communications ({TrustCom})},
+  year = {2025},
+  pages = {1198--1209},
+  note = {doi:10.1109/Trustcom66490.2025.00138}
+}
+
+@inproceedings{eisoldt2025cloudy,
+  author = {Jana Eisoldt and Anna Galanou and Andrey Ruzhanskiy and Nils Küchenmeister and Yewgenij Baburkin and Tianxiang Dai and Ivan Gudymenko and Stefan Köpsell and Rüdiger Kapitza},
+  title = {A Cloudy View on Trust Relationships of {CVMs}: How Confidential Virtual Machines are Falling Short in Public Cloud},
+  booktitle = {2025 {IEEE} Annual Computer Security Applications Conference ({ACSAC})},
+  year = {2025},
+  pages = {440--453},
+  note = {doi:10.1109/ACSAC67867.2025.00046}
+}
+
+@inproceedings{falcao2022supporting,
+  author = {Eduardo Falcao and Matteus Silva and Ariel Luz and Andrey Brito},
+  title = {Supporting Confidential Workloads in {SPIRE}},
+  booktitle = {2022 {IEEE} International Conference on Cloud Computing Technology and Science ({CloudCom})},
+  year = {2022},
+  pages = {186--193},
+  note = {doi:10.1109/CloudCom55334.2022.00035}
+}
+
+@article{falcao2025confidential,
+  author = {Eduardo Falcão and Fernando Silva and Carlos Pamplona and Anderson Melo and A S M Asadujjaman and Andrey Brito},
+  title = {Confidential {Kubernetes} Deployment Models: Architecture, Security, and Performance Trade-Offs},
   journal = {Applied Sciences},
-  volume  = {15},
-  number  = {18},
-  pages   = {10160},
-  year    = {2025}
+  year = {2025},
+  volume = {15},
+  number = {18},
+  pages = {10160},
+  note = {doi:10.3390/app151810160}
 }
 
-@misc{c8s2026,
-  author = {{[VERIFICAR]}},
-  title  = {{C8s}: Confidential {Kubernetes} Architecture for Managed Services {[VERIFICAR título]}},
-  year   = {2026},
-  note   = {arXiv:2604.26974}
+@inproceedings{foschine2026reproducible,
+  author = {Leonardo S. Foschine and Bruno M. P. Takazono and Victor Pachano and Alexandre Braga},
+  title = {A Reproducible Evaluation of Confidential Computing for {AI} Inference in Public Clouds},
+  booktitle = {Anais Estendidos do {XXVI} Simpósio Brasileiro de Cibersegurança ({SBSeg} 2026)},
+  year = {2026},
+  pages = {872--879},
+  note = {doi:10.5753/sbseg\_estendido.2026.29276}
 }
 
-@misc{sokattest2025,
-  author = {{[VERIFICAR]}},
-  title  = {{SoK}: Public Cloud Confidential Computing Attestation},
-  year   = {2025},
-  note   = {arXiv:2503.08256}
+@inproceedings{galanou2022matee,
+  author = {Anna Galanou and Franz Gregor and Rüdiger Kapitza and Christof Fetzer},
+  title = {{MATEE}: multimodal attestation for trusted execution environments},
+  booktitle = {Proceedings of the 23rd {ACM}/{IFIP} International Middleware Conference},
+  year = {2022},
+  pages = {121--134},
+  note = {doi:10.1145/3528535.3565239}
+}
+
+@inproceedings{galanou2023trustworthy,
+  author = {Anna Galanou and Khushboo Bindlish and Luca Preibsch and Yvonne-Anne Pignolet and Christof Fetzer and Rüdiger Kapitza},
+  title = {Trustworthy confidential virtual machines for the masses},
+  booktitle = {Proceedings of the 24th International Middleware Conference on {ZZZ}},
+  year = {2023},
+  pages = {316--328},
+  note = {doi:10.1145/3590140.3629124}
+}
+
+@inproceedings{galanou2025full,
+  author = {Anna Galanou and Florian Lubitz and Hajeong Jeon and Christof Fetzer and Rüdiger Kapitza},
+  title = {Full Trust Alchemist: Reforging Attestation for Cloud-based Confidential Workloads},
+  booktitle = {Proceedings of the 26th International Middleware Conference},
+  year = {2025},
+  pages = {369--382},
+  note = {doi:10.1145/3721462.3770778}
+}
+
+@inproceedings{gregor2023sinclave,
+  author = {Franz Gregor and Robert Krahn and Do Le Quoc and Christof Fetzer},
+  title = {{SinClave}: Hardware-assisted Singletons for {TEEs}},
+  booktitle = {Proceedings of the 24th International Middleware Conference on {ZZZ}},
+  year = {2023},
+  pages = {85--97},
+  note = {doi:10.1145/3590140.3629107}
+}
+
+@misc{gu2026session,
+  author = {Qi Gu and Wen-Mao Liu and Wei-Jing You and Yi-Fei Chen and Sheng-Fu Ma and Fo-Zhong Chen},
+  title = {Session Attestation for Unmodified {TLS} Services in Confidential Virtual Machines},
+  howpublished = {arXiv:2609.09668},
+  year = {2026}
+}
+
+@inproceedings{gudipati2026confidential,
+  author = {Satya Karteek Gudipati and Naveen Anand Mishra and Akbar Mohammed and Sambasiva Rao Akkisetti and Gopikanth Ankam and Sateeshkumar Ponugoti},
+  title = {Confidential and Attack-Resilient Edge {LLM} Serving for Multilingual Chatbots},
+  booktitle = {2026 {IEEE} 5th International Conference on {AI} in Cybersecurity ({ICAIC})},
+  year = {2026},
+  pages = {1--9},
+  note = {doi:10.1109/ICAIC67076.2026.11395808}
+}
+
+@inproceedings{guo2026janus,
+  author = {Qi Guo and Alice Dethise and Ruichuan Chen and Istemi Ekin Akkus and Ivica Rimac and Lieven Trappeniers},
+  title = {{JANUS}: Practical Load Balancing for Confidential Cloud Services},
+  booktitle = {Proceedings of the 2026 {ACM} {SIGOPS} Annual Technical Conference},
+  year = {2026},
+  pages = {922--937},
+  note = {doi:10.1145/3828523.3857052}
+}
+
+@inproceedings{hartono2024crisp,
+  author = {Ardhi Putra Pratama Hartono and Andrey Brito and Christof Fetzer},
+  title = {{CRISP}: Confidentiality, Rollback, and Integrity Storage Protection for Confidential Cloud-Native Computing},
+  booktitle = {2024 {IEEE} 17th International Conference on Cloud Computing ({CLOUD})},
+  year = {2024},
+  pages = {141--152},
+  note = {doi:10.1109/CLOUD62652.2024.00026}
+}
+
+@inproceedings{hassanshahi2025from,
+  author = {Behnaz Hassanshahi and Rohan Kollambalath and Trong Nhan Mai and Jagannathan Raman and Ian Chin Wang},
+  title = {From Hardware to Artifact: Trusted Software Builds with Remote Attestation},
+  booktitle = {Proceedings of the 2025 Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses},
+  year = {2025},
+  pages = {8--16},
+  note = {doi:10.1145/3733827.3765524}
+}
+
+@inproceedings{holmes2024severifast,
+  author = {Benjamin Holmes and Jason Waterman and Dan Williams},
+  title = {{SEVeriFast}: Minimizing the root of trust for fast startup of {SEV} {microVMs}},
+  booktitle = {Proceedings of the 29th {ACM} International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2},
+  year = {2024},
+  pages = {1045--1060},
+  note = {doi:10.1145/3620665.3640424}
+}
+
+@inproceedings{huang2026attest,
+  author = {Zhen Huang and Junhong Cheng and Yijia Ma and Guoxing Chen and Zhezhi He and Yan Meng and Mengmeng Zhou and Haojin Zhu},
+  title = {Attest the Whole, Verify Incrementally: Whole-Program Integrity via Lazy Verification in Trusted Execution Environments},
+  booktitle = {Proceedings of the 2026 {ACM} {SIGSAC} Conference on Computer and Communications Security},
+  year = {2026},
+  pages = {167--181},
+  note = {doi:10.1145/3830454.3846804}
+}
+
+@inproceedings{hugenroth2025attestable,
+  author = {Daniel Hugenroth and Mario Lins and René Mayrhofer and Alastair R. Beresford},
+  title = {Attestable Builds: Compiling Verifiable Binaries on Untrusted Systems using Trusted Execution Environments},
+  booktitle = {Proceedings of the 2025 {ACM} {SIGSAC} Conference on Computer and Communications Security},
+  year = {2025},
+  pages = {4514--4528},
+  note = {doi:10.1145/3719027.3765128}
+}
+
+@inproceedings{imamura2026attestable,
+  author = {Takuma Imamura},
+  title = {Attestable Audit: Property-Based Attestation for Proprietary Workloads without Artifact Disclosure},
+  booktitle = {Proceedings of the 15th International Workshop on Hardware and Architectural Support for Security and Privacy},
+  year = {2026},
+  pages = {52--60},
+  note = {doi:10.1145/3857307.3857308}
+}
+
+@misc{imamura2026bootstrapping,
+  author = {Takuma Imamura},
+  title = {Bootstrapping Mutual Attestation with Kleene's Second Recursion Theorem},
+  howpublished = {arXiv:2608.20671},
+  year = {2026}
+}
+
+@article{jamil2025leveraging,
+  author = {Jahanzeb Jamil},
+  title = {Leveraging Confidential Computing for Secure Multi-Party Analytics in the Public Cloud},
+  journal = {Scholars Journal of Engineering and Technology},
+  year = {2025},
+  volume = {13},
+  number = {11},
+  pages = {870--877},
+  note = {doi:10.36347/sjet.2025.v13i11.003}
+}
+
+@article{jarkas2026seed,
+  author = {Omar Jarkas and Ryan K L Ko and Naipeng Dong and Redowan Mahmud},
+  title = {{SEED}: A Minimal‑Footprint {TEE} Framework for Verifiable, Confidential Microservice Deployment},
+  journal = {Proceedings on Privacy Enhancing Technologies},
+  year = {2026},
+  volume = {2026},
+  number = {1},
+  pages = {411--425},
+  note = {doi:10.56553/popets-2026-0021}
+}
+
+@inproceedings{jeon2026carve,
+  author = {Hajeong Jeon and Johannes Lohmöller and Luca Hatz and Klaus Wehrle},
+  title = {{CARVE}: Container-Aware Runtime Verification Evidence for Confidential {VM} Attestation},
+  booktitle = {2026 {IEEE} 17th International Conference on Cloud Computing Technology and Science ({CloudCom})},
+  year = {2026},
+  pages = {581--588},
+  note = {doi:10.1109/CloudCom71355.2026.00082}
+}
+
+@misc{johnson2023parma,
+  author = {Matthew A. Johnson and Stavros Volos and Ken Gordon and S. T. Allen and Christoph M. Wintersteiger and S. Clebsch and John Starks and M. Costa},
+  title = {Parma: Confidential Containers via Attested Execution Policies},
+  howpublished = {arXiv:2302.03976},
+  year = {2023}
+}
+
+@article{johnson2024confidential,
+  author = {Matthew A. Johnson and Stavros Volos and Ken Gordon and Sean T. Allen and Christoph M. Wintersteiger and Sylvan Clebsch and John Starks and Manuel Costa},
+  title = {Confidential Container Groups},
+  journal = {Communications of the {ACM}},
+  year = {2024},
+  volume = {67},
+  number = {10},
+  pages = {40--49},
+  note = {doi:10.1145/3686261}
+}
+
+@misc{khan2026benchmarking,
+  author = {Daniyal Khan and Amean Asad and Ansgar Grunseid},
+  title = {Benchmarking Confidential Computing Performance on {NVIDIA} {Blackwell} {GPUs}},
+  howpublished = {arXiv:2608.26575},
+  year = {2026}
+}
+
+@inproceedings{kim2023cryonics,
+  author = {Seong-Joong Kim and Myoungsung You and Byung Joon Kim and Seungwon Shin},
+  title = {Cryonics: Trustworthy Function-as-a-Service using Snapshot-based Enclaves},
+  booktitle = {Proceedings of the 2023 {ACM} Symposium on Cloud Computing},
+  year = {2023},
+  pages = {528--543},
+  note = {doi:10.1145/3620678.3624789}
+}
+
+@misc{kumar2023constmig,
+  author = {Sandeep Kumar and Abhisek Panda and S. Sarangi},
+  title = {{ConstMig}: Enabling Secure Live Migration of Large {Intel} {SGX-based} applications},
+  howpublished = {arXiv:2311.06991},
+  year = {2023}
+}
+
+@inproceedings{kuvaiskii2024gramine,
+  author = {Dmitrii Kuvaiskii and Dimitrios Stavrakakis and Kailun Qin and Cedric Xing and Pramod Bhatotia and Mona Vij},
+  title = {{Gramine}-{TDX}: A Lightweight {OS} Kernel for Confidential {VMs}},
+  booktitle = {Proceedings of the 2024 on {ACM} {SIGSAC} Conference on Computer and Communications Security},
+  year = {2024},
+  pages = {4598--4612},
+  note = {doi:10.1145/3658644.3690323}
+}
+
+@misc{lee2024teemate,
+  author = {Chulmin Lee and Jaewon Hur and Sangho Lee and Byoungyoung Lee},
+  title = {{TEEMATE}: Fast and Efficient Confidential Container using Shared Enclave},
+  howpublished = {arXiv:2411.11423},
+  year = {2024}
+}
+
+@misc{lee2025characterization,
+  author = {Jonghytun Lee and Yongqin Wang and Rachit Rajat and M. Annavaram},
+  title = {Characterization of {GPU} {TEE} Overheads in Distributed Data Parallel {ML} Training},
+  howpublished = {arXiv:2501.11771},
+  year = {2025}
+}
+
+@inproceedings{lee2026flash,
+  author = {Jonghyun Lee and Taewoon Kang and Pratheek B and Yongqin Wang and Rachit Rajat and Mengyuan Li and Gunjae Koo and Daniel Wong and Murali Annavaram},
+  title = {{FLASH}: Fault-Led, Attested, Secure Hybrid-Key Checkpoint for Confidential {GPU}},
+  booktitle = {Proceedings of the 2026 {ACM} {SIGOPS} Annual Technical Conference},
+  year = {2026},
+  pages = {876--891},
+  note = {doi:10.1145/3828523.3857076}
+}
+
+@misc{li2024bridge,
+  author = {Meng-Yuan Li and Shashvat Srivastava and Mengjia Yan},
+  title = {Bridge the Future: High-Performance Networks in Confidential {VMs} without Trusted I/O devices},
+  howpublished = {arXiv:2403.03360},
+  year = {2024}
+}
+
+@misc{li2024confidential,
+  author = {Caihua Li and In Gim and Lin Zhong},
+  title = {Confidential Prompting: Privacy-preserving {LLM} Inference on Cloud},
+  howpublished = {arXiv:2409.19134},
+  year = {2024}
+}
+
+@inproceedings{li2026pyramid,
+  author = {Xiang Li and Weijie Liu and Fabing Li and Hongliang Tian and Zheli Liu and Shoumeng Yan and Mingyu Gao},
+  title = {Pyramid: A Secure, Resource-Efficient, and Pluggable {Kubernetes} for Multi-Tenancy},
+  booktitle = {Proceedings of the 21st European Conference on Computer Systems},
+  year = {2026},
+  pages = {311--327},
+  note = {doi:10.1145/3767295.3769324}
+}
+
+@article{liu2025characterizing,
+  author = {Weijie Liu and Hongbo Chen and Shuo Huai and Zhen Xu and Wenhao Wang and XiaoFeng Wang and Danfeng Zhang and Zhi Li and Haixu Tang and Zheli Liu},
+  title = {Characterizing Trust Boundary Vulnerabilities in {TEE} Container Systems: An Empirical Study},
+  journal = {Proceedings of the {ACM} on Software Engineering},
+  year = {2026},
+  volume = {3},
+  number = {FSE},
+  pages = {3439--3462},
+  note = {doi:10.1145/3808159}
+}
+
+@inproceedings{lu2024universally,
+  author = {Zhenghao Lu and Ding Ma and Lei Fan and Xiuzhen Chen and Yongshuai Duan and Jia Zhang},
+  title = {A Universally Composable Key Management System Using Trusted Hardware},
+  booktitle = {2024 {IEEE} 23rd International Conference on Trust, Security and Privacy in Computing and Communications ({TrustCom})},
+  year = {2024},
+  pages = {1681--1686},
+  note = {doi:10.1109/TrustCom63139.2024.00231}
+}
+
+@misc{lu2026arca,
+  author = {Di Lu and Mengna Sun and Qing-Wen Zhang and Yujia Liu and Jia Zhang and Xue-Wen Dong and Yu-Long Shen and Jian-Feng Ma},
+  title = {Arca: A Lightweight Confidential Container Architecture for Cloud-Native Environments},
+  howpublished = {arXiv:2601.01214},
+  year = {2026}
+}
+
+@misc{lu2026ebcc,
+  author = {Di Lu and Qing-Wen Zhang and Yujia Liu and Xue-Wen Dong and Yu-Long Shen and Zhiquan Liu and Jian-Feng Ma},
+  title = {{EBCC}: Enclave-Backed Confidential Containers via {OCI-Compatible} Runtime Integration},
+  howpublished = {arXiv:2605.13676},
+  year = {2026}
+}
+
+@article{mao2026towards,
+  author = {Jingkai Mao and Xiaolin Chang and Lin Li and Haoran Zhu and Junchao Fan},
+  title = {Towards Verifiable Trust Proof for Trusted Confidential Virtual Machines},
+  journal = {{IEEE} Transactions on Network Science and Engineering},
+  year = {2026},
+  volume = {13},
+  pages = {552--567},
+  note = {doi:10.1109/TNSE.2025.3584986}
+}
+
+@inproceedings{martinezibarra2025performance,
+  author = {Martínez Ibarra, Antonio and Julian James Stephen and González Vidal, Aurora and K. R. Jayaram and Skarmeta Gómez, Antonio Fernando},
+  title = {Performance of Confidential Computing {GPUs}},
+  booktitle = {2025 {IEEE} 45th International Conference on Distributed Computing Systems Workshops ({ICDCSW})},
+  year = {2025},
+  pages = {237--242},
+  note = {doi:10.1109/ICDCSW63273.2025.00046}
+}
+
+@article{misono2024confidential,
+  author = {Masanori Misono and Dimitrios Stavrakakis and Nuno Santos and Pramod Bhatotia},
+  title = {Confidential {VMs} Explained: An Empirical Analysis of {AMD} {SEV-SNP} and {Intel} {TDX}},
+  journal = {Proceedings of the {ACM} on Measurement and Analysis of Computing Systems},
+  year = {2024},
+  volume = {8},
+  number = {3},
+  pages = {1--42},
+  note = {doi:10.1145/3700418}
+}
+
+@inproceedings{mitrovic2026secure,
+  author = {Slavica Mitrović and Danko Miladinović and Pavle Vuletić},
+  title = {Secure Multi-party Computation with Confidential Virtual Machines and Full Disk Encryption},
+  booktitle = {2026 13th International Conference on Electrical, Electronic and Computing Engineering ({IcETRAN})},
+  year = {2026},
+  pages = {1--4},
+  note = {doi:10.1109/IcETRAN71739.2026.11727765}
+}
+
+@inproceedings{mittal2026confidential,
+  author = {Shilpi Mittal and Ankit Gupta},
+  title = {Confidential Computing with Attested Key Release for Zero-Trust Industrial Cyber-Physical Systems},
+  booktitle = {2026 6th International Conference on Electrical, Computer and Energy Technologies ({ICECET})},
+  year = {2026},
+  pages = {1--6},
+  note = {doi:10.1109/ICECET65726.2026.11632522}
+}
+
+@inproceedings{murtas2025confbench,
+  author = {Andrea De Murtas and Daniele Cono D’Elia and Giuseppe Antonio Di Luna and Pascal Felber and Leonardo Querzoni and Valerio Schiavoni},
+  title = {{ConfBench}: A Tool for Easy Evaluation of Confidential Virtual Machines},
+  booktitle = {2025 55th Annual {IEEE}/{IFIP} International Conference on Dependable Systems and Networks ({DSN})},
+  year = {2025},
+  pages = {279--288},
+  note = {doi:10.1109/DSN64029.2025.00038}
+}
+
+@inproceedings{nakai2025comprehensive,
+  author = {Itsuki Nakai and Takaaki Fukai and Takahiro Hirofuchi and Yukinori Sato},
+  title = {Comprehensive Performance Evaluation of Microservices on Confidential Containers in Mutli-access Edge Computing Environments},
+  booktitle = {2025 {IEEE} International Conference on Cloud Engineering ({IC2E})},
+  year = {2025},
+  pages = {94--104},
+  note = {doi:10.1109/IC2E65552.2025.00025}
+}
+
+@inproceedings{narayanan2023remote,
+  author = {Vikram Narayanan and Claudio Carvalho and Angelo Ruocco and Gheorghe Almasi and James Bottomley and Mengmei Ye and Tobin Feldman-Fitzthum and Daniele Buono and Hubertus Franke and Anton Burtsev},
+  title = {Remote attestation of confidential {VMs} using ephemeral {vTPMs}},
+  booktitle = {Annual Computer Security Applications Conference},
+  year = {2023},
+  pages = {732--743},
+  note = {doi:10.1145/3627106.3627112}
+}
+
+@inproceedings{nhat2026confidential,
+  author = {Ngoc Nhat Huyen Tran and Christof Fetzer},
+  title = {Confidential Key Management as a Service: Enhancing Availability and Isolation in Key Protection},
+  booktitle = {Proceedings of the 23rd International Conference on Security and Cryptography},
+  year = {2026},
+  pages = {529--540},
+  note = {doi:10.5220/0015056500004103}
+}
+
+@misc{niroula2026performance,
+  author = {Rikesh Niroula and Jianchen Shan and Xiao-Ning Ding},
+  title = {Performance Study of Serverless Workloads in Confidential Virtual Machines},
+  howpublished = {arXiv:2609.04478},
+  year = {2026}
+}
+
+@inproceedings{nono2025secure,
+  author = {Tomoharu Nono and Kenichi Kourai},
+  title = {Secure Monitoring of Confidential {VMs} with Isolated Agents},
+  booktitle = {Proceedings of the 18th {IEEE}/{ACM} International Conference on Utility and Cloud Computing},
+  year = {2025},
+  pages = {1--10},
+  note = {doi:10.1145/3773274.3774273}
+}
+
+@inproceedings{park2026empirical,
+  author = {Eunseong Park and Timo Thans and Vishnu Kumar Kalidasan and Qinghao Hu and Wenjie Xiong},
+  title = {An Empirical Study of {LLM} Serving in Confidential {GPUs}},
+  booktitle = {2026 {IEEE} International Symposium on Performance Analysis of Systems and Software ({ISPASS})},
+  year = {2026},
+  pages = {311--322},
+  note = {doi:10.1109/ISPASS69572.2026.00038}
+}
+
+@inproceedings{park2026scale,
+  author = {Joongun Park and Yongqin Wang and Huan Xu and Hanjiang Wu and Mengyuan Li and Tushar Krishna},
+  title = {{SCALE}: Tackling Communication Bottlenecks in Confidential Distributed Machine Learning},
+  booktitle = {2026 {IEEE} International Symposium on High Performance Computer Architecture ({HPCA})},
+  year = {2026},
+  pages = {1--14},
+  note = {doi:10.1109/HPCA68181.2026.11408582}
+}
+
+@inproceedings{pecholt2022cocotpm,
+  author = {Joana Pecholt and Sascha Wessel},
+  title = {{CoCoTPM}: Trusted Platform Modules for Virtual Machines in Confidential Computing Environments},
+  booktitle = {Proceedings of the 38th Annual Computer Security Applications Conference},
+  year = {2022},
+  pages = {989--998},
+  note = {doi:10.1145/3564625.3564648}
+}
+
+@inproceedings{pecholt2026cocorade,
+  author = {Joana Pecholt and Maximilian Peisl and Michael Weiß},
+  title = {{CoCoRADE}: Introducing Replay Protection for Data-at-Rest of Confidential Virtual Machines},
+  booktitle = {Proceedings of the {ACM} Asia Conference on Computer and Communications Security},
+  year = {2026},
+  pages = {561--576},
+  note = {doi:10.1145/3779208.3785385}
+}
+
+@inproceedings{pontes2023attesting,
+  author = {Davi Pontes and Fernando Silva and Eduardo Falcão and Andrey Brito},
+  title = {Attesting {AMD} {SEV-SNP} Virtual Machines with {SPIRE}},
+  booktitle = {12th Latin-American Symposium on Dependable and Secure Computing},
+  year = {2023},
+  pages = {1--10},
+  note = {doi:10.1145/3615366.3615419}
+}
+
+@article{pontes2024interoperable,
+  author = {Davi Pontes and Fernando Silva and Anderson Melo and Eduardo Falcão and Andrey Brito},
+  title = {Interoperable node integrity verification for confidential machines based on {AMD} {SEV-SNP}},
+  journal = {Journal of Internet Services and Applications},
+  year = {2024},
+  volume = {15},
+  number = {1},
+  pages = {179--193},
+  note = {doi:10.5753/jisa.2024.3905}
+}
+
+@inproceedings{pontes2024multi,
+  author = {Davi Pontes and Fernando Silva and Anderson Melo and Asm Asadujjaman and Eduardo Falcão and Andrey Brito and Carlos Filho},
+  title = {Multi-Platform and Vault-Free Attestation of Confidential {VMs}},
+  booktitle = {Proceedings of the 13th Latin-American Symposium on Dependable and Secure Computing},
+  year = {2024},
+  pages = {241--251},
+  note = {doi:10.1145/3697090.3698036}
+}
+
+@inproceedings{qiu2024price,
+  author = {Lina Qiu and Rebecca Taft and Alexander Shraer and George Kollios},
+  title = {The Price of Privacy: A Performance Study of Confidential Virtual Machines for Database Systems},
+  booktitle = {Proceedings of the 20th International Workshop on Data Management on New Hardware},
+  year = {2024},
+  pages = {1--8},
+  note = {doi:10.1145/3662010.3663440}
+}
+
+@article{ramcharan2025container,
+  author = {Harold Ramcharan},
+  title = {A Container-Based Approach to Zero-Trust Computing: Deploying a Secure Workload on an {Azure} Confidential {VM}},
+  journal = {International Journal of Computer Applications Technology and Research},
+  year = {2025},
+  note = {doi:10.7753/ijcatr1410.1013}
+}
+
+@misc{rezabek2025proof,
+  author = {Filip Rezabek and Moe Mahhouk and Andrew Miller and Stefan Genchev and Quintus Kilbourn and G. Carle and J. Passerat-Palmbach},
+  title = {Proof of Cloud: Data Center Execution Assurance for Confidential {VMs}},
+  howpublished = {arXiv:2510.12469},
+  year = {2025}
+}
+
+@misc{sabanic2025confidential,
+  author = {Patrick Sabanic and Masanori Misono and Teofil Bodea and Julian Pritzi and M. Hackl and Dimitrios Stavrakakis and Pramod Bhatotia},
+  title = {Confidential Serverless Computing},
+  howpublished = {arXiv:2504.21518},
+  year = {2025}
+}
+
+@article{sardar2024towards,
+  author = {Muhammad Usama Sardar and Arto Niemi and Hannes Tschofenig and Thomas Fossati},
+  title = {Towards Validation of {TLS} 1.3 Formal Model and Vulnerabilities in {Intel}’s {RA-TLS} Protocol},
+  journal = {{IEEE} Access},
+  year = {2024},
+  volume = {12},
+  pages = {173670--173685},
+  note = {doi:10.1109/ACCESS.2024.3497184}
+}
+
+@inproceedings{sardar2026identity,
+  author = {Muhammad Usama Sardar and Mariam Moustafa and Tuomas Aura},
+  title = {Identity Crisis in Confidential Computing: Formal Analysis of Attested {TLS}},
+  booktitle = {Proceedings of the {ACM} Asia Conference on Computer and Communications Security},
+  year = {2026},
+  pages = {547--560},
+  note = {doi:10.1145/3779208.3785387}
+}
+
+@misc{schambach2026enclavex,
+  author = {Robert Schambach and Quoc Do Le and Sergei Arnautov and C. Fetzer},
+  title = {{EnclaveX}: End-to-End Confidential {AI} with {CPU}/{GPU} {TEEs}},
+  howpublished = {arXiv:2606.31408},
+  year = {2026}
+}
+
+@inproceedings{scopelliti2024understanding,
+  author = {Gianluca Scopelliti and Christoph Baumann and Jan Tobias Mühlberg},
+  title = {Understanding Trust Relationships in Cloud-Based Confidential Computing},
+  booktitle = {2024 {IEEE} European Symposium on Security and Privacy Workshops ({EuroS}\&{PW})},
+  year = {2024},
+  pages = {169--176},
+  note = {doi:10.1109/EuroSPW61312.2024.00023}
+}
+
+@inproceedings{segarra2024serverless,
+  author = {Carlos Segarra and Tobin Feldman-Fitzthum and Daniele Buono and Peter Pietzuch},
+  title = {Serverless Confidential Containers: Challenges and Opportunities},
+  booktitle = {Proceedings of the 2nd Workshop on {SErverless} Systems, Applications and {MEthodologies}},
+  year = {2024},
+  pages = {32--40},
+  note = {doi:10.1145/3642977.3652097}
+}
+
+@article{shang2024ccxtrust,
+  author = {Ketong Shang and Jiangnan Lin and Yu Qin and Muyan Shen and Hongzhan Ma and Wei Feng and Dengguo Feng and Guoliang Yang},
+  title = {{CCxTrust}: Confidential Computing Platform Based on {TEE} and {TPM} Collaborative Trust},
+  journal = {{IEEE} Transactions on Dependable and Secure Computing},
+  year = {2026},
+  pages = {1--17},
+  note = {doi:10.1109/TDSC.2026.3759635}
+}
+
+@misc{sinaki2026trustmee,
+  author = {Parsa Sadri Sinaki and Z. Ahmad and Wentao Xie and Merlijn Sebrechts and Jimmy Kjällman and Lachlan J. Gunn},
+  title = {{TrustMee}: Self-Verifying Remote Attestation Evidence},
+  howpublished = {arXiv:2602.13148},
+  year = {2026}
+}
+
+@misc{sommer2026store,
+  author = {Thore Sommer and Masanori Misono and Dimitrios Stavrakakis and Pramod Bhatotia},
+  title = {{CVM-Store}: A Secure Storage System for Confidential Virtual Machines},
+  howpublished = {arXiv:2610.34560},
+  year = {2026}
+}
+
+@inproceedings{su2026trustweave,
+  author = {Jianchang Su and Wenhui Zhang and Yifan Zhang and Kexin Chu and Hao Guo and Youyou Lu and Wei Zhang},
+  title = {{TrustWeave}: Integrity Measurement and Attestation For Multi-Cloud {LLMs}},
+  booktitle = {Proceedings of the 21st European Conference on Computer Systems},
+  year = {2026},
+  pages = {641--656},
+  note = {doi:10.1145/3767295.3803586}
+}
+
+@inproceedings{tan2024pipellm,
+  author = {Yifan Tan and Cheng Tan and Zeyu Mi and Haibo Chen},
+  title = {{PipeLLM}: Fast and Confidential Large Language Model Services with Speculative Pipelined Encryption},
+  booktitle = {Proceedings of the 30th {ACM} International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 1},
+  year = {2025},
+  pages = {843--857},
+  note = {doi:10.1145/3669940.3707224}
+}
+
+@misc{tian2024sras,
+  author = {{Li-qin} Tian and Yu Shen and Zhiqiang Li},
+  title = {{SRAS}: Self-governed Remote Attestation Scheme for Multi-party Collaboration},
+  howpublished = {arXiv:2407.03745},
+  year = {2024}
+}
+
+@inproceedings{uesugi2026secure,
+  author = {Kanta Uesugi and Kenichi Kourai},
+  title = {Secure and Efficient Monitoring of Confidential {VMs} Using Programmable Read-ahead with {eBPF}},
+  booktitle = {2026 {IEEE} 19th International Conference on Cloud Computing ({CLOUD})},
+  year = {2026},
+  pages = {493--499},
+  note = {doi:10.1109/CLOUD72782.2026.00047}
+}
+
+@article{vaidyanathan2025latency,
+  author = {Sivaramakrishnan Vaidyanathan},
+  title = {Latency vs. Privacy: A Theoretical Architecture for Pre-Warmed Trusted Execution Environments in Real-Time Bidding},
+  journal = {Computer Fraud and Security},
+  year = {2025},
+  pages = {2055--2061},
+  note = {doi:10.52710/cfs.859}
+}
+
+@inproceedings{valdez2024crossing,
+  author = {Enriquillo Valdez and Salman Ahmed and Zhongshu Gu and Christophe de Dinechin and Pau-Chen Cheng and Hani Jamjoom},
+  title = {Crossing Shifted Moats: Replacing Old Bridges with New Tunnels to Confidential Containers},
+  booktitle = {Proceedings of the 2024 on {ACM} {SIGSAC} Conference on Computer and Communications Security},
+  year = {2024},
+  pages = {1390--1404},
+  note = {doi:10.1145/3658644.3670352}
+}
+
+@misc{wang2024fastrack,
+  author = {Yongqin Wang and Rachit Rajat and Jonghyun Lee and Tingting Tang and M. Annavaram},
+  title = {Fastrack: Fast {IO} for Secure {ML} using {GPU} {TEEs}},
+  howpublished = {arXiv:2410.15240},
+  year = {2024}
+}
+
+@misc{wang2026benchmarking,
+  author = {Wei Wang and Abdul Hyee Waqas and Burns Smith},
+  title = {Benchmarking Confidential {GPU} Inference on {NVIDIA} H100 under {Intel} {TDX}},
+  howpublished = {arXiv:2607.19353},
+  year = {2026}
+}
+
+@inproceedings{wei2026optimizing,
+  author = {Hao-Jung Wei and Shih-Wei Li},
+  title = {Optimizing Launch Latency for Confidential {VMs} with Device Passthrough in the {Linux} {KVM} Hypervisor},
+  booktitle = {Proceedings of the 9th Workshop on System Software for Trusted Execution},
+  year = {2026},
+  pages = {26--32},
+  note = {doi:10.1145/3805690.3805730}
+}
+
+@inproceedings{wilde2026they,
+  author = {Annika Wilde and Marco Gutfleisch and Felix Reichmann and Anirban Chakraborty and Yuval Yarom and M. Angela Sasse and Ghassan Karame},
+  title = {``{T}hey don't care about this'': A Systematic Study of {TEE} Build Reproducibility in the Wild},
+  booktitle = {Proceedings of the 2026 {ACM} {SIGSAC} Conference on Computer and Communications Security},
+  year = {2026},
+  pages = {3789--3803},
+  note = {doi:10.1145/3830454.3846792}
+}
+
+@inproceedings{wilke2024snpguard,
+  author = {Luca Wilke and Gianluca Scopelliti},
+  title = {{SNPGuard}: Remote Attestation of {SEV-SNP} {VMs} Using Open Source Tools},
+  booktitle = {2024 {IEEE} European Symposium on Security and Privacy Workshops ({EuroS}\&{PW})},
+  year = {2024},
+  pages = {193--198},
+  note = {doi:10.1109/EuroSPW61312.2024.00026}
+}
+
+@misc{xu2026hiperfcc,
+  author = {Hao-Xuan Xu and Shao-Yu Wang and Ming-Hao Lin and Bei-Jie Liu and Po-Tung Yu and Yongqin Wang and V. Ulitzsch and Seo Jin Park and M. Annavaram and Meng-Yuan Li},
+  title = {{HiPerfCC-KVCache}: Accelerating Confidential {LLM} Serving with Hierarchical {KV} Caching},
+  howpublished = {arXiv:2611.28702},
+  year = {2026}
+}
+
+@inproceedings{yan2023performance,
+  author = {Mingjie Yan and Kartik Gopalan},
+  title = {Performance Overheads of Confidential Virtual Machines},
+  booktitle = {2023 31st International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems ({MASCOTS})},
+  year = {2023},
+  pages = {1--8},
+  note = {doi:10.1109/MASCOTS59514.2023.10387607}
+}
+
+@inproceedings{yan2026worksetenclave,
+  author = {Xiaolong Yan and Qihang Zhou and Zisen Wan and Feifan Qian and Wentao Yao and Weijuan Zhang and Xiaoqi Jia},
+  title = {{WorksetEnclave}: Towards Optimizing Cold Starts in Confidential Serverless with Workset-Based Enclave Restore},
+  booktitle = {Proceedings of the 31st {ACM} International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2},
+  year = {2026},
+  pages = {2249--2263},
+  note = {doi:10.1145/3779212.3790249}
+}
+
+@inproceedings{yang2025dissecting,
+  author = {Yang Yang and Mohammad Sonji and Adwait Jog},
+  title = {Dissecting Performance Overheads of Confidential Computing on {GPU-based} Systems},
+  booktitle = {2025 {IEEE} International Symposium on Performance Analysis of Systems and Software ({ISPASS})},
+  year = {2025},
+  pages = {1--16},
+  note = {doi:10.1109/ISPASS64960.2025.00020}
+}
+
+@article{yang2026designing,
+  author = {Fang-Jie Yang and Tse-Wei Lin and Shih-Wei Li},
+  title = {Designing and Evaluating Live Migration of Confidential Virtual Machines for Commodity {Arm} {CCA-Based} Platforms},
+  journal = {{IEEE} Transactions on Computers},
+  year = {2026},
+  volume = {75},
+  number = {5},
+  pages = {2050--2063},
+  note = {doi:10.1109/TC.2026.3666790}
+}
+
+@misc{yang2026implement,
+  author = {Yang Yang and Kevin Wang and Yu Luo and Hang Yin and Jie Cai and Shunfan Zhou and Wenfeng Wang},
+  title = {Implement {Kubernetes} Pod-Level Remote Attestation for Confidential Workloads on dstack},
+  howpublished = {arXiv:2606.03323},
+  year = {2026}
+}
+
+@inproceedings{yang2026pinpointing,
+  author = {Yang Yang and Adwait Jog},
+  title = {LÆGIS: Pinpointing and Addressing Performance Overheads of {GPU-Based} Confidential Computing},
+  booktitle = {2026 {ACM}/{IEEE} 53rd Annual International Symposium on Computer Architecture ({ISCA})},
+  year = {2026},
+  pages = {465--481},
+  note = {doi:10.1109/ISCA66397.2026.00046}
+}
+
+@inproceedings{ye2023free,
+  author = {Mengmei Ye and Angelo Ruocco and Daniele Buono and James Bottomley and Hubertus Franke},
+  title = {Free the Turtles: Removing Nested Virtualization for Performance and Confidentiality in the Cloud},
+  booktitle = {2023 {IEEE} 16th International Conference on Cloud Computing ({CLOUD})},
+  year = {2023},
+  pages = {275--281},
+  note = {doi:10.1109/CLOUD60044.2023.00039}
+}
+
+@misc{yin2026serialized,
+  author = {Hang Yin and Kevin Wang},
+  title = {The Serialized Bridge: Understanding and Recovering {LLM} Serving Performance under {Blackwell} {GPU} Confidential Computing},
+  howpublished = {arXiv:2606.23969},
+  year = {2026}
+}
+
+@article{zhao2023reusable,
+  author = {Shi-Xuan Zhao and Pinshen Xu and Guoxing Chen and Mengya Zhang and Yinqian Zhang and Zhi-Qiang Lin},
+  title = {Reusable Enclaves for Confidential Serverless Computing},
+  journal = {{USENIX} Security Symposium},
+  year = {2023}
+}
+
+@misc{zhao2024ditto,
+  author = {Shi-Xuan Zhao and Meng-Yuan Li and Mengjia Yan and Zhi-Qiang Lin},
+  title = {Ditto: Elastic Confidential {VMs} with Secure and Dynamic {CPU} Scaling},
+  howpublished = {arXiv:2409.15542},
+  year = {2024}
+}
+
+@misc{zhu2024confidential,
+  author = {Jian-Wei Zhu and Hang Yin and Peng Deng and A. Almeida and Shunfan Zhou},
+  title = {Confidential Computing on {NVIDIA} {Hopper} {GPUs}: A Performance Benchmark Study},
+  howpublished = {arXiv:2409.03992},
+  year = {2024}
 }

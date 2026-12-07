@@ -1,0 +1,257 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Usa o suporte clássico (texlive-lang-portuguese) se existir; senão, o locale .ini do babel.
+\IfFileExists{portuges.ldf}{\usepackage[brazilian]{babel}}{\usepackage{babel}\babelprovide[import,main]{brazilian}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{secoes/numeros}
+
+\newcommand{\cF}{$\bullet$}   % cobertura completa
+\newcommand{\cP}{$\circ$}     % cobertura parcial
+\newcommand{\cN}{--}          % não coberto
+
+\sloppy
+
+\title{Provisionamento e Operação de Infraestrutura para Computação\\
+Confidencial Aplicada a LLMs: uma Revisão Sistemática da Literatura}
+
+\author{Raisson Adrian Grangeiro Souto\inst{1}}
+
+\address{Programa de Pós-Graduação em Ciência da Computação (PPGCC)\\
+  Universidade Federal de Campina Grande (UFCG) -- Campina Grande, PB -- Brasil
+  \email{raisson.souto@copin.ufcg.edu.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  Confidential computing protects data in use with hardware Trusted
+  Execution Environments (TEEs), and confidential GPUs now make it
+  applicable to Large Language Models (LLMs). The hardware guarantee,
+  however, only becomes a secure service through provisioning and
+  operation: orchestration, remote attestation, secret release and
+  CPU--GPU trust composition. This paper presents a systematic literature
+  review of \nIncluded{} primary studies (2022--2026) retrieved with
+  explicit, validated search strings, compared against \nRel{} existing
+  reviews, with documented duplicate removal and an assessment of quality
+  and bias. Results show that costs concentrate on the I/O path and
+  startup rather than on TEE compute, that attestation sits on the
+  critical startup path while reference-value management, TCB updates and
+  verifier availability remain unstudied, and that confidential LLM
+  serving overheads range over two orders of magnitude depending on
+  configuration. Most evaluations are single-node and rely on a single GPU
+  vendor.
+\end{abstract}
+
+\begin{resumo}
+  A computação confidencial protege dados em uso por meio de
+  \emph{Trusted Execution Environments} (TEEs) de hardware, e GPUs
+  confidenciais a tornam aplicável a Modelos de Linguagem de Grande Porte
+  (LLMs). A garantia do hardware, porém, só se converte em serviço seguro
+  por meio do provisionamento e da operação: orquestração,
+  \emph{attestation} remota, liberação de segredos e composição da
+  confiança entre CPU e GPU. Este artigo apresenta uma revisão sistemática
+  de \nIncluded{} estudos primários (2022--2026), recuperados com strings
+  de busca explícitas e validadas, comparada a \nRel{} revisões
+  existentes, com remoção documentada de duplicatas e avaliação de
+  qualidade e de vieses. Os resultados mostram que o custo se concentra no
+  caminho de E/S e na inicialização, e não na computação no TEE; que a
+  \emph{attestation} está no caminho crítico de inicialização, enquanto a
+  gestão de valores de referência, a atualização de TCB e a
+  disponibilidade de verificadores seguem sem estudo; e que o
+  \emph{overhead} da inferência confidencial de LLMs varia em duas ordens
+  de grandeza conforme a configuração. A maioria das avaliações usa um
+  único nó e um único fornecedor de GPU.
+\end{resumo}
+
+%==========================================================================
+\section{Introdução}\label{sec:intro}
+
+Modelos de linguagem de grande porte (\emph{Large Language Models}, LLMs)
+são consumidos majoritariamente como serviço: o usuário envia
+\emph{prompts} a uma API hospedada em nuvem, e o provedor executa a
+inferência em aceleradores compartilhados. Esse arranjo concentra em uma
+mesma infraestrutura três ativos de partes distintas --- os pesos do
+modelo, os \emph{prompts} com seus documentos de contexto e as respostas
+geradas --- e os mecanismos convencionais de proteção (criptografia em
+repouso e em trânsito, controle de acesso, isolamento por hipervisor) não
+os protegem \emph{durante o uso}: o operador da nuvem ou um hipervisor
+comprometido continua capaz de ler a memória em que eles residem.
+
+A computação confidencial ataca essa lacuna com \emph{Trusted Execution
+Environments} (TEEs) implementados em hardware, que isolam a carga de
+trabalho do software privilegiado do hospedeiro e permitem a uma parte
+remota verificar, por \emph{attestation}, qual código está em execução
+antes de lhe confiar segredos. A tecnologia evoluiu de enclaves em nível
+de processo (Intel SGX) para máquinas virtuais confidenciais
+(\emph{Confidential VMs}, CVMs) baseadas em AMD SEV-SNP e Intel TDX e,
+mais recentemente, para GPUs com modo confidencial, como a NVIDIA
+H100~\cite{dhanuskodi2023gpus} --- etapa que torna viável a inferência
+confidencial de LLMs.
+
+A proteção oferecida pelo hardware, entretanto, não se converte
+automaticamente em um serviço seguro. Para operar uma carga confidencial
+em produção é preciso provisionar nós com suporte a TEE, construir imagens
+com medições reprodutíveis, manter valores de referência atualizados a
+cada atualização de firmware, operar serviços de verificação e de
+liberação de chaves, integrar tudo isso a orquestradores como o
+Kubernetes e, no caso de LLMs, compor a confiança entre CPU e GPU. A
+computação confidencial, portanto, desloca boa parte da complexidade de
+segurança para o \emph{provisionamento} e a \emph{operação} da
+infraestrutura --- justamente os temas desta disciplina.
+
+As revisões existentes sobre computação confidencial para aprendizado de
+máquina e LLMs concentram-se em arquiteturas de TEE, ameaças e desempenho
+de inferência (Seção~\ref{sec:relacionados}); a mais próxima deste
+trabalho examina a relação entre alegações de segurança e evidências de
+desempenho em inferência de LLMs sobre TEEs~\cite{diaz2026security}.
+Nenhuma delas tem como objeto o ciclo de vida operacional dessa
+infraestrutura. Este artigo preenche essa lacuna com uma revisão
+sistemática da literatura guiada por três questões de pesquisa:
+
+\begin{itemize}
+  \item \textbf{QP1:} Como VMs, containers e \emph{clusters} confidenciais
+    são provisionados e orquestrados, e quais custos de desempenho e de
+    operação essas abordagens impõem?
+  \item \textbf{QP2:} Como a \emph{attestation} remota e a liberação de
+    segredos são integradas ao ciclo de vida de implantação, e quais
+    desafios operacionais introduzem?
+  \item \textbf{QP3:} Quais requisitos a inferência de LLMs e as cargas de
+    aprendizado de máquina em GPU sobre TEEs impõem à infraestrutura?
+\end{itemize}
+
+As contribuições são: (i) um protocolo de busca reprodutível, com strings
+explícitas, validadas contra um conjunto de controle e publicadas junto
+com os resultados brutos e as decisões de triagem; (ii) a comparação com
+\nRel{} estudos secundários, evidenciando o que cada um cobre;
+(iii) a síntese dos estudos primários incluídos, organizada pelas
+três questões de pesquisa; (iv) uma avaliação de qualidade e de vieses do
+corpus; e (v) uma agenda de lacunas do ponto de vista de quem provisiona e
+opera a infraestrutura.
+
+O restante do artigo está organizado assim: a
+Seção~\ref{sec:fundamentacao} apresenta os conceitos necessários; a
+Seção~\ref{sec:relacionados} compara este trabalho com as revisões
+existentes; a Seção~\ref{sec:metodologia} descreve o protocolo; a
+Seção~\ref{sec:resultados} apresenta e discute os resultados; a
+Seção~\ref{sec:vies} avalia vieses e ameaças à validade; e a
+Seção~\ref{sec:conclusao} conclui.
+
+%==========================================================================
+\section{Fundamentação Teórica}\label{sec:fundamentacao}
+
+\subsection{Trusted Execution Environments}
+
+Um TEE é um ambiente de execução cuja confidencialidade e integridade são
+garantidas pelo hardware mesmo diante de software privilegiado
+comprometido. Em processadores de servidor, as garantias combinam
+criptografia de memória com chaves inacessíveis ao software, controle de
+acesso que impede o hospedeiro de mapear ou remapear a memória protegida
+e \emph{medição} do estado inicial do ambiente, base da
+\emph{attestation}. O conjunto de componentes nos quais é preciso confiar
+compõe a base computacional confiável (\emph{Trusted Computing Base},
+TCB).
+
+O Intel SGX introduziu o \emph{enclave}, uma região do espaço de
+endereçamento de um processo protegida inclusive contra o
+kernel~\cite{costan2016sgx}. O TCB é mínimo, mas a aplicação precisa ser
+particionada ou executada sobre um \emph{runtime} que intermedeie as
+chamadas de sistema, como SCONE~\cite{arnautov2016scone} e
+Gramine~\cite{tsai2017graphene}. As CVMs adotam uma unidade de isolamento
+maior: a máquina virtual inteira. No AMD SEV-SNP, cada VM tem a memória
+cifrada com chave própria, e a tabela \emph{Reverse Map} impede que o
+hipervisor remapeie suas páginas~\cite{amd2020snp}; no Intel TDX, os
+\emph{Trust Domains} são gerenciados por um módulo assinado pela Intel,
+que media a interação com o hipervisor~\cite{cheng2024tdx}. Em ambos, o
+hipervisor sai do TCB, mas firmware virtual, kernel e espaço de usuário
+do convidado passam a integrá-lo: as CVMs permitem migrar cargas sem
+modificação (\emph{lift-and-shift}) ao preço de um TCB bem maior que o de
+um enclave. Nenhuma das tecnologias protege, por si só, contra todos os
+canais laterais ou contra negação de serviço pelo hospedeiro.
+
+\subsection{Attestation Remota}
+
+A arquitetura RATS do IETF~\cite{rfc9334} define os papéis envolvidos. O
+\emph{Attester} produz \emph{evidências} --- no caso de TEEs, um
+relatório assinado pelo hardware com as medições do ambiente e um campo
+livre que vincula a evidência a uma chave ou \emph{nonce}. O
+\emph{Verifier} avalia a evidência contra \emph{endossos} (a cadeia de
+certificados do fabricante) e \emph{valores de referência} (as medições
+aceitáveis) e emite um \emph{resultado}, com base no qual a \emph{Relying
+Party} decide liberar ou não um recurso. No SGX e no TDX, as
+\emph{quotes} são verificadas pela infraestrutura DCAP da Intel,
+normalmente com um \emph{cache} local de colaterais (PCCS); no SEV-SNP, o
+relatório é assinado com uma chave derivada da versão de TCB (VCEK),
+certificada pela AMD. Em CVMs, a medição de lançamento cobre apenas o
+firmware inicial; estendê-la a kernel, \emph{initrd} e linha de comando
+exige \emph{measured boot}, registradores de medição adicionais ou um
+vTPM dentro da fronteira confidencial.
+
+A principal aplicação prática é a liberação condicional de segredos: um
+\emph{Key Broker Service} (KBS) entrega chaves de disco, credenciais ou
+chaves de modelos apenas a ambientes cuja evidência satisfaz uma
+política. É isso que torna a \emph{attestation} um problema de operação:
+valores de referência mudam a cada imagem, atualização de firmware ou
+recuperação de TCB; colaterais precisam estar disponíveis; e o
+\emph{Verifier} e o KBS tornam-se componentes críticos cuja
+disponibilidade condiciona toda a carga confidencial.
+
+\subsection{Orquestração de Cargas Confidenciais}
+
+Sob o modelo de ameaças da computação confidencial, o plano de controle
+do Kubernetes e o \emph{kubelet} são não confiáveis, pois podem alterar
+imagens, variáveis de ambiente, volumes e comandos dos \emph{pods}. Três
+modelos de implantação decorrem de onde se traça a fronteira de
+confiança. No primeiro, os \emph{nós} são CVMs: é a opção de menor
+atrito, mas protege apenas contra o hipervisor do provedor, mantendo
+\emph{kubelet}, \emph{runtime} e demais \emph{pods} no TCB. No segundo,
+cada \emph{pod} executa em uma CVM própria: o projeto Confidential
+Containers~\cite{coco} implementa esse modelo sobre Kata
+Containers~\cite{kata}, baixando e verificando imagens dentro do
+convidado, restringindo por política as operações que o hospedeiro pode
+solicitar e obtendo segredos de um KBS mediante \emph{attestation}. No
+terceiro, containers executam em enclaves SGX, com TCB
+reduzido~\cite{arnautov2016scone}.
+
+\subsection{GPUs Confidenciais}
+
+Na inferência de LLMs, pesos, ativações e o \emph{cache} chave-valor
+residem na memória da GPU, de modo que proteger apenas a CPU é
+insuficiente. No modo confidencial da NVIDIA H100, a GPU tem raiz de
+confiança própria, executa apenas firmware autenticado, bloqueia o acesso
+do hospedeiro a uma região protegida da memória e emite relatórios de
+\emph{attestation} assinados por uma chave de dispositivo certificada pelo
+fabricante~\cite{dhanuskodi2023gpus}. Como a CVM não expõe sua memória
+privada ao DMA do dispositivo, as transferências entre CPU e GPU passam
+por \emph{buffers} em memória compartilhada, cifrados e autenticados por
+uma sessão entre o \emph{driver} no convidado e a GPU. A fronteira de
+confiança passa a abranger CPU e GPU e exige \emph{attestation composta}:
+a \emph{Relying Party} deve verificar ambas, e o vínculo entre elas, antes
+de liberar os pesos do modelo.
+
+\input{secoes/relacionados}
+
+\input{secoes/metodologia}
+
+\input{secoes/resultados}
+
+\input{secoes/vies}
+
+\input{secoes/conclusao}
+
+\bibliographystyle{sbc}
+\bibliography{references}
+
+\end{document}

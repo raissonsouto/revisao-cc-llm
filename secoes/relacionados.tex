@@ -1,0 +1,69 @@
+%==========================================================================
+\section{Trabalhos Relacionados}\label{sec:relacionados}
+
+A string R (Seção~\ref{sec:metodologia}) recuperou \nR{} estudos
+secundários; após a leitura de título e resumo, foram selecionados os que
+tratam de computação confidencial em servidores ou nuvem com foco em
+plataformas, orquestração, \emph{attestation}, aceleradores ou
+aprendizado de máquina, descartando revisões de segurança de TEEs móveis,
+de ataques microarquiteturais e de privacidade em geral, nas quais o TEE é
+um entre muitos mecanismos. Somou-se um survey da IACR sem resumo no
+índice, identificado na busca exploratória~\cite{andreoletti2026ppllm},
+totalizando \nRel{} revisões. A cobertura de cada uma foi avaliada no
+texto completo, quando acessível, segundo sete dimensões que correspondem
+às questões desta revisão (Tabela~\ref{tab:relacionados}).
+
+\input{secoes/tab_relacionados}
+
+Três grupos se destacam. O primeiro sistematiza as \emph{plataformas}:
+mecanismos de TEEs de hardware~\cite{schneider2022hardware}, escolhas de
+projeto e armadilhas de TEEs de servidor~\cite{li2024understanding}, a
+comparação entre SEV, CCA, PEF e TDX~\cite{guanciale2022confidential}, as
+limitações para computação de alto desempenho~\cite{akram2022limitations}
+e as camadas de abstração que facilitam a adoção, incluindo
+Confidential Containers~\cite{michaud2025abstraction}. Esses trabalhos
+tratam a orquestração e a \emph{attestation} como propriedades das
+plataformas, e não como processos a operar. O segundo grupo cobre
+\emph{aprendizado de máquina e aceleradores}: execução de redes neurais em
+enclaves~\cite{babar2023trusted}, ML com computação
+confidencial~\cite{mo2022machine}, computação segura com
+TEEs~\cite{li2023survey}, a continuidade borda--nuvem~\cite{zobaed2023confidential},
+TEEs de GPU~\cite{wang2024confidential,chaudhuri2025secured} e de
+aceleradores em geral~\cite{wang2026analysis}. O terceiro, mais recente,
+trata de \emph{LLMs}: sistemas heterogêneos para
+LLMs~\cite{lan2025heterogeneous}, inferência privada comparando TEEs e
+criptografia~\cite{andreoletti2026ppllm}, agentes~\cite{forough2026when}
+e a revisão de Díaz et al.~\cite{diaz2026security}.
+
+Esta última é a mais próxima deste trabalho e a única, junto com a SoK de
+aceleradores~\cite{wang2026analysis}, com protocolo sistemático explícito.
+Ela seguiu o PRISMA 2020 sobre Scopus e Web of Science, incluiu 32 relatos
+de 2024--2026 e examinou se as alegações de segurança correspondem às
+configurações em que o desempenho foi medido, concluindo que não existe um
+``\emph{overhead} de TEE'' universal. Três diferenças a separam desta
+revisão. Primeiro, o objeto: lá, a inferência de LLMs; aqui, a
+infraestrutura que a sustenta, incluindo orquestração e
+\emph{attestation}, que não são específicas de LLMs mas condicionam
+qualquer implantação. A própria revisão de Díaz et al. não sintetiza
+Kubernetes nem Confidential Containers e trata a \emph{attestation} apenas
+como item de relato das medições, sem analisar verificadores, serviços de
+chaves ou liberação de segredos. Segundo, a maturidade: dos 32 relatos,
+nenhum descreve implantação em produção (21 laboratoriais, 7 protótipos, 3
+simulações e 1 piloto), o que os autores reconhecem limitar a
+generalização operacional. Terceiro, a cobertura: a exclusão de
+\emph{preprints} deixa de fora boa parte dos sistemas de 2025--2026, que
+aqui são incluídos, identificados e ponderados na avaliação de viés.
+
+A Tabela~\ref{tab:relacionados} evidencia a lacuna que justifica esta
+revisão: orquestração e \emph{attestation} operacional têm cobertura
+completa apenas em revisões que não tratam de LLMs, e LLMs têm cobertura
+completa apenas em revisões que não tratam de orquestração; nenhuma
+revisão cobre por completo o ciclo de vida operacional --- atualização de
+TCB e valores de referência, construção de imagens com medições
+reprodutíveis, CI/CD, observabilidade e custo. Esta revisão se diferencia
+por (i) adotar a perspectiva de quem provisiona e opera a infraestrutura;
+(ii) reunir, sob um mesmo protocolo, as três camadas de que um serviço
+confidencial de LLM depende --- plataforma e orquestração, \emph{attestation}
+e segredos, e aceleradores; e (iii) publicar as strings, os resultados
+brutos e as decisões de triagem, de modo que a busca possa ser repetida e
+atualizada.

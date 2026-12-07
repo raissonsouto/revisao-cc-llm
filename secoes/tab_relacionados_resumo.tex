@@ -1,0 +1,43 @@
+% Gerado por protocolo/stats.py
+\begin{table}[ht]
+\centering
+\caption{Quais temas desta revisão as 18 revisões existentes cobrem. \cF{} seção dedicada ao tema, \cP{} menção breve, \cN{} não aborda.}\label{tab:relacionados}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}l*{7}{c}@{}}
+\toprule
+\textbf{Revisão} & \shortstack{CVMs e\\plataformas} & \shortstack{Orques-\\tração} & \shortstack{Atestação\\e segredos} & \shortstack{GPUs e\\aceleradores} & \shortstack{LLMs} & \shortstack{Dados de\\desempenho} & \shortstack{Ciclo de vida\\operacional} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Revisões não sistemáticas sobre plataformas de TEE}} \\
+SoK: limitações da computação confidencial & \cP & \cP & \cN & \cP & \cN & \cN & \cP \\
+Abstração de TEEs & \cF & \cF & \cP & \cP & \cN & \cN & \cP \\
+SoK: Confidential Quartet & \cF & \cP & \cP & \cN & \cN & \cN & \cP \\
+SoK: escolhas de projeto de TEEs & \cF & \cN & \cP & \cP & \cN & \cN & \cN \\
+SoK: uso de TEEs & \cP & \cF & \cP & \cP & \cN & \cP & \cN \\
+SoK: TEEs com suporte de hardware & \cF & \cN & \cP & \cP & \cN & \cN & \cN \\
+Panorama da computação confidencial & \cP & \cP & \cP & \cP & \cN & \cN & \cP \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Revisões não sistemáticas sobre ML e aceleradores}} \\
+Computação confidencial em CPU-GPU & \cP & \cN & \cN & \cF & \cN & \cP & \cN \\
+Computação confidencial da borda à nuvem & \cP & \cF & \cP & \cP & \cN & \cP & \cP \\
+ML seguro em GPU & \cN & \cN & \cN & \cF & \cP & \cN & \cN \\
+ML com computação confidencial & \cP & \cP & \cP & \cP & \cN & \cP & \cP \\
+Execução confiável de redes neurais & \cN & \cN & \cN & \cP & \cN & \cN & \cN \\
+Computação segura com TEEs & \cN & \cN & \cN & \cP & \cN & \cF & \cN \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Revisões não sistemáticas sobre LLMs e agentes}} \\
+Agentes e segredos & \cF & \cP & \cP & \cF & \cF & \cP & \cP \\
+CPU e GPU confidenciais para LLMs & \cP & \cP & \cP & \cF & \cF & \cP & \cN \\
+Inferência privada de LLMs & \cP & \cP & \cP & \cP & \cF & \cP & \cP \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Revisões sistemáticas}} \\
+SoK: TEEs para aceleradores~\cite{wang2026analysis} & \cP & \cN & \cF & \cF & \cP & \cP & \cP \\
+Inferência de LLMs em TEEs~\cite{diaz2026security} & \cP & \cP & \cP & \cF & \cF & \cF & \cP \\
+\midrule
+\textbf{Revisões com seção dedicada (de 18)} & \textbf{5} & \textbf{3} & \textbf{1} & \textbf{6} & \textbf{4} & \textbf{2} & \textbf{0} \\
+\midrule
+\textbf{Este trabalho} & \cP & \cF & \cF & \cF & \cF & \cP & \cF \\
+\bottomrule
+\end{tabular}
+\end{table}

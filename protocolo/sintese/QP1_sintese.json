@@ -1,0 +1,383 @@
+{
+  "qp": "QP1",
+  "themes": [
+    {
+      "name": "Orquestração e modelos de implantação cloud-native (Kubernetes, service mesh e plataformas distribuídas)",
+      "synthesis": "O problema recorrente é que o plano de controle (Kubernetes, service mesh, administrador do cluster, serviço gerenciado do provedor) permanece fora da fronteira de confiança, enquanto as cargas sensíveis precisam continuar se beneficiando de agendamento, descoberta de serviços e gestão de recursos. As abordagens dominantes separam uma camada confiável de uma não confiável — um K8s confiável sobre o K8s original (Pyramid), uma fronteira enraizada em atestação ao redor de CVMs compatível com EKS/GKE/AKS (C8s), uma configuração verificável assinada pelo dono da aplicação no service mesh (adam2022partially), um controlador confiável em enclave que administra a CVM (Duet) — ou eliminam a virtualização aninhada exigida por Kata/KubeVirt sobre nós em VM (secVM). Outra linha discute a granularidade da unidade de implantação (um pod por VM no CoCo versus vários pods por CVM com identidade própria) e plataformas heterogêneas ou descentralizadas que combinam CPUs, aceleradores e múltiplos TEEs (dhar2022empowering, brossard2022private, patidar2026decentralized, bodea2025trusted). Os resultados quantitativos são escassos e locais — sobrecargas de 0.42–8% em cargas de data center de IA, até 8.5% em processamento de streams e vazão 1.4X maior no plano de dados — e o único estudo comparativo indica que o modelo de implantação pesa mais no desempenho do que o fornecedor de CPU ou o provedor de nuvem (falcao2025confidential). Falta avaliação em hardware real para a maior parte das arquiteturas propostas (apenas 5 de 16 estudos; C8s, Pyramid, a integração HE+CoCo e o alinhamento com pipelines de ML não informam avaliação ou são apenas descritivos), bem como evidência em escala de frota e análise de custo financeiro além de falcao2025confidential.",
+      "keys": [
+        "falcao2025confidential",
+        "asad2026confidential",
+        "li2026pyramid",
+        "yang2026implement",
+        "adam2022partially",
+        "ruocco2024aligning",
+        "uppada2026encryption",
+        "ramcharan2025container",
+        "yan2024stream",
+        "dhar2022empowering",
+        "patidar2026decentralized",
+        "brossard2022private",
+        "akkus2024duet",
+        "bodea2025trusted",
+        "ye2023free",
+        "brescia2024secure"
+      ],
+      "findings": [
+        {
+          "claim": "Cinco modelos de implantação de Kubernetes confidencial foram avaliados na infraestrutura de três provedores de nuvem com CPUs de dois fornecedores; o desempenho varia significativamente entre os modelos de implantação, mas permanece semelhante entre fornecedores de CPU e provedores de nuvem, e a análise de segurança evidencia trade-offs entre nível de isolamento, tamanho do TCB e reprodutibilidade das medições.",
+          "key": "falcao2025confidential"
+        },
+        {
+          "claim": "Pyramid, que coloca um K8s confiável sobre o cluster K8s original com modificações mínimas, alcança vazão 1.4X maior no plano de dados com desempenho de plano de controle comparável a trabalhos anteriores.",
+          "key": "li2026pyramid"
+        },
+        {
+          "claim": "O modelo 'um Pod por VM' do Confidential Containers atesta apenas a pilha do SO convidado e impõe sobrecarga de recursos por VM; dstack-capsule permite que múltiplos Pods compartilhem uma CVM Intel TDX, cada um com identidade própria (pod_uid, pod_spec_hash, workload_id) embutida no campo report_data da Quote.",
+          "key": "yang2026implement"
+        },
+        {
+          "claim": "C8s estabelece uma fronteira de confiança enraizada em atestação ao redor de CVMs (AMD SEV-SNP, Intel TDX, NVIDIA CC) compatível com Kubernetes gerenciado (Amazon EKS, Google GKE, Microsoft AKS), nos quais o plano de controle não pode ser atestado.",
+          "key": "asad2026confidential"
+        },
+        {
+          "claim": "Um projeto híbrido que estende garantias de execução em enclave a múltiplos nós de CPU e dispositivos com e sem suporte a TEE apresenta sobrecargas de 0.42–8% em cargas reais de data center de IA, independentes do número de nós.",
+          "key": "dhar2022empowering"
+        },
+        {
+          "claim": "Substituir VMs legadas por VMs confidenciais em aplicações de streaming gera até 8.5% de sobrecarga na vazão das consultas do NEXMark, motivando um escalonador no Apache Flink ciente da capacidade de proteção de cada recurso do cluster.",
+          "key": "yan2024stream"
+        }
+      ]
+    },
+    {
+      "name": "Arquitetura de contêineres confidenciais e fronteira de confiança",
+      "synthesis": "A tensão central é entre o modelo Container-in-TEE, que encapsula um grupo de contêineres ou pod inteiro em uma VM confidencial para permitir implantação lift-and-shift (Parma/ACI, TCX, CoCo), e propostas que reduzem o TCB isolando cada contêiner em seu próprio domínio e mantendo a orquestração fora do TEE (Arca, Fasco sobre ARM CCA, EBCC compatível com OCI, TeeMate com enclaves compartilhados, SEED, Gramine-TDX). Estudos de segurança mostram que a herança da arquitetura do Kata pelo CoCo desalinha modelo de ameaça e TCB e expõe a interface de controle ao host (valdez2024crossing), e que contêineres TEE têm falhas exploráveis nas camadas de interface do SO, E/S cifrada e orquestração (liu2025characterizing). As sobrecargas reportadas variam com a abordagem: 5.77% (TCX) contra média de 13% (Parma) no mesmo SPEC2017, dentro de 5% da vazão nativa com TCB de 22 MB (SEED) e 1-25% em CPU/memória no Gramine-TDX, que porém cai para 6% do nativo em cargas de rede e sistema de arquivos. O trade-off recorrente é TCB mínimo versus compatibilidade e desempenho de E/S; apenas Parma relata implantação em produção (Azure Container Instances), a proposta sobre CCA (Fasco) foi avaliada em hardware ARMv8 e está classificada como emulação e quase nenhum resumo avalia o efeito dessas arquiteturas sobre as ferramentas de orquestração em escala.",
+      "keys": [
+        "brasser2022trusted",
+        "johnson2023parma",
+        "johnson2024confidential",
+        "valdez2024crossing",
+        "liu2025characterizing",
+        "lee2024teemate",
+        "lu2026arca",
+        "lu2026ebcc",
+        "song2026shielded",
+        "jarkas2026seed",
+        "kuvaiskii2024gramine",
+        "schambach2026confpg",
+        "zhou2025dstack",
+        "huang2026securing",
+        "zaman2023gridenclave"
+      ],
+      "findings": [
+        {
+          "claim": "Parma executa grupos de contêineres não modificados em uma VM AMD SEV-SNP com política de execução atestada; as cargas apresentam 0-26% de sobrecarga (média de 13% no SPEC2017), as políticas de execução adicionam menos de 1%, e a tecnologia sustenta os Confidential Containers do Azure Container Instances.",
+          "key": "johnson2023parma"
+        },
+        {
+          "claim": "Trusted Container Extensions (TCX), arquitetura de contêineres confidenciais baseada em AMD SEV, induz sobrecarga de 5.77% no SPEC2017.",
+          "key": "brasser2022trusted"
+        },
+        {
+          "claim": "O CoCo herda a arquitetura do Kata Containers, desalinhando modelo de ameaça e TCB; a proposta divide a interface de controle em um controlador do lado do dono da carga e um controlador do lado do host restrito a alocar e reciclar recursos computacionais.",
+          "key": "valdez2024crossing"
+        },
+        {
+          "claim": "A análise de contêineres TEE (Tcons) com o analisador TBouncer identificou seis vetores de ataque, doze novos bugs e três CVEs nas camadas de interface do SO, E/S cifrada e orquestração.",
+          "key": "liu2025characterizing"
+        },
+        {
+          "claim": "SEED inclui toda a pilha do contêiner no TCB, mas o reduz a 22 MB, mais de 30× menor que os 690 MB típicos de VMs confidenciais, ficando dentro de 5% da vazão nativa e chegando a desempenho até 6× maior em tarefas limitadas por CPU.",
+          "key": "jarkas2026seed"
+        },
+        {
+          "claim": "Gramine-TDX tem base de código ~50× menor em tamanho binário que um kernel Linux típico e sobrecarga média de 1-25% em aplicações intensivas em CPU e memória, mas aplicações intensivas em rede e sistema de arquivos podem cair para 6% do desempenho nativo.",
+          "key": "kuvaiskii2024gramine"
+        }
+      ]
+    },
+    {
+      "name": "Provisionamento atestado, identidade de cargas e monitoramento em execução",
+      "synthesis": "No provisionamento, o problema recorrente é que a atestação remota de CVMs não é trivial para operadores e difere entre provedores e TEEs; a abordagem dominante é abstraí-la via SPIFFE/SPIRE, emitindo identidades e chaves às cargas somente após atestação (falcao2022supporting, pontes2023attesting, pontes2024interoperable, pontes2024multi, este com provisão de chaves sem cofre), complementada por ferramentas abertas de boot medido com disco cifrado e liberação de chave no início do boot (SNPGuard e extensões com vTPM e LUKS) e por atestação verificável pelo usuário final a cada sessão web (Revelio). O custo operacional reportado concentra-se no boot, com acréscimos de 1.3 s a 21.9 s conforme a nuvem, e a análise das ofertas comerciais indica que os provedores retêm controle sobre partes críticas da pilha confiável e chegam a intervir na atestação (eisoldt2025cloudy). Na operação, os estudos convergem em que a atestação de lançamento não captura comprometimentos em tempo de execução e em que ferramentas de segurança cloud-native apoiadas em software não confiável perdem eficácia sob memória cifrada; as respostas são evidência de integridade por contêiner via IMA (CARVE), monitoramento multivariante atestável (MVMONT) e IDS offloading com agentes dentro da CVM (SEVmonitor, eBPFmonitor). Monitoramento e observabilidade formam o subconjunto mais escasso e menos avaliado (cinco estudos, apenas um com hardware real informado, e a arquitetura de observabilidade para Kubernetes é um projeto sem resultados medidos), e nenhum resumo trata da produção reprodutível de imagens e valores de referência de medição em pipelines de CI/CD.",
+      "keys": [
+        "falcao2022supporting",
+        "pontes2023attesting",
+        "pontes2024interoperable",
+        "pontes2024multi",
+        "wilke2024snpguard",
+        "kulic2025early",
+        "mitrovic2026secure",
+        "galanou2023trustworthy",
+        "eisoldt2025cloudy",
+        "nadeem2025trust",
+        "jeon2026carve",
+        "qin2025mvmont",
+        "nono2025secure",
+        "uesugi2026secure",
+        "dasgupta2026confidential"
+      ],
+      "findings": [
+        {
+          "claim": "Os passos para criar e atestar uma CVM AMD SEV-SNP com o plugin SPIRE elevam o tempo de boot de 10.8 para 20.9 segundos, aumento que os autores consideram não proibitivo.",
+          "key": "pontes2023attesting"
+        },
+        {
+          "claim": "CVMs acrescentam de 1.3 s a 21.9 s ao tempo de boot (variando com o ambiente de nuvem), com degradação máxima de 2.6% em cargas de CPU, RAM e E/S e degradação entre 3.6% e 7.13% em cargas de banco de dados.",
+          "key": "pontes2024interoperable"
+        },
+        {
+          "claim": "Os grandes provedores de nuvem retêm controle sobre partes críticas da pilha de software confiável das CVMs e, em alguns casos, intervêm no processo padrão de atestação remota, o que contradiz o modelo de ameaça da computação confidencial.",
+          "key": "eisoldt2025cloudy"
+        },
+        {
+          "claim": "CARVE processa medições IMA por contêiner com média de 224 μs por evento, adiciona 1.01 s ao boot da CVM em relação a uma CVM simples e limita a latência mediana de atestação a 610 ms para uma carga pesada com 32 contêineres concorrentes.",
+          "key": "jeon2026carve"
+        },
+        {
+          "claim": "eBPFmonitor, que faz read-ahead em lote de dados do SO convidado por meio de programas eBPF injetados na CVM para IDS externos, foi 3-7x mais rápido que o trabalho anterior baseado em agentes.",
+          "key": "uesugi2026secure"
+        },
+        {
+          "claim": "A arquitetura ConfObs-TEE para logs, métricas, traces e eventos de auditoria do Kubernetes não reporta resultados medidos e conclui que a computação confidencial deve ser aplicada seletivamente aos estágios de dados brutos, enriquecimento, correlação, redação e manuseio de chaves, e não a toda a pilha de observabilidade.",
+          "key": "dasgupta2026confidential"
+        }
+      ]
+    },
+    {
+      "name": "Serverless confidencial e cold start",
+      "synthesis": "O problema dominante é a latência de inicialização — criação e medição de enclaves SGX, estabelecimento da raiz de confiança no boot de microVMs confidenciais e, em contêineres confidenciais, atestação somada à obtenção de imagens cifradas — que torna o provisionamento sob demanda incompatível com funções de curta duração. Duas linhas coexistem: otimizações sobre SGX baseadas em snapshot, reuso ou fusão de enclaves (Cryonics, Reusable Enclaves, WorksetEnclave, Fundue, PSL) e plataformas baseadas em CVMs/microVMs que reduzem medições no caminho crítico do boot ou isolam funções dentro de uma CVM compartilhada (SEVeriFast, BlazeVMM, WALLET, Reducio, split containers). Os ganhos reportados são grandes, mas medidos contra baselines próprios (86-93% no cold start de VMs SEV, até 100x no startup, 1.9--54×), enquanto a única avaliação de um runtime serverless existente (Knative sobre CoCo) mostra até 17 segundos para iniciar uma função e lentidão de 20× com 16 funções concorrentes. Além da latência aparecem custos de capacidade: a memória cifrada impede a deduplicação entre VMs e reduz a densidade de contêineres quentes, e pools pré-aquecidos trocam latência por um 'imposto de privacidade' em infraestrutura superprovisionada. Faltam avaliações em hardware para parte das propostas (três estudos sem resumo, BlazeVMM em emulação e o pool pré-aquecido apenas modelado matematicamente) e análise do custo de atestação por invocação em escala, tema apenas indicado pelo título de momose2025securing.",
+      "keys": [
+        "kim2023cryonics",
+        "zhao2023reusable",
+        "li2024enhancing",
+        "thomas2024lightweight",
+        "holmes2024severifast",
+        "segarra2024serverless",
+        "ren2025blazevmm",
+        "sabanic2025confidential",
+        "momose2025securing",
+        "shi2025serverless",
+        "vaidyanathan2025latency",
+        "niroula2026performance",
+        "ramaswamy2026reducio",
+        "yan2026worksetenclave"
+      ],
+      "findings": [
+        {
+          "claim": "Iniciar uma função serverless em CoCo a partir de uma imagem de contêiner cifrada com atestação leva até 17 segundos; iniciar 16 funções concorrentemente leva mais de três minutos, 20× mais lento que a contraparte não confidencial, levando os autores a concluir que cVMs não estão prontas para funções serverless baseadas em contêiner.",
+          "key": "segarra2024serverless"
+        },
+        {
+          "claim": "SEVeriFast melhora o desempenho de cold start de VMs SEV em 86-93% em relação aos métodos atuais, reduzindo o custo de medição no caminho crítico do boot e produzindo uma raiz de confiança mínima.",
+          "key": "holmes2024severifast"
+        },
+        {
+          "claim": "Comparado a implantações baseadas em CVM, WALLET tem TCB 4.3x menor, melhora a latência fim a fim em 15-93%, alcança densidade de funções até 907x maior e reduz a comunicação entre funções (até 27x) e a latência de encadeamento de funções (16.7-30.2x).",
+          "key": "sabanic2025confidential"
+        },
+        {
+          "claim": "WorksetEnclave acelera o cold start em 1.9--54× e reduz o consumo de memória de enclave em 13.37--94.87% por meio de restauração de enclave baseada em workset.",
+          "key": "yan2026worksetenclave"
+        },
+        {
+          "claim": "CVMs incorrem em sobrecarga de memória substancial porque a memória cifrada desabilita a deduplicação de páginas entre VMs e reduz a recuperabilidade de memória, limitando a capacidade de contêineres quentes; cargas com VMEXITs frequentes sofrem lentidão amplificada pela prática de acoplar a alocação de vCPUs ao tamanho de memória.",
+          "key": "niroula2026performance"
+        },
+        {
+          "claim": "Um pool de enclaves pré-inicializados e já atestados pode, segundo projeções de modelagem matemática, atender ao limite de cerca de 100 milissegundos do real-time bidding, ao custo de superprovisionamento de infraestrutura descrito como 'imposto de privacidade'.",
+          "key": "vaidyanathan2025latency"
+        }
+      ]
+    },
+    {
+      "name": "Ciclo de vida de CVMs: lançamento, elasticidade de recursos, migração e checkpoint",
+      "synthesis": "Os estudos mostram que mecanismos básicos de gestão de VMs usados por operadores — mapeamento de dispositivos em passthrough no lançamento, ballooning de memória, redimensionamento de vCPUs, migração ao vivo e checkpoint/restore — são degradados ou indisponíveis em CVMs porque o hipervisor não acessa a memória cifrada e porque a medição precede a execução ('measure-then-launch'). As abordagens dominantes reintroduzem cada funcionalidade com cooperação explícita entre convidado e hipervisor sem ampliar o TCB (Targeted VFIO Mapping, ballooning dinâmico em SEV, Worker vCPU em CVMs elásticas, verificação lazy de código e dados) ou delegam a migração a agentes e controladores confiáveis que verificam condições e trocam chaves (yuan2024elevating, gao2024enhancing, cai2026towards), estendendo-se à migração de contêineres com estado (TelePod) e ao checkpoint de GPUs confidenciais (FLASH). Os ganhos reportados incluem até 55% de redução no tempo de lançamento, recuperação de memória até 38 vezes mais rápida, 77 - 96% menos downtime na migração de enclaves grandes e até 9.4 × menos stall de checkpoint. As lacunas são claras: a migração heterogênea só foi demonstrada entre AMD SEV e Hygon CSV, a migração em Arm CCA foi avaliada por modelagem por falta de hardware, nenhum resumo trata de migração ao vivo de CVMs TDX (FLASH cobre apenas o checkpoint do estado da GPU), e elasticidade e migração são avaliadas isoladamente, sem integração com autoscalers de orquestradores ou com a manutenção de frota pelo provedor.",
+      "keys": [
+        "wei2026optimizing",
+        "huang2026attest",
+        "deng2024design",
+        "zhao2024ditto",
+        "kumar2023constmig",
+        "yuan2024elevating",
+        "gao2024enhancing",
+        "yang2026designing",
+        "yan2026telepod",
+        "cai2026towards",
+        "lee2026flash"
+      ],
+      "findings": [
+        {
+          "claim": "Com dispositivos em passthrough via VFIO, o lançamento de CVMs AMD SEV-SNP no KVM sofre latência significativa porque toda a memória da CVM é mapeada na IOMMU; mapear apenas os bounce buffers (Targeted VFIO Mapping) reduz o tempo de inicialização de CVMs Linux em até 55%.",
+          "key": "wei2026optimizing"
+        },
+        {
+          "claim": "Ballooning de memória não está disponível em CVMs SEV devido ao gerenciamento estático de páginas; com gerenciamento dinâmico e três otimizações, o tempo de recuperação de memória cai até 38 vezes e até 55% de sobrecarga causada por recuperação tardia em aplicações como MySQL é eliminada.",
+          "key": "deng2024design"
+        },
+        {
+          "claim": "ConstMig obtém downtime quase nulo independentemente do tamanho do enclave e reduz o downtime total em 77 - 96% para aplicações SGX com memória de vários gigabytes em comparação com soluções como MigSGX.",
+          "key": "kumar2023constmig"
+        },
+        {
+          "claim": "Um dump seguro completo da memória de uma H100 de 80 GB leva cerca de 11 s e a sequência de cifra/decifra pelo PCIe impõe penalidade de banda de 5.5 ×; FLASH reduz a latência de stall de checkpoint em até 9.4 × em relação a sistemas de C/R de GPU do estado da arte (H100 com Intel TDX executando vLLM).",
+          "key": "lee2026flash"
+        },
+        {
+          "claim": "As soluções dos fornecedores suportam migração de CVMs apenas entre pilhas TEE homogêneas; um agente de migração confiável que emula os comandos de migração do firmware permitiu migrar entre AMD SEV e Hygon CSV com garantias comparáveis à migração homogênea e sobrecarga considerada aceitável.",
+          "key": "cai2026towards"
+        },
+        {
+          "claim": "Arm CCA não suporta migração ao vivo; o primeiro projeto com pre-copy e post-copy para CVMs CCA foi avaliado por meio do framework de modelagem de desempenho pCCA, pois não há hardware CCA disponível.",
+          "key": "yang2026designing"
+        }
+      ]
+    },
+    {
+      "name": "E/S, rede e armazenamento persistente",
+      "synthesis": "Dois problemas recorrem: o custo do caminho de E/S, mediado pelo hipervisor e por cópias em buffers compartilhados, e o fato de o armazenamento persistente ficar fora da fronteira de confiança da CVM, sem garantia de frescor contra rollback ou replay. Em rede predominam soluções puramente de software que dispensam Trusted I/O (FOLIO sobre DPDK, Vsock-net, que remove a pilha TCP/IP do TCB do convidado, e a análise do 'imposto' de E/S de rede indicada pelo título do Bifrost), além de interconexão atestada entre domínios com plano de dados eBPF, balanceamento de carga com TLS atestado (Janus) e sandbox de E/S em dispositivo de rede programável (IOValve). Em armazenamento as propostas tratam de rollback em reinícios orquestrados (CRISP), replay de disco (CoCoRADE), contadores confiáveis e auditoria causal em clusters (CVM-Store, HarborMaster, Hazel) ou substituem FDE por armazenamento em memória (brescia2025confidentiality, FIMFS). Os resultados reivindicam desempenho próximo ao bruto — queda inferior a 6% frente ao TIO ideal, ≈1% (escrita) da banda NVMe, 1-2% de degradação — o que contrasta com as penalidades de disco e rede medidas nas pilhas padrão pelos estudos de caracterização (por exemplo, yan2023performance). Persistem lacunas: TIO não está comercialmente disponível, o frescor depende de serviços auxiliares (contadores, auditores) que precisam eles próprios ser confiáveis e operados, e mais da metade dos estudos (7 de 13) não informa avaliação em hardware real, incluindo um sem resumo.",
+      "keys": [
+        "li2023bifrost",
+        "li2024bridge",
+        "chang2026vsock",
+        "guo2026janus",
+        "dang2026enforcing",
+        "lee2025iovalve",
+        "hartono2024crisp",
+        "brescia2025confidentiality",
+        "song2025fimfs",
+        "chrapek2025hazel",
+        "sommer2026store",
+        "pecholt2026cocorade",
+        "mishra2026harbormaster"
+      ],
+      "findings": [
+        {
+          "claim": "Como o tráfego de rede já é obrigatoriamente cifrado no modelo de ameaça da CVM, a cifra de E/S no barramento PCIe do Trusted I/O é redundante para rede; FOLIO, extensão DPDK para SEV-SNP, apresenta queda de desempenho inferior a 6% em relação à configuração ótima baseada em TIO usando apenas CPUs de prateleira.",
+          "key": "li2024bridge"
+        },
+        {
+          "claim": "CVM-Store entrega garantias completas de confidencialidade, integridade e frescor dentro de ≈1% (escrita) e 1-19% (leitura) da banda NVMe bruta para objetos grandes; nem a cifra autenticada nem a E/S são gargalo isoladamente, mas sua combinação ingênua é.",
+          "key": "sommer2026store"
+        },
+        {
+          "claim": "Substituir FDE por tmpfs protegido pela cifra de memória de CVMs SEV-SNP melhora runtime e vazão em 20% em média, com ganhos de pico de 45% em cargas de banco de dados somente leitura.",
+          "key": "brescia2025confidentiality"
+        },
+        {
+          "claim": "Hazel, que estende o NVMe-oF com confidencialidade, integridade e frescor e suporta offload para smart NICs com CC, alcança apenas 1-2% de degradação em padrões sintéticos, treinamento de IA, IO500 e YCSB em protótipo sobre NVIDIA BlueField-3.",
+          "key": "chrapek2025hazel"
+        },
+        {
+          "claim": "A federação de TEEs com plano de controle isolado e plano de dados eBPF medido custa 6 μs por pacote em regime estacionário (13–15 μs de latência absoluta), impõe 6.1% de penalidade em pipelines distribuídos contra 62% de alternativas em espaço de usuário e inicializa um cluster de 100 nós em menos de 1.5 segundos.",
+          "key": "dang2026enforcing"
+        },
+        {
+          "claim": "Janus, em que um frontend atestado detém a única identidade TLS e admite backends atestados uma única vez via Delegated Credentials, tem custo marginal de estabelecimento de conexão de 4 ms (modo proxy) e 12 ms (modo redirecionamento) em relação ao TLS convencional.",
+          "key": "guo2026janus"
+        }
+      ]
+    },
+    {
+      "name": "Caracterização de desempenho de CVMs e contêineres confidenciais em cargas gerais",
+      "synthesis": "Os estudos de caracterização, todos em hardware real e majoritariamente sobre AMD SEV-SNP, convergem em que cargas limitadas por CPU quase não sofrem sobrecarga, cargas sensíveis à memória sofrem pouco e a E/S de disco e de rede é a principal fonte de penalidade. A sobrecarga é amplificada nos níveis de aplicação e de microsserviço: bancos de dados distribuídos, funções de rede (NFV) e microsserviços na borda com proteção de integridade de memória apresentam sobrecargas de dois dígitos, enquanto um fluxo batch de EDA fica abaixo de 10%. Comparações entre TDX e SEV-SNP (misono2024confidential, liu2025benchmarking, murtas2025confbench) apontam efeitos sobre tempo de boot, gerenciamento de memória e E/S, ineficiências nos mecanismos de troca de contexto e exceções concentradas em tarefas intensivas em E/S, especialmente com TDX. Há esforço por ferramentas reprodutíveis (ConfBench) que cobrem o ciclo de implantação e coleta de métricas, incluindo o custo das operações de atestação. Faltam medições em escala de cluster e de frota, análise da variabilidade em nuvem pública e tradução das sobrecargas em custo financeiro, e parte dos resumos (liu2025benchmarking, misono2024confidential) não explicita números.",
+      "keys": [
+        "yan2023performance",
+        "misono2024confidential",
+        "atiiq2024demystifying",
+        "qiu2024price",
+        "liu2025benchmarking",
+        "murtas2025confbench",
+        "nakai2025comprehensive",
+        "ye2024enabling",
+        "jamil2025leveraging"
+      ],
+      "findings": [
+        {
+          "claim": "Em três gerações de AMD SEV, cargas intensivas em CPU não mostram diferença significativa; cargas sensíveis à latência de cache/memória perdem até 2.5%, cargas puramente de memória até 4.3%, E/S de disco até 56%, E/S de rede até 36% e cargas mistas de memória e E/S até 14%.",
+          "key": "yan2023performance"
+        },
+        {
+          "claim": "CockroachDB não modificado em CVMs SEV apresenta sobrecarga de até 18% no TPC-C em clusters multinó e de até 13% no TPC-H em instância única; o algoritmo de junção ótimo torna-se subótimo em CVM.",
+          "key": "qiu2024price"
+        },
+        {
+          "claim": "O NF Snort não modificado em AMD SEV-SNP apresenta penalidade média de desempenho de aproximadamente 20% em diversas configurações de tráfego e pacotes.",
+          "key": "atiiq2024demystifying"
+        },
+        {
+          "claim": "Em CoCo com Kata na camada MEC, a computação confidencial com proteção de integridade de memória gera 9% de sobrecarga por acesso à memória e até 40% de aumento de latência em comunicação gRPC e acesso ao memcached; as sobrecargas em nível de microsserviço e de aplicação são de duas a 4 vezes maiores que as observadas em nível de acesso à memória.",
+          "key": "nakai2025comprehensive"
+        },
+        {
+          "claim": "Um fluxo EDA completo em contêineres confidenciais apresenta sobrecargas de 7.13% e 2.05% em relação a soluções com contêiner bare-metal e com VM, respectivamente.",
+          "key": "ye2024enabling"
+        },
+        {
+          "claim": "Medições com ConfBench em Intel TDX e AMD SEV-SNP indicam sobrecargas geralmente toleráveis, com exceções principalmente em tarefas intensivas em E/S, especialmente com TDX.",
+          "key": "murtas2025confbench"
+        }
+      ]
+    },
+    {
+      "name": "Cargas de IA/LLM em TEEs de CPU e GPU: desempenho, custo e otimizações",
+      "synthesis": "Há consenso de que o cômputo dentro da GPU confidencial (Hopper/Blackwell) é praticamente inalterado e de que a sobrecarga se concentra na ponte CPU–GPU: transferências cifradas por PCIe, cópias seguras serializadas, lançamento de kernels, memória unificada (UVM), troca e offload de modelos, movimentação de KV-cache e coletivas cifradas entre GPUs. Por isso a sobrecarga depende fortemente da configuração, do framework de serving e do tamanho de lote, indo de cerca de 1-3% em pilhas bem configuradas e menos de 7% na maioria das consultas típicas a dezenas de por cento com troca de modelos, SGLang ou pilhas padrão, e até 41.6x por iteração em treinamento DDP com quatro GPUs. Em TEEs de CPU (TDX/SGX, com AMX), a inferência de Llama2 até 70B fica abaixo de 10% de sobrecarga de vazão e pode ser mais custo-efetiva que GPUs, enquanto SGX com memória protegida limitada sofre lentidão de várias vezes em inferência de visão na borda. As otimizações propostas atuam em software — escalonamento, drenagem por threads, gestão hierárquica de KV-cache, quantização, fusão de kernels — sem mudanças de hardware, mas otimizações projetadas para ambientes não confidenciais nem sempre se transferem para CC (park2026empirical). Para operadores faltam evidências multinó e multi-GPU em escala, atestação do fabric de interconexão entre GPUs (yin2026serialized), passthrough de GPUs legadas em TDX (sato2025towards) e qualquer TEE de acelerador além da NVIDIA; wang2026benchmarking é dos poucos a traduzir resultados em planejamento de capacidade.",
+      "keys": [
+        "zhu2024confidential",
+        "mohan2024securing",
+        "lee2025characterization",
+        "yang2025dissecting",
+        "martinezibarra2025performance",
+        "sato2025towards",
+        "park2026empirical",
+        "khan2026benchmarking",
+        "wang2026benchmarking",
+        "yin2026serialized",
+        "xu2026hiperfcc",
+        "chrapek2025confidential",
+        "schambach2026enclavex",
+        "chrapek2024fortify",
+        "feng2026cellm",
+        "foschine2026reproducible",
+        "coulibaly2026confidential",
+        "bardovsky2026investigation"
+      ],
+      "findings": [
+        {
+          "claim": "Em TEEs de CPU (Intel TDX e SGX com AMX), pipelines completos de Llama2 (7B, 13B, 70B) impõem menos de 10% de sobrecarga de vazão e 20% de latência; em GPUs NVIDIA H100 Confidential Compute a penalidade de vazão é de 4–8% e diminui com lotes e entradas maiores, e TEEs de CPU podem ser mais custo-efetivos ou seguros que os de GPU.",
+          "key": "chrapek2025confidential"
+        },
+        {
+          "claim": "A sobrecarga de vazão offline sob CC varia por framework — 1-13% no vLLM e 3-66% no SGLang —; a sobrecarga na latência fim a fim é frequentemente 2× maior que na vazão offline, KV-cache swapping pode aumentar a latência em até 50% em relação à recomputação e o offloading de modelo excede 150% de sobrecarga de vazão.",
+          "key": "park2026empirical"
+        },
+        {
+          "claim": "Em GPUs Blackwell B200 com CVMs Intel TDX, a inferência confidencial corretamente configurada tem sobrecarga de vazão de cerca de 1-3%, enquanto pilhas de inferência padrão sofrem penalidades de 30 a 40% por configurações evitáveis; cômputo, consumo de energia e capacidade de memória utilizável da GPU não são afetados pelo CC.",
+          "key": "khan2026benchmarking"
+        },
+        {
+          "claim": "Treinamento distribuído data-parallel com quatro GPU TEEs aumenta o tempo por iteração em média 8x e até no máximo 41.6x em relação ao DDP sem TEE, pois cada fase do ring-all-reduce exige cifra e MAC, custo que cresce com o número de GPUs.",
+          "key": "lee2025characterization"
+        },
+        {
+          "claim": "Em Blackwell (B300), matmul BF16 roda a 0.998x do desempenho não confidencial, mas o serving de LLM sob Intel TDX com GPU-CC perde 13-27% de vazão devido à ponte VM–GPU serializada; uma flag de escalonamento recupera 57% da diferença e a drenagem por worker-thread até 92%, restando uma lacuna de atestação do fabric para plataformas de IA confidencial em produção.",
+          "key": "yin2026serialized"
+        },
+        {
+          "claim": "Numa NVIDIA H100 sob Intel TDX, o modo confidencial aumenta o TTFT médio em 21.8% (Mistral-7B) e 27.8% (Qwen3-30B-A3B) e reduz a vazão global de tokens em 17.7% e 21.1%; o modelo maior atinge o joelho de saturação mais cedo, o que o planejamento de capacidade deve considerar.",
+          "key": "wang2026benchmarking"
+        }
+      ]
+    }
+  ],
+  "crosscutting": [
+    "Predomínio de AMD SEV-SNP entre os TEEs nomeados (37 dos 111 estudos), seguido de Intel TDX (24), Intel SGX (19), NVIDIA CC (16) e Arm CCA (5), com 42 estudos classificados como genéricos; a distribuição é temática — SGX concentra-se em serverless/cold start e em contêineres baseados em processo (5 de 14 estudos de serverless), CVMs SEV-SNP/TDX dominam provisionamento atestado e caracterização (SEV-SNP em 9 de 15 estudos de provisionamento/monitoramento e em 7 de 9 caracterizações gerais), e a GPU confidencial é exclusivamente NVIDIA (Hopper/Blackwell), sem outro TEE de acelerador avaliado. A produção é recente e acelerada: 96 dos 111 estudos são de 2024–2026 (40 só em 2026).",
+    "Avaliação: 63 dos 111 estudos (57%) relatam avaliação em hardware real, 39 não informam o tipo de avaliação, 5 usam emulação/modelagem e 4 não têm avaliação; cinco não têm resumo e foram alocados apenas pelo título (li2023bifrost, zhao2023reusable, ramcharan2025container, momose2025securing, shi2025serverless). A proporção é muito desigual: 25 dos 27 estudos de caracterização de desempenho (temas de CVMs gerais e de IA/LLM) usam hardware real, contra 38 de 84 nos demais temas — apenas 5 de 16 em orquestração e 1 dos 5 de monitoramento — e Arm CCA aparece somente em emulação/modelagem (ren2025blazevmm, yang2026designing, song2026shielded) ou simulação (murtas2025confbench). As propostas de sistema comparam-se quase sempre a baselines próprios, o que dificulta comparar ganhos entre estudos.",
+    "Há consenso de que cargas limitadas por CPU custam pouco e de que E/S é o gargalo (disco até 56% e rede até 36% em yan2023performance; rede/FS a 6% do nativo em kuvaiskii2024gramine), mas aparecem divergências: no mesmo SPEC2017, TCX reporta 5.77% (brasser2022trusted) e Parma média de 13% (johnson2023parma); falcao2025confidential encontra desempenho semelhante entre fornecedores de CPU, enquanto murtas2025confbench mede exceções de E/S especialmente com TDX e sato2025towards argumenta que o desenho mediado pelo hipervisor do TDX pode impor custos significativamente maiores; e foschine2026reproducible não observa degradação sistemática em nuvem pública e interpreta com cautela os ganhos observados devido a fatores de confusão (caminhos de E/S, posicionamento no host, escalonamento, armazenamento).",
+    "Para LLMs em GPU confidencial os números divergem em uma ordem de grandeza — abaixo de 7% (zhu2024confidential) e cerca de 1-3% com pilha bem configurada (khan2026benchmarking) contra vazão sem CC 45-70% superior em inferência com troca de modelos (martinezibarra2025performance), 3-66% no SGLang (park2026empirical) e 13-27% (yin2026serialized); khan2026benchmarking (30 a 40% em pilhas padrão por configurações evitáveis) e yin2026serialized (até 92% da diferença recuperável em software) atribuem boa parte da diferença à configuração e ao runtime, não ao hardware, o que torna um único 'overhead de CC' inadequado para dimensionamento.",
+    "Limitação recorrente: a cifra de memória quebra mecanismos dos quais a operação de nuvem depende — deduplicação e recuperação de memória (niroula2026performance, deng2024design), redimensionamento de vCPU (zhao2024ditto), introspecção para IDS (nono2025secure, uesugi2026secure), virtualização aninhada para Kata/KubeVirt (ye2023free), mapeamento de passthrough no lançamento (wei2026optimizing) e migração ao vivo (yang2026designing, cai2026towards) — e cada mecanismo é restaurado isoladamente em protótipos distintos, sem uma pilha integrada avaliada em conjunto; o mesmo vale para a tensão TCB mínimo versus desempenho de E/S (kuvaiskii2024gramine versus chang2026vsock e jarkas2026seed).",
+    "O custo operacional é medido sobretudo em tempo (boot +1.3 s a 21.9 s em pontes2024interoperable; até 17 s por função e 20× com 16 funções em segarra2024serverless) e em densidade (um pod por VM em yang2026implement; perda de deduplicação em niroula2026performance); custo financeiro explícito aparece em poucos estudos (análise financeira em falcao2025confidential, custo CPU versus GPU em chrapek2025confidential, 'imposto de privacidade' apenas modelado em vaidyanathan2025latency), e nenhum resumo quantifica o custo total de operar uma frota confidencial.",
+    "Lacunas para operadores: a heterogeneidade de frota é tratada só pontualmente (atestação multiplataforma em pontes2024multi, migração SEV↔CSV em cai2026towards, contêineres portáveis em zhou2025dstack, framework multi-TEE em brossard2022private); a reprodutibilidade de medições aparece como critério apenas em falcao2025confidential e nenhum resumo trata de CI/CD de imagens atestáveis e gestão de valores de referência; observabilidade tem cinco estudos, um deles sem resultados (dasgupta2026confidential); e a fronteira de confiança operacional é frágil, pois provedores retêm controle sobre partes da pilha confiável (eisoldt2025cloudy), o plano de controle de K8s gerenciado não é atestável (asad2026confidential) e administradores de Kubernetes podem acessar conteúdo de CVMs (schambach2026enclavex).",
+    "A escala de avaliação é tipicamente de um nó ou de uma GPU (martinezibarra2025performance e wang2026benchmarking usam uma única H100); experimentos de escala são raros — cluster de 100 nós inicializado em menos de 1.5 segundos (dang2026enforcing), escalonamento linear preservado com auditoria de rollback (mishra2026harbormaster), 32 contêineres concorrentes (jeon2026carve), 16 funções concorrentes (segarra2024serverless) — e o multi-GPU confidencial já mostra custo de comunicação que cresce com o número de GPUs (lee2025characterization) e ausência de atestação do fabric (yin2026serialized)."
+  ],
+  "unassigned_keys": []
+}

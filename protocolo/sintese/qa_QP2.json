@@ -1,0 +1,566 @@
+[
+ {
+  "key": "dang2026enforcing",
+  "title": "Enforcing Attestable Workflows across Untrusted Networks",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2605.09297",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 1,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Abstract (p.1) and explicit contribution list in Sec. 1 (p.3): split-TCB Janus architecture, MAKE protocol, eBPF data plane, evaluation claims.",
+   "Q2": "Sec. 3.3 Threat Model (p.7-8): PPT adversary controlling network and host OS/hypervisor; trusts CPU, manufacturer attestation infrastructure and TDX module; DoS, traffic analysis, microarchitectural side channels out of scope. Sec. 5.1 (p.12-13) enumerates TCB incl. guest kernel and residual risk.",
+   "Q3": "Sec. 6.1 (p.14) TDX Module Reference Code v1.5 commit 887ef77, QEMU-TDX intel-staging upstream-v8; Sec. 7.1 (p.18) QEMU-TDX v7.2.0-tdx on Ubuntu 22.04, 32x GCP c3-standard-22 (Sapphire Rapids) across 4 zones, Linux 6.10+ guest kernel; Gramine-TDX v1.5 baseline (Table 6, p.20).",
+   "Q4": "Sec. 7.1 (p.18-19): hybrid methodology (hardware measurements + QEMU-TDX emulation + analytical/Monte Carlo projection), median of N=1000 iterations after 100 warm-up, Table 5 primitive calibration, Table 6 provenance/uncertainty; workloads Memcached, Flower FL ResNet-18, Montage DAG. Caveat: SEAM-mode control plane not executed on real hardware (static-key emulation).",
+   "Q5": "Sec. 6.6 (p.17) TCB expansion to guest kernel/eBPF verifier; Sec. 6.4 (p.16) residual risk from stale DCAP collateral; Sec. 7.5 (p.27-28) QE serialization restricts to sparse DAGs, projection envelope limited to N/H<=8; Sec. 7.2 (p.22) kTLS would be a closer baseline.",
+   "Q6": "Declarations (p.30): 'The source code underlying this research is not publicly available at this time but can be obtained from the corresponding author on reasonable request.' No URL."
+  },
+  "tee": [
+   "Intel TDX"
+  ],
+  "hardware": "4th-gen Intel Xeon Scalable (Sapphire Rapids) via GCP c3-standard-22 instances; Intel E810 100GbE NIC cited for XDP throughput (Table 6). Modified TDX module only run under QEMU-TDX emulation. Arm CCA and AMD SEV-SNP porting discussed conceptually (Sec. 4.6), not implemented.",
+  "platform": "Google Cloud Platform (32 c3-standard-22 instances, spread placement over 4 availability zones) plus local QEMU-TDX emulation; production TDX on public cloud does not allow running the modified module.",
+  "workloads": "Memcached GET/SET single-host microbenchmark (vs. native and Gramine RA-TLS); Flower federated learning, ResNet-18 on CIFAR-10, 32 clients (IID) and 8-64 clients non-IID; Montage-trace DAG network replay; MAKE initialization scalability (Monte Carlo projection for 100-200 node topologies); Adversarial emulation (lock-holder preemption, unauthorized binary)",
+  "main_results": [
+   "\"Empirical evaluation demonstrates a steady-state enforcement cost of 6 µs per packet, imposing a 13–15 µs absolute latency overhead\" (Abstract, p.1; Sec. 7.2, p.19-22)",
+   "FL macrobenchmark: plaintext \"5.42 ± 0.15 s per round\"; \"Janus incurs a completion time of 5.75 ± 0.13 s, representing a 6.1% overhead\"; \"Gramine RA-TLS balloons to 8.78 ± 0.35 s (62% penalty)\" (Sec. 7.4.1, p.23-24)",
+   "Primitive costs on GCP C3: \"TD Quote Generation ... 75.6 ± 1.2 ms\", \"DCAP Quote Verification ... 24.1 ± 0.8 ms\"; MAKE handshake 103.2 ms (Table 5, p.19; Table 6, p.20)",
+   "\"The system initializes a 100-node cluster in under 1.5 seconds\" (Abstract, p.1), but dense 128-node all-to-all yields \"P50 = 55.41 s (P95 = 67.51 s)\" due to Quoting Enclave serialization (Sec. 7.5, p.28)"
+  ],
+  "operational_aspects": [
+   "DCAP collateral (PCK certs, TCB Info, CRLs) is delivered by the untrusted host and validated against an embedded Intel Root CA; the RMM polls PCCS for fresh TCB Info/CRLs every 60 s (~1.5 KB/s), giving a configurable 60–90 s revocation window traded against PCCS rate-limiting (Sec. 6.4, p.16).",
+   "Reference values are distributed as signed (Ed25519) JSON policies carrying expected destination enclave measurements; epoch-based policy versioning rejects handshakes without consensus on the policy digest; keys rotated per 60 s epoch / nonce rollover (Sec. 1 p.2, Sec. 6.3-6.4 p.16, Sec. 7.2 p.22).",
+   "The singleton Quoting Enclave serializes quote generation and dominates cluster bring-up time (Tinit ≈ N×e/H×103.2 ms); data-plane crypto cost estimated at \"less than $0.005 per TB based on GCP spot pricing\" (Sec. 7.5 p.27; Sec. 7.4.1 p.24)."
+  ],
+  "stated_limitations": [
+   "Modified SEAM-mode TDX module cannot run on production TDX/public cloud; control plane verified only in QEMU-TDX emulation with static-key data plane and analytically projected end-to-end costs (Sec. 6.1 p.14; Sec. 7 p.17).",
+   "Quoting Enclave serialization makes dense O(N^2) collectives impractical (~1-minute setup); applicability restricted to sparse DAGs/long-running pipelines (Sec. 7.5, p.28).",
+   "TCB includes guest kernel and eBPF verifier; post-boot kernel exploitation, availability attacks, traffic analysis and side channels are out of scope (Sec. 3.3 p.7-8; Sec. 5.1 p.13; Sec. 6.6 p.17)."
+  ],
+  "peer_reviewed": false,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "scopelliti2024understanding",
+  "title": "Understanding Trust Relationships in Cloud-Based Confidential Computing",
+  "status": "assessed",
+  "source_url": "https://lirias.kuleuven.be/retrieve/643b37f8-db58-4d19-afec-3a1c2581d3e5",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 0.5,
+  "Q4": 0.5,
+  "Q5": 1,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Abstract and Sec. 1 (p.1-2): explicit three-item contribution list (attestation-level hierarchy, blind trust in CSP, SEV-SNP case study on commercial CSPs).",
+   "Q2": "Sec. 4 System Model (p.3): standard TEE threat model, all software outside the CVM (hypervisor, other VMs) potentially malicious, TEE manufacturer trusted, availability/side channels/physical attacks out of scope; Sec. 5 (p.4-5) defines trust vs. trustworthiness w.r.t. the CSP.",
+   "Q3": "Sec. 6 (p.5-6): names AWS, Azure, GCP SEV-SNP CVMs and evaluation date 2024-03-26, /dev/sev-guest, AMDSEV snp-latest kernel attempt; no instance types, regions, firmware or kernel versions given.",
+   "Q4": "Sec. 6-6.1 (p.5-6): qualitative empirical assessment 'based both on public documentation and direct experiments' (fetching raw reports, checking reproducible AWS firmware measurement, custom bootloader/kernel/IMA); no metrics, repetitions or performance evaluation.",
+   "Q5": "Sec. 6 (p.6): results are 'a snapshot of the current state ... some of our findings may not hold in the future'; image upload and secure boot claims not verified; Sec. 6.2 (p.6-7) userspace agents (cloud-init, Azure VM Agent) not evaluated.",
+   "Q6": "No code or data released; only cited documentation archived on the Internet Archive (footnote 1, p.6)."
+  },
+  "tee": [
+   "AMD SEV-SNP"
+  ],
+  "hardware": "Not specified (commercial-cloud AMD SEV-SNP CVMs; AMD Secure Processor accessed via /dev/sev-guest).",
+  "platform": "Public cloud: AWS, Microsoft Azure, Google Cloud Platform (multi-tenant on-demand SEV-SNP CVMs; GCP in public preview at the time).",
+  "workloads": "None (no application workload); analysis of CVM boot chain and attestation (raw SNP report retrieval, firmware measurement reproduction, custom bootloader/kernel with IMA)",
+  "main_results": [
+   "Table 1: Nominal AL \"4 4 4\" vs. Trustworthy AL \"2 0 1\" for AWS, Azure and GCP respectively (results dated 2024-03-26) (Table 1, p.6)",
+   "\"On Azure, a verifier can obtain an attestation report but cannot verify its freshness, hence replay attacks are possible and the CSP must be trusted for all attestation levels (trustworthy AL0)\" (Sec. 6.1, p.6)",
+   "\"only AWS offers an open source firmware that can be reproducibly built\"; Azure and GCP boot proprietary firmware without published reference measurements (Sec. 6.1, p.6)",
+   "\"no CSP currently supports trustworthy attestation of kernel components\" (vTPM in hypervisor on AWS/GCP, in unreviewable firmware on Azure) (Sec. 6.1, p.6)"
+  ],
+  "operational_aspects": [
+   "Reference values: Azure and GCP do not publish firmware reference measurements, so verifiers cannot compare launch measurements; CSP-provided reference values or third-party services (e.g., Intel Trust Authority) only shift trust (Sec. 5 p.5; Sec. 6.1 p.6).",
+   "Attestation chain beyond firmware depends on CSP-managed vTPMs (hypervisor-hosted on AWS/GCP, paravisor firmware on Azure) and on CSP guest agents (cloud-init, Azure Linux VM Agent) that can run privileged commands (Sec. 6.1-6.2, p.6).",
+   "Managed CC providers (Anjuna, Edgeless, Enclaive) hide attestation behind their own attestation service and cannot raise the trustworthy AL; local initialization + live migration proposed as a future path (Sec. 6.2, p.6-7)."
+  ],
+  "stated_limitations": [
+   "Findings are a point-in-time snapshot (2024-03-26) of evolving cloud offerings (Sec. 6, p.6).",
+   "Image upload and CSP secure-boot claims were not experimentally verified (Sec. 6.1, p.6).",
+   "Userspace software after root filesystem (cloud-init, CSP agents) was not evaluated (Sec. 6.2, p.6)."
+  ],
+  "peer_reviewed": true,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "jing2025using",
+  "title": "Using Recursive Attestation to Scale Trust in Modern Heterogeneous Cloud Architectures",
+  "status": "inaccessible",
+  "source_url": null,
+  "Q1": null,
+  "Q2": null,
+  "Q3": null,
+  "Q4": null,
+  "Q5": null,
+  "Q6": null,
+  "evidence": {
+   "access_attempts": "No arXiv id; arXiv API title search returned no entries. Semantic Scholar lists only the ACM DL copy (HYBRID OA, CC-BY) with no green OA mirror. ACM DL returned HTTP 403 twice (dl.acm.org/doi/pdf/... and doi.org resolver) to automated requests; per protocol, source abandoned."
+  },
+  "tee": null,
+  "hardware": null,
+  "platform": null,
+  "workloads": null,
+  "main_results": null,
+  "operational_aspects": null,
+  "stated_limitations": null,
+  "peer_reviewed": null,
+  "vendor_affiliation": null
+ },
+ {
+  "key": "ott2023universal",
+  "title": "Universal Remote Attestation for Cloud and Edge Platforms",
+  "status": "inaccessible",
+  "source_url": null,
+  "Q1": null,
+  "Q2": null,
+  "Q3": null,
+  "Q4": null,
+  "Q5": null,
+  "Q6": null,
+  "evidence": {
+   "access_attempts": "No arXiv id (Semantic Scholar externalIds list only DBLP/DOI; arXiv API title search returned no entries). Only OA copy is ACM DL (HYBRID, CC-BY), which had already returned two HTTP 403 responses to automated requests in this run, so the source was abandoned per protocol."
+  },
+  "tee": null,
+  "hardware": null,
+  "platform": null,
+  "workloads": null,
+  "main_results": null,
+  "operational_aspects": null,
+  "stated_limitations": null,
+  "peer_reviewed": null,
+  "vendor_affiliation": null
+ },
+ {
+  "key": "vahldiekoberwagner2025proving",
+  "title": "Proving Attributes About Confidential Compute Services with Validation and Endorsement Services",
+  "status": "inaccessible",
+  "source_url": null,
+  "Q1": null,
+  "Q2": null,
+  "Q3": null,
+  "Q4": null,
+  "Q5": null,
+  "Q6": null,
+  "evidence": {
+   "access_attempts": "No arXiv id; arXiv API title searches returned no entries. Semantic Scholar reports openAccessPdf status CLOSED (IEEE Xplore, paywalled) with no alternative copy; paywalled publisher PDFs not attempted per protocol."
+  },
+  "tee": null,
+  "hardware": null,
+  "platform": null,
+  "workloads": null,
+  "main_results": null,
+  "operational_aspects": null,
+  "stated_limitations": null,
+  "peer_reviewed": null,
+  "vendor_affiliation": null
+ },
+ {
+  "key": "su2026trustweave",
+  "title": "TrustWeave: Integrity Measurement and Attestation For Multi-Cloud LLMs",
+  "status": "inaccessible",
+  "source_url": null,
+  "Q1": null,
+  "Q2": null,
+  "Q3": null,
+  "Q4": null,
+  "Q5": null,
+  "Q6": null,
+  "evidence": {
+   "access_attempts": "No arXiv id; arXiv API title search ('TrustWeave') returned no entries. Semantic Scholar lists only the ACM DL copy (HYBRID OA, CC-BY). ACM DL had already returned two HTTP 403 responses to automated requests in this run, so the source was abandoned per protocol."
+  },
+  "tee": null,
+  "hardware": null,
+  "platform": null,
+  "workloads": null,
+  "main_results": null,
+  "operational_aspects": null,
+  "stated_limitations": null,
+  "peer_reviewed": null,
+  "vendor_affiliation": null
+ },
+ {
+  "key": "bing2026intcc",
+  "title": "INTCC: A Framework for Interactive Confidential Computing",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2609.35552",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 0.5,
+  "Q4": 0.5,
+  "Q5": 1,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Abstract (p.1) and contribution list in Sec. 1 (p.2): interactive CC paradigm, IntCC framework (proxy dispatch, lattice IFC, ZK verifiable execution), SEV-SNP implementation and evaluation.",
+   "Q2": "Sec. 3.3 Threat Model (p.3-4): CSP untrusted (controls hypervisor/host OS, cannot break TEE isolation); data processors untrusted by data owners; auditors untrusted by processors; explicit confidentiality/integrity/verifiability goals; Controller explicitly excluded from TCB (Sec. 4.1, p.5).",
+   "Q3": "Sec. 6 Experimental Setup (p.9): AMD EPYC 9334, SEV-SNP, NVIDIA H100 via PCIe passthrough, Ubuntu 24.04.3 LTS, Confidential Containers; no SNP firmware/kernel/CoCo/Kata versions, GPU CC-mode status or model/library versions given.",
+   "Q4": "Sec. 6.1 (p.9-10): baseline = monolithic Confidential Container; overhead = relative end-to-end latency increase; workloads (PEFT fine-tuning of Pythia 160M-6.9B, Llama-3-8B, Qwen3-8B on CNN/DailyMail, XSum, Alpaca; TPC-H SF=10 with Dask/DuckDB/Pandas); Table 2 breakdown. Number of repetitions/variance not reported.",
+   "Q5": "Sec. 7 Discussion (p.12): 'We reflect on the limitations of IntCC' - ZK proving cost, reliance on expressiveness/correctness of data-owner policies, no protection against covert channels; Sec. 4.4.3 (p.8) narrowed verification scope.",
+   "Q6": "No code/artifact URL in the paper (GitHub links appear only in references to third-party projects)."
+  },
+  "tee": [
+   "AMD SEV-SNP"
+  ],
+  "hardware": "AMD EPYC 9334 with SEV-SNP; NVIDIA H100 GPU attached via PCIe passthrough (GPU confidential-computing mode not stated).",
+  "platform": "Bare-metal server (on-premises), Ubuntu 24.04.3 LTS host, Confidential Containers (Kata) sandbox.",
+  "workloads": "Interactive LLM fine-tuning with Hugging Face PEFT: Pythia 160M/1B/2.8B/6.9B, Llama-3-8B, Qwen3-8B on CNN/DailyMail, XSum, Alpaca; Exploratory data analysis on TPC-H SF=10 with Dask, DuckDB, Pandas; Security evaluation: data exfiltration / gradient inversion attempts, DP-sanitized gradient utility",
+  "main_results": [
+   "\"incurring a practical overhead of less than 5% for LLM fine-tuning and under 17% for data analysis relative to baseline execution\" (Abstract, p.1)",
+   "Fine-tuning overheads \"of 4.50% for CNN/DailyMail, 4.55% for XSum, and 4.53% for Alpaca\"; \"For Llama-3-8B, IntCC was only 0.81% slower ... the overhead for Qwen3-8B was strictly controlled at 0.75%\" (Sec. 6.1.1, p.9-10)",
+   "Data analysis: \"Pandas incurred the lowest end-to-end overhead of 6.32%, followed by Dask with a moderate overhead of 11.16%, while DuckDB exhibited the highest percentage overhead at 16.56%\" (Sec. 6.1.2, p.10)",
+   "Overhead breakdown: ZK proof 8.57-9.27 s per workload (e.g., Finetune \"9.27 (33.5%)\"), proxy system up to \"28.06 (76.3%)\" for Dask (Table 2, p.10)"
+  ],
+  "operational_aspects": [
+   "Deployed on SEV-SNP via Confidential Containers/Kata; notes that CoCo production profiles disable interactive features such as kubectl exec because they break the attestation chain of trust (Sec. 1, p.1; Sec. 5-6, p.8-9).",
+   "Runtime embeds a SHA-256 commitment of the execution trace into the hardware attestation report; auditors verify the report against the Runtime's expected static measurement (reference value) and then verify an SP1 zero-knowledge proof of policy compliance (Sec. 4.4.1-4.4.2, p.8).",
+   "ZK proof generation (~8.6-9.3 s per task) is identified as the dominant cost that may bottleneck higher audit frequency or larger distributed deployments (Table 2 p.10; Sec. 7 p.12)."
+  ],
+  "stated_limitations": [
+   "Zero-knowledge proof generation is not lightweight enough for interactive workloads and may become a bottleneck at higher audit frequency/scale (Sec. 7, p.12).",
+   "Security depends on expressiveness/correctness of data-owner security policies; custom declassification logic not yet supported (Sec. 7, p.12).",
+   "No defense against covert channels (timing, termination, scheduling, resource contention) (Sec. 7, p.12)."
+  ],
+  "peer_reviewed": false,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "song2025fimfs",
+  "title": "FIMFS: A Fine-Grained in-Memory Secure Storage System for Distributed Confidential Containers",
+  "status": "inaccessible",
+  "source_url": null,
+  "Q1": null,
+  "Q2": null,
+  "Q3": null,
+  "Q4": null,
+  "Q5": null,
+  "Q6": null,
+  "evidence": {
+   "access_attempts": "No arXiv id; arXiv API title search returned no entries. Semantic Scholar reports openAccessPdf status CLOSED (IEEE, paywalled) with no alternative copy; paywalled publisher PDFs not attempted per protocol."
+  },
+  "tee": null,
+  "hardware": null,
+  "platform": null,
+  "workloads": null,
+  "main_results": null,
+  "operational_aspects": null,
+  "stated_limitations": null,
+  "peer_reviewed": null,
+  "vendor_affiliation": null
+ },
+ {
+  "key": "brasser2022trusted",
+  "title": "Trusted Container Extensions for Container-based Confidential Computing",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2205.05747",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 0.5,
+  "Q4": 0.5,
+  "Q5": 0.5,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Abstract (p.1) and 'Contributions' list in Sec. I (p.2): TCX architecture, Docker/Kata integration on AMD SEV, transparent secure channel, security and performance evaluation.",
+   "Q2": "Sec. III Adversary Model (p.3): inherits SEV-SNP model - adversary controls host kernel/hypervisor, can spawn malicious VMs, monitor network, non-invasive physical attacks; side channels and DoS out of scope; hardware TCB (PSP, memory controller/AES engine) and Root VM as software TCB explicitly stated. Requirements R1-R8 in Sec. IV (p.3).",
+   "Q3": "Sec. VII-B Experiment Setup (p.7): DELL PowerEdge server with AMD EPYC 7262 8-core, 32 GB RAM, 512 GB SATA SSD, 1 GbE link to Lenovo ThinkStation P330 (i7-8700K) load generator; Ubuntu 20.04 VM (p.8); sev-tool, Kata, QEMU device list (Sec. VI, p.4-5). No SEV firmware, host/guest kernel, QEMU or Kata versions.",
+   "Q4": "Sec. VII-B (p.7-8): baselines native container / Kata non-SEV VM / SEV VM / SC-VM; NGINX & Apache via Siege across vCPU/RAM configs, redis-benchmark (255 connections, 256 B), NGINX+CGI+MariaDB use case, secure-channel microbenchmark, SPEC2017; metrics throughput/run time, memory/disk (Table III). Number of runs/variance not reported.",
+   "Q5": "No dedicated limitations section; only scattered remarks: secure-channel bottleneck attributed to userland implementation (p.8), SC-VM needs 1 GB RAM to boot (p.8), side channels/DoS excluded (p.3).",
+   "Q6": "No code or artifact URL provided."
+  },
+  "tee": [
+   "AMD SEV"
+  ],
+  "hardware": "AMD EPYC 7262 8-core (DELL PowerEdge server, 32 GB RAM, 512 GB SATA SSD); load generator Lenovo ThinkStation P330 with Intel i7-8700K. Implementation uses plain SEV via sev-tool; adversary model taken from SEV-SNP; TDX/CCA discussed as future targets only.",
+  "platform": "Bare-metal on-premises server (no public cloud), Docker + Kata Containers on QEMU/KVM.",
+  "workloads": "SPEC2017 (compute); NGINX and Apache web servers benchmarked with Siege under varying vCPU/RAM; Redis (redis-benchmark); NGINX + Python CGI + MariaDB across two SC-VMs (use case); Secure-channel connection microbenchmark",
+  "main_results": [
+   "\"Our evaluation shows that our implementation induces a low performance overhead of 5.77% on the standard SPEC2017 benchmark suite\" (non-SEV VM 4.92%, SEV VM 5.19%) (Abstract p.1; Sec. VII-B p.8)",
+   "NGINX: \"A SC-VM induces an overhead of 22.1% on throughput, which results in 11.82% overhead relative to the standard VM\"; Apache: \"SC-VMs induce an overhead of 13.36%\" (Sec. VII-B, p.7)",
+   "Redis: \"a non-SEV VM introduces an overhead of 11.95%, while a SC-VM introduces a overhead of 12.09%\" (Sec. VII-B, p.7)",
+   "Multi-container use case \"achieved 709 requests per second, while the baseline achieved 1174 ... a performance impact of 39.6%\"; secure channel \"72.97 new connections per second\" (Sec. VII-B, p.8)"
+  ],
+  "operational_aspects": [
+   "Lifecycle: a trusted third-party Deploy System attests each host and deploys one Root VM per host (via sev-tool); the Root VM attests every Secure Container VM, issues its certificate and injects owner/Root VM certificates; owners then send the image key over a mutually authenticated channel (Sec. V-A, p.4; Sec. VI, p.5).",
+   "Certificate management: CA hierarchy with intermediate CAs per role; instead of revocation lists, the Deploy System publishes a list of currently valid Root VM certificates that owners pull (Sec. VI-C p.5; p.6).",
+   "Images are uploaded encrypted to a Host Service over HTTPS and protected with dm-verity/dm-crypt/dm-integrity; resource cost: SC-VM needs 1 GB RAM to boot, NGINX in SC-VM uses 560 MB disk/1024 MB memory vs. 260 MB/758 MB in a plain VM (Sec. VI p.5; Table III, Sec. VII-C p.8)."
+  ],
+  "stated_limitations": [
+   "Secure-channel throughput limited by the userland implementation (only ~15% performance with non-virtualization-aware devices) (Sec. VII-B, p.8).",
+   "Higher memory/disk footprint: SC-VM requires 1 GB RAM to boot and load an encrypted image (Sec. VII-C, p.8).",
+   "Side-channel and denial-of-service attacks out of scope (Sec. III, p.3)."
+  ],
+  "peer_reviewed": false,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "galanou2023trustworthy",
+  "title": "Trustworthy confidential virtual machines for the masses",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2402.15277",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 0.5,
+  "Q5": 0.5,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Abstract (p.1) and contribution list in Sec. 1 (p.2): Revelio enables tamper-proof deployment of SEV-SNP web-facing CVMs and seamless end-user attestation via a web extension.",
+   "Q2": "Sec. 3.2 Threat model (p.4-5) per lifecycle phase (provisioning, occupancy, decommissioning): only CPU + AMD-SP trusted; cloud provider and service provider untrusted by end-users; MITM and migration considered; DoS and ciphertext side channels out of scope.",
+   "Q3": "Sec. 6.2 (p.11): AMD EPYC 7313 16-core, 112 GB RAM, host Ubuntu 20.04.6 with Linux 5.19.0-rc6 + SEV-SNP patches, guest Ubuntu 20.04.5 with Linux 5.17.0-rc6 + SNP patches; dm-crypt/dm-verity parameters (p.12); client Apple M2, macOS 13.3.1, Firefox, Selenium 4.12 (p.12). SEV-SNP firmware, QEMU and OVMF versions not reported.",
+   "Q4": "Sec. 6.3-6.4 (p.11-13): first-boot service latencies for two use cases (Table 1), dd-based I/O latency (4 kB blocks, up to 256 MB) for dm-crypt/dm-verity, certificate operations (Table 2), browser attestation latency via Selenium (Table 3). Averages reported; number of repetitions and variance not stated. Security analysis is argumentative (Sec. 6.1).",
+   "Q5": "No dedicated limitations section; scattered remarks: only Firefox supports required extension APIs (Sec. 5.3.2, p.11), secure distribution of expected measurements out of scope (p.10), per-request validation overhead removable only with browser changes (Sec. 6.4, p.13).",
+   "Q6": "No code or artifact URL for Revelio in the paper."
+  },
+  "tee": [
+   "AMD SEV-SNP"
+  ],
+  "hardware": "AMD EPYC 7313 16-core, 112 GB RAM (server); client Apple M2 notebook (16 GB RAM).",
+  "platform": "Bare-metal lab server (KVM/QEMU with OVMF, measured direct boot); no public cloud evaluated.",
+  "workloads": "CryptPad collaboration office suite server (stateful VM); Internet Computer Boundary Node (replicated protocol proxy, nginx + FastCGI); First-boot services (dm-crypt, dm-verity, identity/CSR creation); dd read/write I/O microbenchmarks; Browser-based remote attestation via Firefox extension (Selenium)",
+  "main_results": [
+   "First boot: \"dm-verity verify 4680 3340\" ms, i.e. \"25.94 48.61\" % overhead for Boundary Node/CryptPad, against total boot times of \"22.725 s and 10.211 s\" (Table 1 p.11; Sec. 6.3 p.12)",
+   "dm-crypt read overhead \"minimum ... 1.99% and the average is 26.32%\", writes \"0.35% and 12.03%\"; dm-verity reads show \"on average a 9.35× slowdown\" (Sec. 6.3.1, p.12)",
+   "\"remotely attesting a Revelio VM takes (including accessing the web page) 778.9 ms on average\", of which the AMD key server VCEK fetch takes \"427.3 ms\"; subsequent access \"115.0 ms\" vs. plain GET \"100.9\" ms (Sec. 6.4, Table 3, p.12-13)",
+   "SSL certificate generation 2996 ms; attestation evidence retrieval 17 ms and validation 13 ms (Table 2, p.12)"
+  ],
+  "operational_aspects": [
+   "Reference values: reproducible image builds (CI/GitLab runner, pinned base Docker image) yield expected measurements; measured direct boot covers kernel/initrd/cmdline incl. dm-verity root hash; expected values are hard-coded at build time or fetched from a (e.g., blockchain-based) Trusted Registry; obsolete hashes revoked at each image rollout to prevent rollback (Sec. 3.4.1, 5.1, 5.3 p.8-9; Sec. 6.1.4 p.11).",
+   "Verification collateral: ARK/ASK/VCEK fetched from AMD KDS using Chip ID and TCB version; VCEK can be cached until the SEV-SNP firmware (TCB) is updated (Sec. 5.3 p.9; Sec. 6.4 p.12).",
+   "Fleet operation: a service-provider node attests all VMs (measurement, CSR hash in REPORT_DATA, Chip ID and IP allow-lists), obtains a certbot certificate and a leader distributes the TLS key to attested peers; renewal every 90 days; disk sealing key derived from the measurement (Sec. 5.2-5.3.1 p.9-10; Sec. 6.3.2 p.12)."
+  ],
+  "stated_limitations": [
+   "Only Mozilla Firefox provides the extension APIs needed; eliminating per-request connection validation overhead would require browser modification (Sec. 5.3.2 p.11; Sec. 6.4 p.13).",
+   "Secure registration/distribution of expected measurements to end-users beyond manual/opportunistic schemes is out of scope; opportunistic learning requires an untampered first contact (Sec. 5.3.2, p.10).",
+   "Denial-of-service and ciphertext side-channel attacks are out of scope (Sec. 3.2, p.5)."
+  ],
+  "peer_reviewed": true,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "tian2024sras",
+  "title": "SRAS: Self-governed Remote Attestation Scheme for Multi-party Collaboration",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2407.03745",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 0.5,
+  "Q4": 0.5,
+  "Q5": 0.5,
+  "Q6": 1,
+  "evidence": {
+   "Q1": "Abstract (p.1) and contribution list in Sec. 1 (p.3): self-governed RA scheme with Relying Party Enclaves forming a virtual verifiable network, open-source prototype, performance characterization.",
+   "Q2": "Sec. 3.1 Threat Model (p.4): each party trusts only its local root secrets; OS/hypervisor/host apps and network untrusted (MITM, replay); SGX hardware and Intel-provided enclaves and TCB info trusted; memory corruption and side channels out of scope.",
+   "Q3": "Sec. 5 (p.10) Gramine v1.4, Hyperledger Fabric v1.4, RA-TLS; Sec. 6.2 (p.11) Intel Xeon Platinum 8352Y @2.20GHz, 16 GB RAM, 8 logical cores, Ubuntu 20.04. DCAP/PCCS, SGX driver/kernel versions and whether the machine is bare metal or a VM are not given; number of parties not stated.",
+   "Q4": "Sec. 6.2 (p.11-12): per-phase latency averaged over 10000 runs (Table 4). Evaluation excludes evidence download time from the virtual network, has no baseline, single machine, multi-party topology/scale not described.",
+   "Q5": "No dedicated limitations discussion; Sec. 7 Discussion (p.12) covers TCB upgrades, third-party support and logging as features. Only scoping remarks: evidence download latency excluded as 'out of our control' (Sec. 6.2, p.11), memory-corruption/side-channel attacks out of scope (Sec. 3.1, p.4).",
+   "Q6": "Open source: https://github.com/M-Party/Self-governed-Remote-Attestation-Scheme (Sec. 1, p.3); URL resolved (HTTP 200) on 2026-12-06."
+  },
+  "tee": [
+   "Intel SGX"
+  ],
+  "hardware": "Intel Xeon Platinum 8352Y @ 2.20 GHz, 16 GB RAM, 8 logical cores (SGX with DCAP).",
+  "platform": "Not specified (single machine running Ubuntu 20.04; bare metal vs. cloud VM not stated). Motivated by multi-party public cloud use.",
+  "workloads": "SRAS protocol phases: Registration, RPE Mutual Attestation, Local Verification of privacy enclaves, Collaborative Preparation (RA-TLS secure channel) using Gramine enclaves and Hyperledger Fabric as evidence exchange network",
+  "main_results": [
+   "Table 4 total latency: Registration \"121.1\" ms, Mutual Attestation \"182.7\" ms, Local Verification \"196.5\" ms, Collaborative Preparation \"87.6\" ms (Table 4, p.12)",
+   "\"We observe that the total latency for all phases is much less than 0.5 seconds\" (Sec. 6.2, p.12)",
+   "PE certificate verification averages \"6.3ms\", \"approximately 7% of the total latency in the Collaborative Preparation phase\" (Sec. 6.2, p.11)"
+  ],
+  "operational_aspects": [
+   "Reference values are agreed in a consensus policy (Session ID, TCB entries per FMSPC with collateral, out-of-date TCB list, allowed QE IDs, MRENCLAVE/MRSIGNER/ISV fields); the policy hash is bound into the DCAP quote and compared during RPE mutual attestation (Listing 1, Sec. 4, p.5-6; Sec. 6.1, p.11).",
+   "TCB updates: SRAS lets parties run different TCB platform versions so collaboration continues as long as other participants accept the current TCB bound to the policy, addressing users who defer Intel TCB upgrades (Sec. 7, p.12).",
+   "Verifier operation is decentralized (each party runs its own RPE; evidence exchanged via Hyperledger Fabric smart contracts); optional independent third party can audit/publish RPE measurements and issue deployment keys; RA results are logged and signed with CA-issued keys (Sec. 5 p.10-11; Sec. 7 p.12)."
+  ],
+  "stated_limitations": [
+   "Latency of downloading evidence from the virtual network was excluded from evaluation as it depends on the plug-in implementation (Sec. 6.2, p.11).",
+   "Memory corruption and side-channel attacks on enclaves, and security of the entire software stack, are out of scope (Sec. 3.1, p.4).",
+   "If the virtual network (blockchain) is compromised, RPEs refuse to operate and human intervention is required to restore operation (Sec. 6.1, p.11)."
+  ],
+  "peer_reviewed": false,
+  "vendor_affiliation": true
+ },
+ {
+  "key": "mao2026towards",
+  "title": "Towards Verifiable Trust Proof for Trusted Confidential Virtual Machines",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2405.01030",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 0.5,
+  "Q6": 0,
+  "evidence": {
+   "access_note": "Assessed from the arXiv preprint linked by Semantic Scholar as the green OA copy of the TNSE article (arXiv title: 'Towards Trust Proof for Secure Confidential Virtual Machines'); content may differ from the journal version.",
+   "Q1": "Abstract (p.1) and Sec. I (p.2): weaknesses W1-W3 of prior vTPM approaches stated and T3CVM components (TR-Manager, CN-TPMCVM, CN-CDriver) proposed with formal analysis and prototype evaluation.",
+   "Q2": "Sec. III.A Threat Model (p.5): cloud node insecure except hardware; threats to vTPM launch, runtime and NVRAM (binding attacks) and to ACVM-vTPM channel (eavesdropping/redirection); TEE vulnerabilities, physical/ciphertext side channels, crypto attacks, IMA TOCTOU and DoS out of scope; User Node assumed secure (Sec. IV.A).",
+   "Q3": "Sec. VI.B (p.11): user-trusted server Intel i5-13600K/32 GB, Ubuntu 22.04 kernel 6.1.0, OpenSSL 1.1.1q, libtpms 0.9.6; Cloud Node AMD EPYC 7763 64-core/256 GB, Ubuntu 22.04 kernel 6.1.0, QEMU 7.2.0, OVMF edk2-stable202205, guest Ubuntu 20.04 kernel 6.5.0 (AMD AMDSEV stack). SEV firmware version not given.",
+   "Q4": "Sec. VI.B (p.11-12): boot time per phase averaged over 1000 launches x 5 sets (Table II); each TPM command (tpm2-tools) run 1000 times x 3 experiments vs. two baselines (Table III); comparison with CoCoTPM using its published numbers (Table IV). Security assessed by ProVerif (appendix in supplementary file).",
+   "Q5": "No limitations section; only threat-model scoping (Sec. III.A, p.5), explanation of overhead sources (OVMF ~2.5x, ~45% TPM command overhead, p.11-12) and note that CoCoTPM comparison relies on published data because it is not available (p.11-12).",
+   "Q6": "No code or artifact URL for T3CVM."
+  },
+  "tee": [
+   "AMD SEV"
+  ],
+  "hardware": "Cloud Node: AMD EPYC 7763 64-core, 256 GB RAM (AMD SEV); user-trusted entity: Intel i5-13600K, 32 GB RAM.",
+  "platform": "Bare-metal two-server LAN testbed emulating a cloud node and a user-trusted node (QEMU/KVM, AMDSEV software stack); no public cloud.",
+  "workloads": "ACVM boot (OVMF, kernel, user-space initialization) with/without encrypted image; TPM 2.0 commands via tpm2-tools (GetRandom, PCR Read/Extend, Hash, RSA/AES encrypt/decrypt, Create, Sign, Verify)",
+  "main_results": [
+   "ACVM boot, OVMF execution time: \"26.556s\" (ours with encrypted image), \"12.973s\" (ours), \"5.263s\" (regular CVM); kernel initialization \"6.089s\" / \"3.207s\" / \"2.458s\" (Table II, p.11)",
+   "\"our approach adds about 45% additional overhead on average for TPM command execution compared to ACVM+CVM (vTPM)\"; \"about 67% overhead in small data-volume TPM commands ... and about 40% in large data-volume commands\" (Sec. VI.B.2, p.12)",
+   "\"ACVM+CVM (vTPM) imposes less than 10% additional overhead on the execution time of all TPM commands compared to ACVM+vTPM\" (Sec. VI.B.2, p.12)",
+   "Overhead vs. CoCoTPM: Create \"58.0ms\" (CoCoTPM) vs. \"36.9ms\" (ours); PCR Read \"11.0ms\" vs. \"6.2ms\" (Table IV, p.12)"
+  ],
+  "operational_aspects": [
+   "A user-trusted TR-Manager acts as root of trust and lifecycle manager: it launches the CN-TPMCVM in the cloud node via the SEV Guest Owner DH channel, stores its initialization and boot measurements as reference values, and keeps per-user VM-List/TPM-List with image, VM and TPM-state keys (Sec. IV.B, p.6).",
+   "Trust chain: TR-Manager + cloud-node firmware act as CRTM for the ACVM; measurements of firmware, kernel and applications extended into a CVM-hosted vTPM whose state file is encrypted with a per-VM key, mitigating NVRAM binding and malicious vTPM binding (Sec. IV.C-D, p.7-8).",
+   "Certificate/PKI operation: a CA issues certificates to cloud nodes; user node root key signs CN-TPMCVM root-key certificates; TLS protects TR-Manager communications (Sec. IV.A-B, p.5-6)."
+  ],
+  "stated_limitations": [
+   "Threats to the TEE itself, physical and ciphertext side-channel attacks, cryptographic attacks, IMA TOCTOU and DoS are out of scope (Sec. III.A, p.5).",
+   "Encrypted image and modified OVMF add substantial boot overhead (OVMF ~2.1x slower with encrypted image; ~2.5x slower than a regular CVM without) (Sec. VI.B.1, p.11).",
+   "CoCoTPM comparison uses that paper's published numbers because the system is not available (Sec. VI.B.2, p.11-12)."
+  ],
+  "peer_reviewed": true,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "sinaki2026trustmee",
+  "title": "TrustMee: Self-Verifying Remote Attestation Evidence",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2602.13148",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 1,
+  "Q4": 1,
+  "Q5": 1,
+  "Q6": 1,
+  "evidence": {
+   "Q1": "Abstract (p.1) and contribution list in Sec. I (p.2): self-verifying evidence via WebAssembly Verification Components, Trustee implementation with SNP/TDX/SGX/Kata-policy/ReCFA components, security and performance analysis.",
+   "Q2": "Sec. III-B Adversary model (p.3-4): adversary controls network and Attester workload, CSP controls host OS/hypervisor; TEE attestation sound; Verifier Host/Relying Party not compromised; explicit trust boundaries (host-security TCB vs. result-correctness TCB) and untrusted inputs (evidence, endorsements, component).",
+   "Q3": "Sec. VI-C1 Experiment Setup (p.10): Intel Xeon Silver 4510T (12C/24T, up to 3.7 GHz), 251 GiB RAM, Ubuntu 24.04.3 host, Debian 13 container, Wasmtime v41.0.4, Python request driver; baselines Trustee with Intel QVL and pure-Rust dcap-qvl. Trustee version and provenance of evidence samples not stated, but full artifact published.",
+   "Q4": "Sec. VI-C (p.9-11): end-to-end latency from HTTP receipt to signed EAR, mean and s.d. over 50 runs per setting, warm-up request, cold vs. memory-warm starts, host-crypto variant, request size (Table I); compatibility and security evaluations (Sec. VI-A/B).",
+   "Q5": "Sec. VII-A 'Limitations and Trust Provisioning' (p.11): trust in authorized verification logic remains, PKI/key management for signers undefined; Sec. VII-D/F/G static composition, confidential provisioning left to future work, network-access trade-offs.",
+   "Q6": "Sec. X Open Science (p.14): https://github.com/elasticproject-eu/trustmee-artifact/tree/ndss (verifier + evaluation scripts); URL resolved (HTTP 200) on 2026-12-06."
+  },
+  "tee": [
+   "AMD SEV-SNP",
+   "Intel TDX",
+   "Intel SGX"
+  ],
+  "hardware": "Verifier host: Intel Xeon Silver 4510T (12 cores / 24 threads, up to 3.7 GHz), 251 GiB RAM. Hardware that produced the SNP/TDX/SGX evidence is not specified.",
+  "platform": "Single on-premises host; Trustee Attestation Service in a Docker container (Debian 13 on Ubuntu 24.04.3). No public cloud evaluated (Azure vTPM-wrapped variants discussed only).",
+  "workloads": "Attestation verification requests for AMD SNP, Intel TDX and Intel SGX evidence (warm and cold start); Layered Kata Containers agent-policy appraisal component (compatibility); ReCFA control-flow attestation component (compatibility); Attestation request size comparison",
+  "main_results": [
+   "\"The SNP WebAssembly Verification Component has 3.67× the native end-to-end latency\"; host-provided crypto \"reduces warm-start overhead from 3.67× to 1.47×, reducing the absolute increase to below 3 ms\" (Sec. VI-C, p.10)",
+   "\"The TDX and SGX components are respectively 3.17× and 2.7× slower than native drivers using the same pure-Rust dcap-qvl, but are 3.3% and 6.7% faster than Trustee's original Intel-QVL paths\" (Sec. VI-C, p.10)",
+   "Cold start: compilation \"takes 513.5±11.3 ms for SNP and 272.1±4.5 ms for TDX\", removed by caching (Sec. VI-C4, p.10)",
+   "\"TrustMee requests are smaller in five of the six evaluated configurations, with reductions of approximately 20–38% in four cases\"; stapling the full component adds \"approximately 3 to 4 MB\" (Sec. VI-C5, Table I, p.11)"
+  ],
+  "operational_aspects": [
+   "Verifier operation: platform-specific verification logic is distributed by TEE vendors/trusted projects as (optionally signed) Wasm components via untrusted OCI registries; the Verifier Host measures the component and puts its hash/signer in the EAR, so component identity is appraised like any reference value; pinning a hash prevents rollback, signer-only policies delegate version authorization (Sec. IV-V, p.4-9; Sec. VI-B, p.9).",
+   "Endorsements/collateral: TDX/SGX DCAP collateral fetched from Intel at runtime or stapled as a CMW endorsement; SNP VCEK/VLEK certificates stapled; only trusted-signed components may use WASI-HTTP to fetch collateral (Sec. V-B p.6-7; Sec. VII-G p.12).",
+   "Verifier maintenance burden scales with platform x deployment-envelope combinations (Trustee treats bare TDX, bare SNP, Azure TDX-over-vTPM and Azure SNP-over-vTPM as distinct platforms); hybrid deployments can keep native drivers for common TEEs and caching amortizes fetch/compile costs (Sec. I p.1; Sec. VII-E p.12; Sec. VIII-B p.12)."
+  ],
+  "stated_limitations": [
+   "Trust in platform-specific verification logic is not eliminated: an authorized but semantically faulty component can still produce incorrect claims; PKI/key management for trusted signers is not defined (Sec. VII-A, p.11).",
+   "WebAssembly crypto incurs slowdowns (3.67x for SNP) and cold starts add hundreds of ms of compilation (Sec. VI-C, p.10).",
+   "Layered composition is static; confidential provisioning of Verification Components is left to future work (Sec. VII-D/F, p.11-12)."
+  ],
+  "peer_reviewed": false,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "jamil2025leveraging",
+  "title": "Leveraging Confidential Computing for Secure Multi-Party Analytics in the Public Cloud",
+  "status": "assessed",
+  "source_url": "https://saspublishers.com/article/23342/download/",
+  "Q1": 0.5,
+  "Q2": 0,
+  "Q3": 0.5,
+  "Q4": 0.5,
+  "Q5": 0.5,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Abstract (p.870) and 'Research Objectives' (p.871): objectives listed but vague and partly mismatched with the work done (e.g., analysing homomorphic encryption and differential privacy); no explicit contribution statement.",
+   "Q2": "No threat model or trust-boundary section; only a passing mention of 'simulated adversary environments, which involved malicious cloud providers and compromised host environments' (p.873).",
+   "Q3": "Methodology/Experimental Setup (p.872-873): GCP n2d-standard-8, 'AMD EPYC 7B12', 8 vCPUs, 32 GB, Ubuntu 20.04, 500 GB balanced PD, Premium Tier network. No kernel, firmware, library or attestation-stack versions. Internally inconsistent: EPYC 7B12 is a Zen 2 (Rome) part, which does not support SEV-SNP (GCP SNP CVMs use Milan).",
+   "Q4": "p.872-875: encryption runs repeated 100 times, scalability averaged over 50 iterations, 10,000 attestation rounds, results with ± values (Tables 1-5). However, the C++ analytics implementation, the HE/MPC baselines behind Table 6 (1500%/800%) and the claimed ProVerif/TLA+, penetration testing and 30-day reliability results are not described or reported.",
+   "Q5": "'Limitations and Future Work' (p.875) and Conclusion (p.876): only future-work items (>20 parties, ML algorithms, cross-cloud, post-quantum); no threats to validity discussed.",
+   "Q6": "No code or data availability statement; datasets synthetic and not released."
+  },
+  "tee": [
+   "AMD SEV-SNP"
+  ],
+  "hardware": "As stated: GCP n2d-standard-8 with 'AMD EPYC 7B12' (8 vCPUs, 32 GB RAM), SEV-SNP enabled. Inconsistent: EPYC 7B12 (Rome/Zen 2) cannot run SEV-SNP.",
+  "platform": "Google Cloud Platform (Confidential VM, n2d-standard-8, Premium Tier network).",
+  "workloads": "AES-256-GCM encryption/decryption of 10-500 MB; Multi-party SUM/JOIN/STATS analytics over synthetic healthcare (50-500 MB), financial (100 MB-1 GB) and research (25-250 MB) datasets with 2-20 parties; Remote attestation (10,000 rounds)",
+  "main_results": [
+   "\"We have a performance overhead of 22.3 per cent compared to non-homomorphic methods, which is significantly less than the overhead incurred using homomorphic encryption (1,500 per cent) and insecure multi-party computation (800 per cent)\" (Abstract, p.870)",
+   "\"The system is able to attain an encryption throughput of 260MB/s\"; Table 1 500 MB throughput \"264.2 ± 6.4\" MB/s (Abstract p.870; Table 1, p.874)",
+   "Table 2: Attestation \"156.7 ± 8.9\" ms; Data Sealing overhead \"20.3%\"; Secure Analysis \"16.7%\" (p.874)",
+   "Table 4: \"Attestation Success Rate 99.98%\", \"False Positive Rate 0.001%\", Key Establishment \"89.3 ± 4.2 ms\" (p.874)"
+  ],
+  "operational_aspects": [
+   "Attestation service uses an unspecified challenge-response protocol; attestation (156.7 ms) treated as a one-time cost per session (p.872; p.875).",
+   "Infrastructure metrics collected via Google Cloud Monitoring; claims 30-day availability/MTBF monitoring and fault injection with failover drills, but reports no results (p.872-873).",
+   "Compliance mapping of controls to NIST CSF, HIPAA and GDPR claimed, without detail (p.873)."
+  ],
+  "stated_limitations": [
+   "Performance degrades beyond ten parties; deployments with more than 20 parties require optimization (p.875-876).",
+   "Only basic analytics supported; more complex ML algorithms inside enclaves are future work (p.875).",
+   "Cross-cloud deployment and post-quantum cryptography not addressed (p.875-876)."
+  ],
+  "peer_reviewed": true,
+  "vendor_affiliation": false
+ },
+ {
+  "key": "asad2026confidential",
+  "title": "C8s: A Confidential Kubernetes Architecture",
+  "status": "assessed",
+  "source_url": "https://arxiv.org/pdf/2604.26974",
+  "Q1": 1,
+  "Q2": 1,
+  "Q3": 0,
+  "Q4": 0,
+  "Q5": 1,
+  "Q6": 0,
+  "evidence": {
+   "Q1": "Abstract (p.1), Sec. 1.2 Problem Statement and 1.3 Scope (p.2-3); Sec. 10 (p.45): 'The contribution of this paper is a single claim' - attested confidentiality for Kubernetes without bringing the control plane into the trust boundary.",
+   "Q2": "Sec. 3 Threat Model (p.6-8): assets, trusted/untrusted components (Table 1: hardware vendor, TEE code and CDS trusted; cloud provider/hypervisor, host OS, network, Kubernetes control plane, operators, storage untrusted), physical-host trust assumption, attacks addressed and not addressed.",
+   "Q3": "Architecture/design document; no implementation environment, hardware models, cloud instance types or software versions reported (a 'reference implementation' using AGE is mentioned, p.6).",
+   "Q4": "No empirical evaluation; only analytical remarks (e.g., ~64 B header per extra recipient, p.6; qualitative startup-latency trade-offs, Table p.20).",
+   "Q5": "Sec. 9.1 Trust Assumptions and Sec. 9.4 Limitations (p.43-45): CDS compromise consequences, no GPU protection without CC mode, side channels, digest-based (not runtime) enforcement, availability; Sec. 3.4 physical attacks (TEE.Fail, Battering RAM, BadRAM) out of scope; open directions in Sec. 10.",
+   "Q6": "No code or artifact released; attested build system (Kettle) deferred to a separate publication (Sec. 1.3, p.3).",
+   "affiliation_note": "All authors are from Confidential.ai, a commercial confidential-computing company describing its own platform (not a TEE/GPU/cloud vendor per protocol definition, hence vendor_affiliation=false; industry conflict of interest should be noted)."
+  },
+  "tee": [
+   "AMD SEV-SNP",
+   "Intel TDX",
+   "NVIDIA GPU Confidential Computing (CC mode)"
+  ],
+  "hardware": "Not reported (design only); NVIDIA H100 and later GPUs with CC mode mentioned as supported class (Sec. 2.1, p.4).",
+  "platform": "Target: managed Kubernetes on public cloud (AKS, EKS, GKE with confidential node pools, or peer-pod per-pod CVMs on Azure CVM, AWS SNP instances, GCP Confidential VM) and bare-metal per-pod CVMs; no deployment measured.",
+  "workloads": "None evaluated; target workloads: LLM/AI inference, protection of model weights, training/fine-tuning on sensitive data",
+  "main_results": [
+   "No empirical results. Central claim: \"Hardware-attested confidentiality for Kubernetes workloads is reachable without bringing the control plane inside the trust boundary, and the resulting architecture is compatible with the managed Kubernetes services (AKS, EKS, GKE)\" (Sec. 10, p.45)",
+   "Multi-recipient encryption: header grows \"by approximately 64 bytes per additional recipient. For a pool of 100 TEEs, the header overhead is approximately 6.4 KB\" (Sec. 2.4, p.6)",
+   "\"TEE attestation throughput limits make per-connection attestation infeasible, which motivates the freshness beacon design\" (Sec. 10, p.45)"
+  ],
+  "operational_aspects": [
+   "Verifier/KBS operation: the Certificate Distribution Service (CDS) runs as active/active attested pods, verifies evidence against an operator-signed allow-list of reference measurements and a minimum TCB version with nonce freshness, issues raTLS mesh certificates, signs the image-policy manifest and brokers attestation-gated keys; operator manually attests the CDS at bootstrap, total replica loss requires re-bootstrap and certificate reissue; an attested endpoint exposes current and previous allow-list (Sec. 5.6-5.6.4, p.21-25).",
+   "GPU CC mode binds a GPU to a single confidential guest: per-pod CVMs require whole GPUs (or partitions) and lose cross-pod GPU sharing, which often decides whether the boundary is drawn at node or pod level (Sec. 5.4, p.17).",
+   "Operational impact: replace node images with CVM images, deploy CDS, NRI image-policy enforcer and raTLS mesh as DaemonSets, integrate attested build (Kettle) in CI/CD; mixed CVM/non-CVM clusters supported; peer-pod per-pod CVMs add tens of seconds of cloud VM provisioning per pod and bill per VM, mitigated by warm pools (Sec. 5.3 p.17; Table p.20; Sec. 9.3 p.44)."
+  ],
+  "stated_limitations": [
+   "No GPU-side protection on hardware without confidential-computing mode (Sec. 9.4, p.44).",
+   "Side channels, physical attacks and availability are out of scope (Sec. 3.4 p.8; Sec. 9.4 p.44-45).",
+   "NRI enforcer checks image digests, not runtime behavior, so vulnerabilities in authorized images remain exploitable; a CDS compromise allows impersonation of attested workloads (Sec. 9.1 p.43-44; Sec. 9.4 p.44)."
+  ],
+  "peer_reviewed": false,
+  "vendor_affiliation": false
+ }
+]
